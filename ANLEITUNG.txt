@@ -1,0 +1,13 @@
+Arabisch-Karteikarten als iPhone-App (Web-App)
+
+Diesen ganzen Ordner auf einen Webserver mit HTTPS laden, z. B.:
+- Netlify: app.netlify.com/drop öffnen, mit kostenlosem Konto anmelden, den Ordner hineinziehen.
+- GitHub Pages: Dateien in ein Repository laden, unter Settings > Pages aktivieren.
+
+Auf dem iPhone:
+1. Die Adresse der Seite in Safari öffnen.
+2. Teilen-Symbol antippen > "Zum Home-Bildschirm".
+3. Die App über das neue Symbol starten. Danach funktioniert sie auch offline.
+
+Updates: geänderte Dateien erneut hochladen und in sw.js die VERSION erhöhen.
+Fortschritt sichern: In der App unter Einstellungen > Fortschritt sichern.

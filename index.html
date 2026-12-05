@@ -1,0 +1,3301 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e2125" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Arabisch">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Arabisch Karteikarten</title>
+<style>
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/noto-naskh-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/noto-naskh-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/noto-sans-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/noto-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/noto-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/noto-sans-greek-500-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/noto-sans-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/noto-sans-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/noto-sans-greek-600-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/noto-sans-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/noto-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/noto-sans-greek-700-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/noto-sans-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/noto-sans-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* VOICE: ruhig, sachlich, ein Werkzeug ohne Dekor
+   IDEA: Karteikasten – weisse Karte auf ruhigem Grund, Fächer = Fortschritt
+   PICTURE: die Karte selbst, gross und zentriert; im Dashboard die Fortschrittsbalken je Kategorie
+   COLOUR and TYPE: Papierweiss, Tinte, ein Lapisblau als Akzent; Noto Naskh Arabic + Noto Sans (IPA-fähig)
+   LAYOUT: Tabs oben; Dashboard zweispaltig (Kategorien | Einstellungen), unter 760px gestapelt */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f3f1,#15171a);--paper:light-dark(#ffffff,#1e2125);--ink:light-dark(#16181b,#e9eaec);
+--mute:light-dark(#62666d,#9aa0a8);--line:light-dark(#dedfdb,#2e3237);--acc:light-dark(#1f4e8c,#8db2ec);
+--acc-soft:light-dark(#e6edf7,#22324a);--ok:light-dark(#2f6b3a,#86c493);--bad:light-dark(#a03a2c,#ee9a8c);--track:light-dark(#ebebe7,#2a2e33);--tn:light-dark(#c8102e,#e0485e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.ar,[lang=ar]{font-family:"Noto Naskh Arabic","Geeza Pro","Arabic Typesetting","Traditional Arabic",serif}
+button{font:inherit;color:inherit}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header{padding-top:env(safe-area-inset-top)}
+.hd{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:0 max(3vw,16px,env(safe-area-inset-right)) 0 max(3vw,16px,env(safe-area-inset-left));min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand .ar{font-size:22px;font-weight:600;color:var(--acc)}
+nav{display:flex;gap:4px}
+nav a{padding:10px 14px;border-radius:8px;text-decoration:none;color:var(--mute);font-weight:500;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{color:var(--ink);background:var(--acc-soft)}
+nav a:focus-visible,button:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:28px max(3vw,16px,env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) max(3vw,16px,env(safe-area-inset-left))}
+h1{font-size:32px;line-height:1.1;margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px}
+h3{font-size:17px;margin:22px 0 8px}
+.sub{color:var(--mute);margin:0 0 22px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+/* dashboard */
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:0 0 22px}
+.stat b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:14px}
+.dash{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.cathead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.cathead h2{margin:0;margin-right:auto}
+.link{background:none;border:0;color:var(--acc);cursor:pointer;padding:8px 6px;min-height:36px}
+.cats{list-style:none;margin:0;padding:0}
+.cats li{border-top:1px solid var(--line)}
+.cats li.cgrp{border-top:0;padding:16px 4px 6px;font-size:13px;font-weight:600;color:var(--acc)}
+.cats li.cgrp.tn{color:var(--tn);margin-top:8px}
+.cats li.cgrp small{display:block;font-weight:400;color:var(--mute);margin-top:2px}
+.badge{display:inline-block;font-size:11px;line-height:1;padding:4px 8px;border-radius:999px;background:var(--track);color:var(--mute);margin-right:8px;vertical-align:1px;font-weight:600}
+.badge.tn{background:var(--tn);color:#fff}
+.cats .row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:6px 4px 10px}
+.cats input{width:18px;height:18px;accent-color:var(--acc);margin:0;cursor:pointer}
+.cats .nm{font-weight:500;background:none;border:0;padding:6px 0;text-align:left;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:36px}
+.cats .nm::after{content:"Liste ansehen ›";font-weight:400;font-size:13px;color:var(--acc);opacity:0;transition:opacity .15s}
+.cats .row:hover .nm::after,.cats .nm:focus-visible::after{opacity:1}
+.cats .nm:hover{color:var(--acc)}
+@media(hover:none){.cats .nm::after{content:"›";opacity:1}}
+.cats .ct{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.bar{grid-column:2/4;height:6px;background:var(--track);border-radius:3px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .s{background:var(--acc)}.bar .b{background:color-mix(in srgb,var(--acc) 35%,transparent)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.opt{margin:0 0 18px}
+.opt>span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.seg{display:flex;background:var(--track);border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg label{flex:1 1 0;text-align:center;padding:9px 8px;border-radius:8px;cursor:pointer;font-size:15px;min-height:42px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--paper);box-shadow:0 1px 2px rgb(0 0 0/.12);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0f1b2c)}
+.btn.pri:disabled{opacity:.45;cursor:default}
+.btn.wide{width:100%}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.reset{margin-top:14px;font-size:14px}
+.bk{border-top:1px solid var(--line);margin-top:18px;padding-top:4px}
+.bk h3{margin:14px 0 6px;font-size:16px}
+.bkrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.bkrow .btn{font-weight:500;font-size:15px;min-height:44px;padding:0 10px}
+#impPaste{display:grid;gap:8px;margin-bottom:8px}
+#impPaste[hidden]{display:none}
+#impText{width:100%;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);color:var(--ink);resize:vertical}
+.mrg{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--mute);cursor:pointer}
+.mrg input{width:18px;height:18px;accent-color:var(--acc);margin:1px 0 0;flex:none}
+#bkMsg.ok{color:var(--ok)}#bkMsg.err{color:var(--bad)}
+/* study */
+.top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.top .cnt{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mute)}
+.prog{height:4px;background:var(--track);border-radius:2px;overflow:hidden;margin-bottom:22px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.stage{perspective:1600px;max-width:720px;margin:0 auto}
+.card{position:relative;height:clamp(330px,52vh,440px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.inner{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgb(0 0 0/.05),0 10px 30px -12px rgb(0 0 0/.18);display:grid;grid-template-rows:auto 1fr auto;padding:18px 22px}
+.face.back{transform:rotateY(180deg)}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.meta .ar{font-size:16px}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:8px 0}
+.big-ar{font-size:clamp(44px,9vw,72px);line-height:1.6;direction:rtl}
+.big-ar.m{font-size:clamp(36px,7vw,54px)}.big-ar.l{font-size:clamp(28px,5.4vw,40px)}
+.big-ar .pron{color:var(--mute);font-size:.62em;margin-inline-end:.15em}
+.big-de{font-size:clamp(28px,5vw,40px);line-height:1.2;font-weight:600;text-wrap:balance}
+.big-de small{display:block;font-size:15px;font-weight:400;color:var(--mute);margin-top:8px}
+.foot{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ipa{font-size:19px;color:var(--mute);letter-spacing:.01em}
+.aud{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:14px}
+.say{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.say svg{width:16px;height:16px}
+.say:hover{border-color:var(--acc);color:var(--acc)}
+.aud a{padding:6px 8px;text-decoration:none}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin:14px 0 0}
+.ctrl{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px;margin:18px auto 0}
+.ctrl .btn.no{color:var(--bad)}.ctrl .btn.yes{color:var(--ok)}
+.ctrl .only{grid-column:1/3}
+.done{max-width:520px;margin:30px auto;text-align:center}
+.done .big{font-size:52px;font-weight:700;line-height:1}
+.done .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+/* reference */
+.ref{max-width:1040px}
+.tocg{display:grid;gap:8px;margin:0 0 26px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tocg div{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.tocg b{font-size:13px;color:var(--mute);font-weight:500;width:9.5em;flex:none}
+.tocg a{padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;color:var(--ink)}
+.tocg a:hover{border-color:var(--acc);color:var(--acc)}
+h2.grp{font-size:15px;color:var(--acc);margin:30px 0 10px;font-weight:600}
+.pr{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;vertical-align:middle;margin-right:10px}
+.pr .ar{font-size:22px}.pr .tr{color:var(--mute);font-size:14px}.pr .de{font-size:14px}
+.pairs{display:flex;flex-direction:column;gap:4px}
+.plw{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-size:14px;flex-wrap:wrap}
+.plw .ar{font-size:26px;color:var(--ink);line-height:1.5}
+.btop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.btop h1{margin:0;margin-right:auto}
+.bctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bctl input[type=search]{flex:1 1 240px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.bctl label{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;min-height:44px}
+.bctl input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+#bTable .ar{font-size:24px;line-height:1.6}
+#bTable .muted{color:var(--mute);font-size:14px}
+#bTable tr.vh td{background:var(--acc-soft);font-weight:600}
+.st{font-size:13px;white-space:nowrap}.st.s{color:var(--acc)}.st.b{color:var(--mute)}.st.n{color:var(--mute);opacity:.7}
+.alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lt{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+.lt .g{font-size:46px;line-height:1.3;grid-row:1/4;text-align:center;min-width:52px}
+.lt .n{font-weight:600}.lt .n .ar{font-weight:400;color:var(--mute);margin-left:6px;font-size:17px}
+.lt .f{font-size:22px;color:var(--mute);direction:rtl;text-align:left;letter-spacing:.15em}
+.lt .d{font-size:14px;color:var(--mute);grid-column:1/3}
+.lt .e{grid-column:1/3;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.mini{border:1px solid var(--line);background:var(--paper);border-radius:999px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;vertical-align:middle}
+.mini svg{width:14px;height:14px}
+.mini:hover{color:var(--acc);border-color:var(--acc)}
+table{border-collapse:collapse;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:500;background:color-mix(in srgb,var(--track) 60%,transparent)}
+td .ar{font-size:22px}
+.sign{font-size:34px;line-height:1.2}
+.ex{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;vertical-align:middle}
+.ex .ar{font-size:22px;direction:rtl}
+.ex .tr{color:var(--mute);font-size:14px}
+.ex .de{font-size:14px}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 16px}
+.sec h2{font-size:20px}
+.sec p{margin:0 0 10px;max-width:70ch}
+.sec ul{margin:0 0 10px;padding-left:20px}
+.sec li{margin:4px 0}
+.exl{list-style:none;padding:0;margin:8px 0 0}
+.exl li{padding:6px 0;border-top:1px dashed var(--line)}
+.toc{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:0 0 18px}
+.toc a{flex:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);text-decoration:none;font-size:14px;color:var(--ink)}
+.digits{display:flex;flex-wrap:wrap;gap:8px}
+.digits span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 12px;text-align:center;min-width:56px}
+.digits b{display:block;font-size:28px;font-weight:400}
+.digits small{color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:760px){.dash{grid-template-columns:minmax(0,1fr)}.hd{padding-block:6px}h1{font-size:26px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}.ctrl{grid-template-columns:1fr 1fr}.face{padding:14px 14px}}
+@media(hover:none){.hint{display:none}}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}.prog i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="hd">
+  <div class="brand"><span class="ar" lang="ar">عَرَبِي</span> Arabisch-Karteikarten</div>
+  <nav>
+    <a href="#lernen" data-v="lernen">Lernen</a>
+    <a href="#alphabet" data-v="alphabet">Alphabet</a>
+    <a href="#grundlagen" data-v="grundlagen">Grundlagen</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- ============ LERNEN ============ -->
+<section id="v-lernen" data-view>
+  <div id="home">
+    <h1>Übersicht</h1>
+    <p class="sub">Wähle Kategorien und Einstellungen, dann starte eine Lernrunde.</p>
+    <div class="stats" id="stats"></div>
+    <div class="dash">
+      <div class="panel">
+        <div class="cathead"><h2>Kategorien</h2><button class="link" id="all">Alle</button><button class="link" id="none">Keine</button></div>
+        <ul class="cats" id="cats"></ul>
+        <div class="legend"><span><i style="background:var(--acc)"></i>sicher (3× in Folge gewusst)</span><span><i style="background:color-mix(in srgb,var(--acc) 35%,transparent)"></i>begonnen</span></div>
+      </div>
+      <div class="panel" id="settings">
+        <h2>Einstellungen</h2>
+        <div class="opt"><span>Lernrichtung</span><div class="seg">
+          <label><input type="radio" name="dir" value="ar" checked>Arabisch → Deutsch</label>
+          <label><input type="radio" name="dir" value="de">Deutsch → Arabisch</label></div></div>
+        <div class="opt"><span>Vokalzeichen (a, i, u) auf der Karte</span><div class="seg">
+          <label><input type="radio" name="har" value="1" checked>anzeigen</label>
+          <label><input type="radio" name="har" value="0">ausblenden</label></div></div>
+        <div class="opt"><span>Anzahl Karten pro Runde</span><div class="seg">
+          <label><input type="radio" name="num" value="20">20</label>
+          <label><input type="radio" name="num" value="50" checked>50</label>
+          <label><input type="radio" name="num" value="100">100</label>
+          <label><input type="radio" name="num" value="0">alle</label></div></div>
+        <div class="opt"><span>Reihenfolge</span><div class="seg">
+          <label><input type="radio" name="ord" value="weak" checked>Schwache zuerst</label>
+          <label><input type="radio" name="ord" value="rand">Zufällig</label></div></div>
+        <div class="opt"><span>Aussprache abspielen</span><div class="seg">
+          <label><input type="radio" name="auto" value="0" checked>auf Klick</label>
+          <label><input type="radio" name="auto" value="1">automatisch</label></div></div>
+        <button class="btn pri wide" id="start">Lernen starten</button>
+        <p class="note" id="voiceNote"></p>
+        <div class="bk">
+          <h3>Fortschritt sichern</h3>
+          <p class="note" style="margin:0 0 10px">Speichert, welche Karten du kannst, und deine Einstellungen als JSON. Damit kannst du den Stand sichern oder auf ein anderes Gerät bzw. in einen anderen Browser übertragen.</p>
+          <div class="bkrow">
+            <button class="btn" id="expFile">Als Datei speichern</button>
+            <button class="btn" id="expCopy">JSON kopieren</button>
+          </div>
+          <div class="bkrow">
+            <button class="btn" id="impFileBtn">Datei importieren</button>
+            <input type="file" id="impFile" accept=".json,application/json" hidden>
+            <button class="btn" id="impPasteToggle">JSON einfügen</button>
+          </div>
+          <div id="impPaste" hidden>
+            <textarea id="impText" rows="4" placeholder="Hier den kopierten JSON-Text einfügen" aria-label="JSON zum Importieren"></textarea>
+            <button class="btn pri" id="impTextBtn">Importieren</button>
+          </div>
+          <label class="mrg"><input type="checkbox" id="impMerge" checked>Beim Import mit dem aktuellen Stand zusammenführen (der bessere Stand je Karte zählt)</label>
+          <p class="note" id="bkMsg" role="status" style="margin-top:8px"></p>
+        </div>
+        <button class="link reset" id="reset">Fortschritt zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="browse" hidden>
+    <div class="btop"><button class="btn" id="bBack">← Übersicht</button><h1 id="bTitle"></h1><button class="btn pri" id="bLearn">Diese Kategorie lernen</button></div>
+    <div class="bctl">
+      <input type="search" id="bSearch" placeholder="Suchen (Deutsch oder Arabisch)" aria-label="Wortliste durchsuchen">
+      <label><input type="checkbox" id="bHar" checked>Vokalzeichen</label>
+    </div>
+    <p class="note" id="bCount" style="margin:0 0 10px"></p>
+    <table class="stack" id="bTable"><thead><tr><th>Arabisch</th><th>Lautschrift</th><th>Deutsch</th><th>Mehrzahl</th><th>Stand</th><th>Anhören</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div id="study" hidden>
+    <div class="top">
+      <button class="btn" id="quit">← Beenden</button>
+      <span class="cnt" id="cnt"></span>
+    </div>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="stage">
+      <div class="card" id="card" tabindex="0" role="button" aria-label="Karte umdrehen">
+        <div class="inner"><div class="face front" id="front"></div><div class="face back" id="back"></div></div>
+      </div>
+    </div>
+    <div class="ctrl" id="ctrlFlip"><button class="btn pri only" id="flipBtn">Umdrehen</button></div>
+    <div class="ctrl" id="ctrlRate" hidden>
+      <button class="btn no" id="noBtn">Nicht gewusst</button>
+      <button class="btn yes" id="yesBtn">Gewusst</button>
+    </div>
+    <p class="hint">Leertaste: umdrehen · ← nicht gewusst · → gewusst · A: anhören</p>
+  </div>
+
+  <div id="done" class="done" hidden>
+    <h1>Runde beendet</h1>
+    <div class="big" id="doneScore"></div>
+    <p class="sub" id="doneText"></p>
+    <div class="row">
+      <button class="btn pri" id="againWrong">Fehler wiederholen</button>
+      <button class="btn" id="again">Neue Runde</button>
+      <button class="btn" id="toHome">Zur Übersicht</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ALPHABET ============ -->
+<section id="v-alphabet" data-view hidden>
+  <div class="ref">
+    <h1>Alphabet und Zeichen</h1>
+    <p class="sub">28 Buchstaben, von rechts nach links geschrieben. Die meisten haben je nach Position im Wort vier Formen: allein, am Anfang, in der Mitte und am Ende. Ein Klick auf den Lautsprecher spielt den Namen bzw. das Beispielwort ab.</p>
+    <div class="alpha" id="alpha"></div>
+
+    <h2 style="margin-top:34px">Vokalzeichen und Sonderzeichen</h2>
+    <p class="sub">Kurze Vokale werden als Zeichen über oder unter den Konsonanten gesetzt. In Zeitungen, Büchern und Schildern fehlen sie meist; in Lehrbüchern, im Koran und in Kinderbüchern stehen sie.</p>
+    <table class="stack" id="marks"><thead><tr><th>Zeichen</th><th>Name</th><th>Laut</th><th>Funktion</th><th>Beispiel</th></tr></thead><tbody></tbody></table>
+
+    <h2 style="margin-top:34px">Ziffern</h2>
+    <p class="sub">Im Osten der arabischen Welt sind ostarabische Ziffern üblich, im Maghreb meist die auch bei uns gebräuchlichen. Zahlen werden – anders als der Text – von links nach rechts geschrieben.</p>
+    <div class="digits" id="digits"></div>
+  </div>
+</section>
+
+<!-- ============ GRUNDLAGEN ============ -->
+<section id="v-grundlagen" data-view hidden>
+  <div class="ref">
+    <h1>Grundlagen der arabischen Sprache</h1>
+    <p class="sub">Die grundlegenden Regeln des modernen Hocharabisch (Fuṣḥā), auf dem auch die Karten beruhen – von der Schrift über Nomen und Verben bis zum Satzbau. Alle arabischen Beispiele lassen sich anhören.</p>
+    <div class="tocg">
+      <div><b>Schrift und Laute</b><a href="#g-schrift">Schrift</a><a href="#g-laute">Aussprache und Betonung</a><a href="#g-artikel">Artikel</a></div>
+      <div><b>Nomen</b><a href="#g-wurzel">Wurzeln</a><a href="#g-bestimmt">Bestimmtheit</a><a href="#g-genus">Genus</a><a href="#g-plural">Dual und Plural</a><a href="#g-faelle">Fälle</a><a href="#g-idafa">Genitivverbindung</a><a href="#g-adj">Adjektive</a><a href="#g-nisba">Nisba</a><a href="#g-elativ">Steigerung</a></div>
+      <div><b>Pronomen</b><a href="#g-pron">Personalpronomen</a><a href="#g-suffix">Suffixe</a><a href="#g-demo">Hinweiswörter</a><a href="#g-rel">Relativsätze</a><a href="#g-frage">Fragen</a></div>
+      <div><b>Satz</b><a href="#g-satz">Nominal- und Verbalsatz</a><a href="#g-haben">haben, es gibt</a><a href="#g-praep">Präpositionen</a><a href="#g-kana">kāna und inna</a><a href="#g-konj">Konjunktionen</a><a href="#g-neg">Verneinung</a></div>
+      <div><b>Verb</b><a href="#g-verb">Zeiten</a><a href="#g-konjug">Konjugation</a><a href="#g-modi">Modi und Befehl</a><a href="#g-zeit">Zukunft und Verlauf</a><a href="#g-stamm">Stammformen</a><a href="#g-partizip">Partizip und Maṣdar</a><a href="#g-passiv">Passiv</a><a href="#g-schwach">Schwache Verben</a></div>
+      <div><b>Weiteres</b><a href="#g-zahlen">Zahlen und Zählen</a><a href="#g-dialekt">Dialekte</a><a href="#g-tunesisch">Tunesisches Arabisch</a></div>
+    </div>
+
+    <h2 class="grp">Schrift und Laute</h2>
+    <div class="sec" id="g-schrift"><h2>Schrift</h2>
+      <p>Arabisch wird von rechts nach links geschrieben, es gibt keine Gross- und Kleinbuchstaben. Innerhalb eines Wortes werden die Buchstaben verbunden und ändern dabei ihre Form (siehe Tab «Alphabet»). Sechs Buchstaben – <bdi class="ar" lang="ar">ا د ذ ر ز و</bdi> – lassen sich nicht mit dem folgenden Buchstaben verbinden; danach entsteht eine kleine Lücke im Wort.</p>
+      <p>Geschrieben werden die Konsonanten und die langen Vokale (<bdi class="ar" lang="ar">ا</bdi> für aː, <bdi class="ar" lang="ar">و</bdi> für uː, <bdi class="ar" lang="ar">ي</bdi> für iː). Kurze Vokale erscheinen nur als optionale Zeichen über oder unter dem Buchstaben. In Zeitungen und Büchern fehlen sie fast immer – man liest das Wort, weil man es kennt. Deshalb lohnt es sich, Vokabeln später ohne Vokalzeichen zu üben.</p>
+    </div>
+
+    <div class="sec" id="g-laute"><h2>Aussprache und Betonung</h2>
+      <h3>Lange Vokale und Verdopplung</h3>
+      <p>Die Länge von Vokalen und Konsonanten unterscheidet Bedeutungen und muss deutlich gesprochen werden. Ein Konsonant mit Schadda (<bdi class="ar" lang="ar">ّ</bdi>) wird doppelt so lang gehalten.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="er schrieb">كَتَبَ</span> – <span class="ex" data-de="er korrespondierte (langes ā)">كَاتَبَ</span></li>
+        <li><span class="ex" data-de="er studierte">دَرَسَ</span> – <span class="ex" data-de="er unterrichtete (doppeltes r)">دَرَّسَ</span></li>
+      </ul>
+      <h3>Hamza und Verbindungs-Alif</h3>
+      <p>Die Hamza (<bdi class="ar" lang="ar">ء أ إ ؤ ئ</bdi>) ist ein Knacklaut wie in «be‿achten» und wird immer gesprochen. Anders das <b>Verbindungs-Alif</b> (Hamzat al-waṣl): Es steht am Anfang des Artikels <bdi class="ar" lang="ar">الـ</bdi>, einiger Nomen wie <bdi class="ar" lang="ar">اِسْم، اِبْن، اِثْنَان، اِمْرَأَة</bdi>, beim Befehl von Grundverben und bei den Verbformen VII–X. Es wird nur am Satzanfang gesprochen; mitten im Satz fällt es weg und das Wort wird an das vorige angeschlossen.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="das Haus – am Satzanfang mit a">الْبَيْتُ</span></li>
+        <li><span class="ex" data-de="im Haus – das a fällt weg: fi l-bayti">فِي الْبَيْتِ</span></li>
+        <li><span class="ex" data-de="Wie heisst du? – ma‿smuka">مَا اسْمُكَ</span></li>
+      </ul>
+      <h3>Betonung</h3>
+      <p>Die Betonung wird nicht geschrieben, folgt aber festen Regeln (für das Hocharabisch, in Dialekten teils anders). Man zählt die Silben vom Wortende her:</p>
+      <ul>
+        <li>Endet das Wort auf eine Silbe mit langem Vokal plus Konsonant, ist diese betont: ki-<b>TĀB</b>, ma-<b>ṬĀR</b>.</li>
+        <li>Sonst wird die vorletzte Silbe betont, wenn sie «schwer» ist, also einen langen Vokal hat oder auf einen Konsonanten endet: <b>MAK</b>-tab, mu-<b>DAR</b>-ris, ṭa-<b>RĪ</b>-qa</li>
+        <li>Ist die vorletzte Silbe kurz und offen, wird die drittletzte betont: <b>MAD</b>-ra-sa, <b>KA</b>-ta-ba.</li>
+      </ul>
+      <ul class="exl">
+        <li><span class="ex" data-de="Buch – ki-TĀB">كِتَاب</span></li>
+        <li><span class="ex" data-de="Büro – MAK-tab">مَكْتَب</span></li>
+        <li><span class="ex" data-de="Schule – MAD-ra-sa">مَدْرَسَة</span></li>
+        <li><span class="ex" data-de="Lehrer – mu-DAR-ris">مُدَرِّس</span></li>
+      </ul>
+      <h3>Besondere Laute</h3>
+      <p>Neu für Deutschsprachige sind vor allem die Kehllaute <bdi class="ar" lang="ar">ح</bdi> und <bdi class="ar" lang="ar">ع</bdi>, das tiefe <bdi class="ar" lang="ar">ق</bdi>, das geriebene <bdi class="ar" lang="ar">غ</bdi> sowie die vier «emphatischen» Konsonanten <bdi class="ar" lang="ar">ص ض ط ظ</bdi>, die mit zurückgezogener Zunge dunkel gesprochen werden und auch benachbarte Vokale dunkler färben. Beschreibungen und Hörbeispiele stehen im Tab «Alphabet».</p>
+    </div>
+
+    <div class="sec" id="g-artikel"><h2>Der Artikel: Sonnen- und Mondbuchstaben</h2>
+      <p>Es gibt nur einen bestimmten Artikel, <bdi class="ar" lang="ar">الـ</bdi> (al-), für alle Geschlechter und Zahlen. Er wird mit dem Wort zusammengeschrieben. Einen unbestimmten Artikel gibt es nicht (siehe Bestimmtheit).</p>
+      <p>Vor den 14 <b>Sonnenbuchstaben</b> (<bdi class="ar" lang="ar">ت ث د ذ ر ز س ش ص ض ط ظ ل ن</bdi> – alle mit der Zungenspitze gebildet) wird das l nicht gesprochen, sondern an den folgenden Konsonanten angeglichen, der dann doppelt klingt. Geschrieben wird das ل trotzdem. Vor den übrigen 14 <b>Mondbuchstaben</b> bleibt das l hörbar.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="die Sonne – Sonnenbuchstabe, aš-šams">الشَّمْس</span></li>
+        <li><span class="ex" data-de="der Mond – Mondbuchstabe, al-qamar">الْقَمَر</span></li>
+        <li><span class="ex" data-de="der Mann – ar-raǧul">الرَّجُل</span></li>
+        <li><span class="ex" data-de="das Haus – al-bayt">الْبَيْت</span></li>
+      </ul>
+      <p>Nach <bdi class="ar" lang="ar">لِـ</bdi> (für) fällt das Alif des Artikels weg: <span class="ex" data-de="für das Haus">لِلْبَيْتِ</span></p>
+    </div>
+
+    <h2 class="grp">Nomen</h2>
+    <div class="sec" id="g-wurzel"><h2>Wurzeln und Muster</h2>
+      <p>Fast alle Wörter gehen auf eine Wurzel aus meist drei Konsonanten zurück, die eine Grundbedeutung trägt. Feste Muster aus Vokalen, Vorsilben und Endungen bilden daraus verwandte Wörter: Das Muster <bdi class="ar" lang="ar">فَاعِل</bdi> bezeichnet oft den Handelnden, <bdi class="ar" lang="ar">مَفْعَل</bdi> den Ort, <bdi class="ar" lang="ar">مَفْعُول</bdi> das, womit etwas getan wurde. Wer Wurzel und Muster erkennt, kann viele unbekannte Wörter erschliessen. Wörterbücher sind meist nach Wurzeln geordnet. Beispiel: k-t-b = «schreiben».</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="er schrieb">كَتَبَ</span></li>
+        <li><span class="ex" data-de="Buch">كِتَاب</span></li>
+        <li><span class="ex" data-de="Schreiber, Schriftsteller (Muster فَاعِل)">كَاتِب</span></li>
+        <li><span class="ex" data-de="Büro, Schreibtisch (Ort, Muster مَفْعَل)">مَكْتَب</span></li>
+        <li><span class="ex" data-de="Bibliothek">مَكْتَبَة</span></li>
+        <li><span class="ex" data-de="geschrieben; Brief (Muster مَفْعُول)">مَكْتُوب</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-bestimmt"><h2>Bestimmtheit</h2>
+      <p>Ein Nomen ist entweder bestimmt oder unbestimmt – das wirkt sich auf Adjektive, Sätze und Endungen aus. Bestimmt ist ein Nomen, wenn es</p>
+      <ul>
+        <li>den Artikel <bdi class="ar" lang="ar">الـ</bdi> trägt,</li>
+        <li>eine Besitzendung hat (mein, dein …),</li>
+        <li>das erste Glied einer Genitivverbindung mit bestimmtem zweitem Glied ist,</li>
+        <li>ein Eigenname ist.</li>
+      </ul>
+      <p>Unbestimmte Nomen erhalten im Hocharabisch die Endung mit -n (Tanwīn); sie entspricht dem deutschen «ein».</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="ein Buch">كِتَابٌ</span></li>
+        <li><span class="ex" data-de="das Buch">الْكِتَابُ</span></li>
+        <li><span class="ex" data-de="mein Buch">كِتَابِي</span></li>
+        <li><span class="ex" data-de="das Buch des Studenten">كِتَابُ الطَّالِبِ</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-genus"><h2>Genus: männlich und weiblich</h2>
+      <p>Es gibt zwei Geschlechter; ein Neutrum fehlt. Die meisten weiblichen Wörter enden auf <bdi class="ar" lang="ar">ة</bdi> (Tā' marbūṭa), gesprochen als -a. Aus vielen männlichen Personen- und Eigenschaftswörtern wird durch Anhängen von <bdi class="ar" lang="ar">ة</bdi> die weibliche Form.</p>
+      <ul class="exl">
+        <li><span class="pr" data-de="Student → Studentin">طَالِب|طَالِبَة</span></li>
+        <li><span class="pr" data-de="gross (m. → f.)">كَبِير|كَبِيرَة</span></li>
+      </ul>
+      <p>Weiblich ohne Endung sind:</p>
+      <ul>
+        <li>weibliche Lebewesen: <bdi class="ar" lang="ar">أُمّ، بِنْت</bdi></li>
+        <li>paarige Körperteile: <bdi class="ar" lang="ar">يَد، عَيْن، رِجْل، أُذُن</bdi></li>
+        <li>die meisten Länder- und Städtenamen: <bdi class="ar" lang="ar">مِصْر، دِمَشْق</bdi></li>
+        <li>Wörter auf <bdi class="ar" lang="ar">ـَاء</bdi> oder <bdi class="ar" lang="ar">ـَى</bdi>: <bdi class="ar" lang="ar">صَحْرَاء</bdi></li>
+        <li>einige Einzelwörter, die man lernen muss: <bdi class="ar" lang="ar">شَمْس، أَرْض، نَار، رِيح، حَرْب</bdi></li>
+      </ul>
+      <p>Farbadjektive haben eine eigene weibliche Form: <span class="pr" data-de="rot (m. → f.)">أَحْمَر|حَمْرَاء</span></p>
+    </div>
+
+    <div class="sec" id="g-plural"><h2>Dual und Plural</h2>
+      <p>Arabisch kennt drei Zahlen: Singular, <b>Dual</b> für genau zwei und Plural ab drei. Für den Plural gibt es drei Bildungsweisen. Die ersten beiden folgen festen Regeln, die dritte – der gebrochene Plural – muss man mit jedem Wort mitlernen. Auf den Karten steht der Plural deshalb unter dem Wort.</p>
+
+      <h3>1. Dual</h3>
+      <p>Endung <bdi class="ar" lang="ar">ـَانِ</bdi> (-āni) im Nominativ, <bdi class="ar" lang="ar">ـَيْنِ</bdi> (-ayni) im Genitiv und Akkusativ. Ein <bdi class="ar" lang="ar">ة</bdi> wird dabei zu <bdi class="ar" lang="ar">ت</bdi>.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="zwei Bücher">كِتَابَانِ</span></li>
+        <li><span class="ex" data-de="zwei Autos">سَيَّارَتَانِ</span></li>
+        <li><span class="ex" data-de="in zwei Häusern (Genitiv)">فِي بَيْتَيْنِ</span></li>
+      </ul>
+
+      <h3>2. Gesunder männlicher Plural: -ūn / -īn</h3>
+      <p>Endung <bdi class="ar" lang="ar">ـُونَ</bdi> (Nominativ) bzw. <bdi class="ar" lang="ar">ـِينَ</bdi> (Genitiv/Akkusativ). Er wird <b>nur für männliche Personen</b> (und gemischte Gruppen) verwendet, vor allem bei</p>
+      <ul>
+        <li>Partizipien mit Vorsilbe mu-: <span class="pr" data-de="Lehrer">مُدَرِّس|مُدَرِّسُونَ</span></li>
+        <li>Berufen auf dem Muster faʿʿāl: <span class="pr" data-de="Schreiner">نَجَّار|نَجَّارُونَ</span></li>
+        <li>Herkunftsadjektiven auf -iyy: <span class="pr" data-de="Ägypter">مِصْرِيّ|مِصْرِيُّونَ</span></li>
+      </ul>
+      <p>In der Genitivverbindung fällt das n weg: <span class="ex" data-de="die Lehrer der Schule">مُدَرِّسُو الْمَدْرَسَةِ</span></p>
+
+      <h3>3. Gesunder weiblicher Plural: -āt</h3>
+      <p>Ein <bdi class="ar" lang="ar">ة</bdi> fällt weg, angehängt wird <bdi class="ar" lang="ar">ـَات</bdi>. Er gilt für</p>
+      <ul>
+        <li>weibliche Personen: <span class="pr" data-de="Lehrerin">مُدَرِّسَة|مُدَرِّسَات</span></li>
+        <li>viele Wörter auf <bdi class="ar" lang="ar">ة</bdi>: <span class="pr" data-de="Auto">سَيَّارَة|سَيَّارَات</span></li>
+        <li>Verbalsubstantive abgeleiteter Verben: <span class="pr" data-de="Prüfung">اِمْتِحَان|اِمْتِحَانَات</span></li>
+        <li>viele Fremdwörter: <span class="pr" data-de="Fernseher">تِلْفَاز|تِلْفَازَات</span></li>
+      </ul>
+
+      <h3>4. Gebrochener Plural</h3>
+      <p>Hier wird das Wort im Inneren umgebaut, die Wurzelkonsonanten bleiben. Das ist die häufigste Pluralform, auch bei Personen. Welches Muster ein Wort nimmt, lässt sich nicht sicher vorhersagen, aber die Form des Singulars gibt gute Hinweise. Die wichtigsten Muster:</p>
+      <table class="stack" id="plpat"><thead><tr><th>Muster</th><th>Typischer Singular</th><th>Beispiele</th></tr></thead><tbody></tbody></table>
+      <p style="margin-top:12px">Faustregeln: Personen auf <bdi class="ar" lang="ar">فَاعِل</bdi> bilden oft <bdi class="ar" lang="ar">فُعَّال</bdi>, Personen auf <bdi class="ar" lang="ar">فَعِيل</bdi> oft <bdi class="ar" lang="ar">فُعَلَاء</bdi>. Wörter mit Vorsilbe ma-/mi- und Wörter mit vier Konsonanten bilden die «langen» Muster mit ā nach dem ersten Konsonanten (<bdi class="ar" lang="ar">مَفَاعِل، فَعَالِل</bdi>).</p>
+
+      <h3>5. Kollektiva und Einzelstücke</h3>
+      <p>Bei Obst, Pflanzen, Tieren und Stoffen bezeichnet die Grundform die Sache allgemein. Mit <bdi class="ar" lang="ar">ة</bdi> entsteht das einzelne Stück, dessen Plural auf -āt gezählte Stücke meint.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Äpfel (allgemein)">تُفَّاح</span> → <span class="ex" data-de="ein Apfel">تُفَّاحَة</span> → <span class="ex" data-de="(einzelne) Äpfel">تُفَّاحَات</span></li>
+        <li><span class="ex" data-de="Bäume (allgemein)">شَجَر</span> → <span class="ex" data-de="ein Baum">شَجَرَة</span> → <span class="ex" data-de="Bäume">أَشْجَار</span></li>
+      </ul>
+
+      <h3>6. Wichtig: Plural von Dingen ist grammatisch «sie» (Singular)</h3>
+      <p>Plurale von Dingen, Tieren und Begriffen werden wie ein weiblicher Singular behandelt – Adjektiv, Verb und Pronomen stehen dann in der Form für «sie (Sg.)». Nur Plurale von Personen nehmen echte Pluralformen.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Die Bücher sind neu. (Dinge → f. Sg.)">الْكُتُبُ جَدِيدَةٌ</span></li>
+        <li><span class="ex" data-de="Die Autos sind schnell.">السَّيَّارَاتُ سَرِيعَةٌ</span></li>
+        <li><span class="ex" data-de="Die Lehrer sind beschäftigt. (Personen → Plural)">الْمُدَرِّسُونَ مَشْغُولُونَ</span></li>
+      </ul>
+      <p>Nach Zahlen gelten besondere Regeln – siehe <a href="#g-zahlen">Zahlen und Zählen</a>.</p>
+    </div>
+
+    <div class="sec" id="g-faelle"><h2>Fälle und Tanwīn</h2>
+      <p>Das Hocharabische hat drei Fälle, die mit kurzen Endvokalen markiert werden; bei unbestimmten Wörtern kommt ein -n dazu (Tanwīn).</p>
+      <table class="stack"><thead><tr><th>Fall</th><th>Endung</th><th>Wann</th><th>Beispiel</th></tr></thead><tbody>
+        <tr><td><b>Nominativ</b></td><td>-u / -un</td><td>Subjekt; Satzaussage im Nominalsatz</td><td><span class="ex" data-de="Der Student ist da.">الطَّالِبُ هُنَا</span></td></tr>
+        <tr><td><b>Genitiv</b></td><td>-i / -in</td><td>nach Präpositionen; zweites Glied der Genitivverbindung</td><td><span class="ex" data-de="im Haus">فِي الْبَيْتِ</span></td></tr>
+        <tr><td><b>Akkusativ</b></td><td>-a / -an</td><td>Objekt; nach إِنَّ; Aussage nach كَانَ; Zeit- und Umstandsangaben</td><td><span class="ex" data-de="Ich habe das Buch gelesen.">قَرَأْتُ الْكِتَابَ</span></td></tr>
+      </tbody></table>
+      <p style="margin-top:12px">Beim unbestimmten Akkusativ wird ein Alif geschrieben: <bdi class="ar" lang="ar">كِتَابًا</bdi>. Viele Adverbien sind solche Akkusative: <span class="ex" data-de="morgens">صَبَاحًا</span> <span class="ex" data-de="sehr">جِدًّا</span></p>
+      <p><b>Diptota:</b> Einige Wörter erhalten nie Tanwīn und im unbestimmten Genitiv -a statt -i – vor allem die langen Pluralmuster (<bdi class="ar" lang="ar">مَدَارِسُ</bdi>), Adjektive auf <bdi class="ar" lang="ar">أَفْعَلُ</bdi> (<bdi class="ar" lang="ar">أَحْمَرُ</bdi>) und viele Namen.</p>
+      <p><b>Pausalform:</b> Am Ende eines Satzes vor einer Pause und in der Alltagssprache fallen die kurzen Endungen meist weg. Deshalb stehen die Wörter auf den Karten ohne Fallendung, z. B. <bdi class="ar" lang="ar">كِتَاب</bdi> statt <bdi class="ar" lang="ar">كِتَابٌ</bdi>. Feste Ausdrücke wie <span class="ex" data-de="danke">شُكْرًا</span> behalten das -an.</p>
+    </div>
+
+    <div class="sec" id="g-idafa"><h2>Genitivverbindung (Iḍāfa)</h2>
+      <p>Besitz und Zugehörigkeit werden durch einfaches Nebeneinanderstellen ausgedrückt: zuerst das Besessene, dann der Besitzer im Genitiv. Das erste Wort bekommt <b>nie den Artikel</b> und keinen Tanwīn, ist aber bestimmt, wenn das zweite bestimmt ist. Ein <bdi class="ar" lang="ar">ة</bdi> am ersten Wort wird als -t gesprochen. Ein Adjektiv zum ersten Wort steht ganz am Ende.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="die Tür des Hauses">بَابُ الْبَيْتِ</span></li>
+        <li><span class="ex" data-de="eine Haustür (unbestimmt)">بَابُ بَيْتٍ</span></li>
+        <li><span class="ex" data-de="die Mädchenschule (ة → t)">مَدْرَسَةُ الْبَنَاتِ</span></li>
+        <li><span class="ex" data-de="die grosse Tür des Hauses">بَابُ الْبَيْتِ الْكَبِيرُ</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-adj"><h2>Adjektive</h2>
+      <p>Als Beifügung steht das Adjektiv <b>nach</b> dem Nomen und richtet sich in vier Dingen nach ihm: Genus, Zahl, Fall und Bestimmtheit. Hat das Nomen den Artikel, bekommt ihn auch das Adjektiv. Fehlt er beim Adjektiv, wird daraus ein Satz («… ist …»).</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="ein grosses Haus">بَيْتٌ كَبِيرٌ</span></li>
+        <li><span class="ex" data-de="das grosse Haus">الْبَيْتُ الْكَبِيرُ</span></li>
+        <li><span class="ex" data-de="Das Haus ist gross. (Satz)">الْبَيْتُ كَبِيرٌ</span></li>
+        <li><span class="ex" data-de="ein neues Auto (weiblich)">سَيَّارَةٌ جَدِيدَةٌ</span></li>
+        <li><span class="ex" data-de="neue Autos (Dinge-Plural → f. Sg.)">سَيَّارَاتٌ جَدِيدَةٌ</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-nisba"><h2>Herkunfts- und Bezugsadjektive (Nisba)</h2>
+      <p>Mit der Endung <bdi class="ar" lang="ar">ـِيّ</bdi> (-iyy, weiblich <bdi class="ar" lang="ar">ـِيَّة</bdi>) bildet man aus fast jedem Nomen ein Adjektiv «zu … gehörig». Ein Artikel oder eine Endung -a des Grundworts fällt weg. Dasselbe Wort bezeichnet auch die Person.</p>
+      <ul class="exl">
+        <li><span class="pr" data-de="Libanon → libanesisch">لُبْنَان|لُبْنَانِيّ</span></li>
+        <li><span class="pr" data-de="Marokko → marokkanisch">الْمَغْرِب|مَغْرِبِيّ</span></li>
+        <li><span class="pr" data-de="Wissenschaft → wissenschaftlich">عِلْم|عِلْمِيّ</span></li>
+        <li><span class="ex" data-de="die arabische Sprache">اللُّغَةُ الْعَرَبِيَّةُ</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-elativ"><h2>Steigerung (Elativ)</h2>
+      <p>Komparativ und Superlativ haben eine gemeinsame Form nach dem Muster <bdi class="ar" lang="ar">أَفْعَل</bdi>. Beim Vergleich ist sie unveränderlich und steht mit <bdi class="ar" lang="ar">مِنْ</bdi> («als»). Den Superlativ bildet man mit Artikel oder mit einem folgenden Nomen im Genitiv. Bei Adjektiven, die nicht in das Muster passen, verwendet man <bdi class="ar" lang="ar">أَكْثَر</bdi> («mehr») plus Nomen.</p>
+      <ul class="exl">
+        <li><span class="pr" data-de="gross → grösser">كَبِير|أَكْبَر</span> <span class="pr" data-de="schön → schöner">جَمِيل|أَجْمَل</span> <span class="pr" data-de="gut → besser">جَيِّد|أَفْضَل</span></li>
+        <li><span class="ex" data-de="Das Haus ist grösser als das Auto.">الْبَيْتُ أَكْبَرُ مِنَ السَّيَّارَةِ</span></li>
+        <li><span class="ex" data-de="die grösste Stadt">أَكْبَرُ مَدِينَةٍ</span></li>
+        <li><span class="ex" data-de="der Älteste / der Grösste">الْأَكْبَرُ</span></li>
+      </ul>
+    </div>
+
+    <h2 class="grp">Pronomen</h2>
+    <div class="sec" id="g-pron"><h2>Personalpronomen</h2>
+      <p>Arabisch unterscheidet bei «du», «ihr» und «sie (Pl.)» zwischen männlich und weiblich und hat für zwei Personen eigene Dualformen. Gemischte Gruppen stehen im Maskulinum. Da die Verbform die Person schon zeigt, lässt man das Subjektpronomen meist weg: <bdi class="ar" lang="ar">أَكْتُبُ</bdi> = «ich schreibe». Die Karten üben die acht häufigsten Personen.</p>
+      <table class="stack" id="pron2"><thead><tr><th>Pronomen</th><th>Deutsch</th><th>Hinweis</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="sec" id="g-suffix"><h2>Pronomen als Endungen</h2>
+      <p>Besitz («mein»), Objekt («mich») und Pronomen nach Präpositionen («mit mir») werden mit denselben Endungen ausgedrückt – nur «mein» (-ī) und «mich» (-nī) unterscheiden sich.</p>
+      <table class="stack" id="suff"><thead><tr><th>Person</th><th>Endung</th><th>am Nomen</th><th>am Verb</th><th>an Präposition</th></tr></thead><tbody></tbody></table>
+      <ul style="margin-top:12px">
+        <li>Ein <bdi class="ar" lang="ar">ة</bdi> wird vor Endungen zu <bdi class="ar" lang="ar">ت</bdi>: <span class="ex" data-de="mein Auto">سَيَّارَتِي</span></li>
+        <li>Nach i, ī oder ay wird -hu zu -hi und -hum zu -him: <span class="ex" data-de="in ihm">فِيهِ</span> <span class="ex" data-de="auf ihnen">عَلَيْهِمْ</span></li>
+        <li><bdi class="ar" lang="ar">عَلَى</bdi> und <bdi class="ar" lang="ar">إِلَى</bdi> werden zu <bdi class="ar" lang="ar">عَلَيْـ</bdi>/<bdi class="ar" lang="ar">إِلَيْـ</bdi>: <span class="ex" data-de="zu mir">إِلَيَّ</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-demo"><h2>Hinweiswörter (Demonstrativa)</h2>
+      <table class="stack"><thead><tr><th></th><th>nah («dieser»)</th><th>fern («jener»)</th></tr></thead><tbody>
+        <tr><td>männlich Sg.</td><td><span class="ex" data-de="">هٰذَا</span></td><td><span class="ex" data-de="">ذٰلِكَ</span></td></tr>
+        <tr><td>weiblich Sg. / Dinge-Plural</td><td><span class="ex" data-de="">هٰذِهِ</span></td><td><span class="ex" data-de="">تِلْكَ</span></td></tr>
+        <tr><td>Plural (Personen)</td><td><span class="ex" data-de="">هٰؤُلَاءِ</span></td><td><span class="ex" data-de="">أُولٰئِكَ</span></td></tr>
+      </tbody></table>
+      <p style="margin-top:12px">Folgt ein Nomen <b>mit</b> Artikel, heisst es «dieses …»; folgt ein Nomen <b>ohne</b> Artikel, entsteht ein Satz «Das ist …». Für «Das ist das …» schiebt man ein Pronomen ein.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="dieses Buch">هٰذَا الْكِتَابُ</span></li>
+        <li><span class="ex" data-de="Das ist ein Buch.">هٰذَا كِتَابٌ</span></li>
+        <li><span class="ex" data-de="Das ist das Buch.">هٰذَا هُوَ الْكِتَابُ</span></li>
+        <li><span class="ex" data-de="diese Bücher (Dinge → هٰذِهِ)">هٰذِهِ الْكُتُبُ</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-rel"><h2>Relativsätze</h2>
+      <p>Relativpronomen (<bdi class="ar" lang="ar">الَّذِي</bdi> m. Sg., <bdi class="ar" lang="ar">الَّتِي</bdi> f. Sg. und Dinge-Plural, <bdi class="ar" lang="ar">الَّذِينَ</bdi> m. Pl.) stehen <b>nur nach bestimmten Nomen</b>. Nach unbestimmten Nomen folgt der Relativsatz ohne Einleitung. Bezieht sich der Relativsatz auf ein Objekt, wird dieses im Satz mit einer Pronomen-Endung wieder aufgenommen.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="der Mann, der hier wohnt">الرَّجُلُ الَّذِي يَسْكُنُ هُنَا</span></li>
+        <li><span class="ex" data-de="ein Mann, der hier wohnt (ohne Pronomen)">رَجُلٌ يَسْكُنُ هُنَا</span></li>
+        <li><span class="ex" data-de="das Buch, das ich gelesen habe (wörtl.: das ich es gelesen habe)">الْكِتَابُ الَّذِي قَرَأْتُهُ</span></li>
+        <li><span class="ex" data-de="die Stadt, die ich besucht habe">الْمَدِينَةُ الَّتِي زُرْتُهَا</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-frage"><h2>Fragen</h2>
+      <p>Ja/Nein-Fragen beginnen mit <bdi class="ar" lang="ar">هَلْ</bdi> (oder <bdi class="ar" lang="ar">أَ</bdi>); die Wortstellung ändert sich nicht. W-Fragen stehen am Satzanfang. <bdi class="ar" lang="ar">مَا</bdi> «was» steht vor Nomen, <bdi class="ar" lang="ar">مَاذَا</bdi> vor Verben. Nach <bdi class="ar" lang="ar">كَمْ</bdi> «wie viele» folgt der Singular im Akkusativ. Das arabische Fragezeichen ist gespiegelt: <bdi class="ar" lang="ar">؟</bdi></p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Bist du Student?">هَلْ أَنْتَ طَالِبٌ</span></li>
+        <li><span class="ex" data-de="Was trinkst du?">مَاذَا تَشْرَبُ</span></li>
+        <li><span class="ex" data-de="Was ist das?">مَا هٰذَا</span></li>
+        <li><span class="ex" data-de="Wie viele Bücher?">كَمْ كِتَابًا</span></li>
+        <li><span class="ex" data-de="Wie alt bist du? (wörtl.: wie viel ist dein Alter)">كَمْ عُمْرُكَ</span></li>
+      </ul>
+    </div>
+
+    <h2 class="grp">Satz</h2>
+    <div class="sec" id="g-satz"><h2>Nominal- und Verbalsatz</h2>
+      <p><b>Nominalsatz:</b> Er beginnt mit einem Nomen oder Pronomen. Im Präsens gibt es kein «sein» – Subjekt (meist bestimmt) und Aussage (meist unbestimmt) stehen nebeneinander, beide im Nominativ. Ist das Subjekt unbestimmt, steht eine Ortsangabe voran.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Das Haus ist gross.">الْبَيْتُ كَبِيرٌ</span></li>
+        <li><span class="ex" data-de="Ich bin Student.">أَنَا طَالِبٌ</span></li>
+        <li><span class="ex" data-de="Im Haus ist ein Mann. (unbestimmtes Subjekt am Ende)">فِي الْبَيْتِ رَجُلٌ</span></li>
+      </ul>
+      <p><b>Verbalsatz:</b> Er beginnt mit dem Verb (Verb – Subjekt – Objekt). Steht das Verb <b>vor</b> dem Subjekt, bleibt es im Singular und passt sich nur im Genus an. Steht das Subjekt voran, stimmt das Verb voll überein.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Der Student schrieb einen Brief.">كَتَبَ الطَّالِبُ رِسَالَةً</span></li>
+        <li><span class="ex" data-de="Die Studenten gingen. (Verb im Singular)">ذَهَبَ الطُّلَّابُ</span></li>
+        <li><span class="ex" data-de="Die Studenten, sie gingen. (Verb im Plural)">الطُّلَّابُ ذَهَبُوا</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-haben"><h2>«haben» und «es gibt»</h2>
+      <p>Ein Verb «haben» gibt es nicht. Man verwendet Präpositionen mit Pronomen-Endung – die Sache, die man hat, ist dabei grammatisch das Subjekt.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Ich habe ein Auto. (عِنْدَ: besitzen)">عِنْدِي سَيَّارَةٌ</span></li>
+        <li><span class="ex" data-de="Ich habe einen Bruder. (لِـ: Zugehörigkeit)">لِي أَخٌ</span></li>
+        <li><span class="ex" data-de="Ich habe einen Stift dabei. (مَعَ: bei sich haben)">مَعِي قَلَمٌ</span></li>
+        <li><span class="ex" data-de="Ich hatte ein Auto. (Vergangenheit mit كَانَ)">كَانَ عِنْدِي سَيَّارَةٌ</span></li>
+      </ul>
+      <p>«Es gibt» heisst <bdi class="ar" lang="ar">هُنَاكَ</bdi> oder <bdi class="ar" lang="ar">يُوجَدُ</bdi>: <span class="ex" data-de="Es gibt ein Problem.">هُنَاكَ مُشْكِلَةٌ</span></p>
+    </div>
+
+    <div class="sec" id="g-praep"><h2>Präpositionen</h2>
+      <p>Nach Präpositionen steht immer der <b>Genitiv</b>. <bdi class="ar" lang="ar">بِـ</bdi> (mit, durch), <bdi class="ar" lang="ar">لِـ</bdi> (für) und <bdi class="ar" lang="ar">كَـ</bdi> (wie) werden direkt an das Wort geschrieben. <bdi class="ar" lang="ar">مِنْ</bdi> wird vor dem Artikel zu <bdi class="ar" lang="ar">مِنَ</bdi>.</p>
+      <p>Häufig: <bdi class="ar" lang="ar">فِي</bdi> in · <bdi class="ar" lang="ar">عَلَى</bdi> auf · <bdi class="ar" lang="ar">مِنْ</bdi> von, aus · <bdi class="ar" lang="ar">إِلَى</bdi> nach, zu · <bdi class="ar" lang="ar">عَنْ</bdi> über (Thema) · <bdi class="ar" lang="ar">مَعَ</bdi> mit · <bdi class="ar" lang="ar">عِنْدَ</bdi> bei · <bdi class="ar" lang="ar">قَبْلَ</bdi> vor · <bdi class="ar" lang="ar">بَعْدَ</bdi> nach · <bdi class="ar" lang="ar">تَحْتَ</bdi> unter · <bdi class="ar" lang="ar">فَوْقَ</bdi> über · <bdi class="ar" lang="ar">أَمَامَ</bdi> vor · <bdi class="ar" lang="ar">خَلْفَ</bdi> hinter · <bdi class="ar" lang="ar">بَيْنَ</bdi> zwischen</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="aus der Stadt">مِنَ الْمَدِينَةِ</span></li>
+        <li><span class="ex" data-de="mit dem Auto">بِالسَّيَّارَةِ</span></li>
+        <li><span class="ex" data-de="auf dem Tisch">عَلَى الطَّاوِلَةِ</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-kana"><h2>kāna und inna mit ihren «Schwestern»</h2>
+      <p><b>kāna («sein») und verwandte Verben</b> setzen die Aussage in den <b>Akkusativ</b>. Damit bildet man «sein» in Vergangenheit und Zukunft. Gleich verhalten sich <bdi class="ar" lang="ar">لَيْسَ</bdi> (nicht sein), <bdi class="ar" lang="ar">أَصْبَحَ</bdi> / <bdi class="ar" lang="ar">صَارَ</bdi> (werden) und <bdi class="ar" lang="ar">مَا زَالَ</bdi> (noch immer sein).</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Das Wetter war schön.">كَانَ الطَّقْسُ جَمِيلًا</span></li>
+        <li><span class="ex" data-de="Das Wetter wird schön sein.">سَيَكُونُ الطَّقْسُ جَمِيلًا</span></li>
+        <li><span class="ex" data-de="Er ist Arzt geworden.">أَصْبَحَ طَبِيبًا</span></li>
+      </ul>
+      <p><b>inna und verwandte Partikeln</b> setzen dagegen das <b>Subjekt</b> in den Akkusativ; Pronomen werden als Endung angehängt. Dazu gehören <bdi class="ar" lang="ar">أَنَّ</bdi> (dass), <bdi class="ar" lang="ar">لِأَنَّ</bdi> (weil), <bdi class="ar" lang="ar">لٰكِنَّ</bdi> (aber), <bdi class="ar" lang="ar">كَأَنَّ</bdi> (als ob) und <bdi class="ar" lang="ar">لَعَلَّ</bdi> (vielleicht). <bdi class="ar" lang="ar">إِنَّ</bdi> selbst bekräftigt («wahrlich») und steht oft am Anfang von Aussagen.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Das Haus ist (wirklich) gross.">إِنَّ الْبَيْتَ كَبِيرٌ</span></li>
+        <li><span class="ex" data-de="Ich weiss, dass du beschäftigt bist.">أَعْرِفُ أَنَّكَ مَشْغُولٌ</span></li>
+        <li><span class="ex" data-de="weil er krank ist">لِأَنَّهُ مَرِيضٌ</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-konj"><h2>Konjunktionen und Nebensätze</h2>
+      <ul>
+        <li><bdi class="ar" lang="ar">وَ</bdi> «und» und <bdi class="ar" lang="ar">فَـ</bdi> «und dann, also» werden ans nächste Wort geschrieben; <bdi class="ar" lang="ar">ثُمَّ</bdi> «danach», <bdi class="ar" lang="ar">أَوْ</bdi> «oder», <bdi class="ar" lang="ar">لٰكِنْ</bdi> «aber», <bdi class="ar" lang="ar">بَلْ</bdi> «sondern».</li>
+        <li><bdi class="ar" lang="ar">أَنْ</bdi> «dass, zu» steht vor Verben (mit Subjunktiv), <bdi class="ar" lang="ar">أَنَّ</bdi> «dass» vor Nomen oder Pronomen.</li>
+        <li>Zeit: <bdi class="ar" lang="ar">عِنْدَمَا</bdi> «als, wenn», <bdi class="ar" lang="ar">قَبْلَ أَنْ</bdi> «bevor», <bdi class="ar" lang="ar">بَعْدَ أَنْ</bdi> «nachdem», <bdi class="ar" lang="ar">حَتَّى</bdi> «bis, damit».</li>
+        <li>Bedingung: <bdi class="ar" lang="ar">إِذَا</bdi> für mögliche Fälle (meist mit Perfekt, aber Bedeutung Gegenwart/Zukunft), <bdi class="ar" lang="ar">لَوْ</bdi> für unwirkliche Fälle; der Hauptsatz beginnt dann oft mit <bdi class="ar" lang="ar">لَـ</bdi>.</li>
+      </ul>
+      <ul class="exl">
+        <li><span class="ex" data-de="Ich will gehen. (wörtl.: dass ich gehe)">أُرِيدُ أَنْ أَذْهَبَ</span></li>
+        <li><span class="ex" data-de="Als ich ankam, schlief er.">عِنْدَمَا وَصَلْتُ كَانَ نَائِمًا</span></li>
+        <li><span class="ex" data-de="Wenn du kommst, gehen wir.">إِذَا جِئْتَ ذَهَبْنَا</span></li>
+        <li><span class="ex" data-de="Wenn ich reich wäre, würde ich reisen.">لَوْ كُنْتُ غَنِيًّا لَسَافَرْتُ</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-neg"><h2>Verneinung</h2>
+      <p>Die Verneinung hängt von Zeit und Satzart ab:</p>
+      <table class="stack"><thead><tr><th>Partikel</th><th>Verwendung</th><th>Beispiel</th></tr></thead><tbody>
+        <tr><td><bdi class="ar" lang="ar">لَا</bdi></td><td>Präsens</td><td><span class="ex" data-de="ich weiss nicht">لَا أَعْرِفُ</span></td></tr>
+        <tr><td><bdi class="ar" lang="ar">لَمْ</bdi></td><td>Vergangenheit, + Jussiv (Präsensform)</td><td><span class="ex" data-de="ich habe nicht geschrieben">لَمْ أَكْتُبْ</span></td></tr>
+        <tr><td><bdi class="ar" lang="ar">مَا</bdi></td><td>Vergangenheit, + Perfekt (eher mündlich)</td><td><span class="ex" data-de="ich habe nicht verstanden">مَا فَهِمْتُ</span></td></tr>
+        <tr><td><bdi class="ar" lang="ar">لَنْ</bdi></td><td>Zukunft, + Subjunktiv</td><td><span class="ex" data-de="ich werde nicht gehen">لَنْ أَذْهَبَ</span></td></tr>
+        <tr><td><bdi class="ar" lang="ar">لَا</bdi> + Jussiv</td><td>Verbot</td><td><span class="ex" data-de="Schreib nicht!">لَا تَكْتُبْ</span></td></tr>
+        <tr><td><bdi class="ar" lang="ar">لَيْسَ</bdi></td><td>Nominalsatz («ist nicht»), wird wie ein Verb konjugiert</td><td><span class="ex" data-de="Ich bin nicht müde.">لَسْتُ تَعْبَانَ</span></td></tr>
+        <tr><td><bdi class="ar" lang="ar">غَيْرُ</bdi></td><td>«nicht-, un-» vor Adjektiven</td><td><span class="ex" data-de="nicht möglich">غَيْرُ مُمْكِنٍ</span></td></tr>
+      </tbody></table>
+    </div>
+
+    <h2 class="grp">Verb</h2>
+    <div class="sec" id="g-verb"><h2>Zeiten und Grundform</h2>
+      <p>Arabische Verben haben zwei Grundzeiten:</p>
+      <ul>
+        <li><b>Perfekt</b> – abgeschlossene Handlung, meist Vergangenheit. Die Person steht in einer <b>Endung</b>.</li>
+        <li><b>Imperfekt</b> – nicht abgeschlossene Handlung, meist Gegenwart. Die Person steht in einer <b>Vorsilbe</b> (a-, ta-, ya-, na-), teils mit Endung.</li>
+      </ul>
+      <p>Einen Infinitiv gibt es nicht. Als Grundform im Wörterbuch dient die 3. Person Singular männlich Perfekt: <bdi class="ar" lang="ar">كَتَبَ</bdi> «er schrieb» steht für «schreiben». Dazu lernt man den Vokal des Imperfekts (<bdi class="ar" lang="ar">يَكْتُبُ</bdi> mit u, <bdi class="ar" lang="ar">يَشْرَبُ</bdi> mit a, <bdi class="ar" lang="ar">يَجْلِسُ</bdi> mit i) – er ist bei Grundverben nicht vorhersagbar. Auf den Verbkarten steht deshalb immer das Paar oben rechts.</p>
+    </div>
+
+    <div class="sec" id="g-konjug"><h2>Konjugation am Beispiel كَتَبَ</h2>
+      <p>Alle 13 Personen; die Karten üben die acht fett markierten.</p>
+      <table class="stack" id="konj"><thead><tr><th>Person</th><th>Perfekt</th><th>Imperfekt</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="sec" id="g-modi"><h2>Modi des Imperfekts und Befehlsform</h2>
+      <p>Das Imperfekt hat drei Modi, die sich nur in der Endung unterscheiden. Welcher Modus steht, bestimmt das Wort davor.</p>
+      <table class="stack" id="modi"><thead><tr><th>Modus</th><th>er</th><th>sie (Pl.)</th><th>steht nach</th></tr></thead><tbody></tbody></table>
+      <p style="margin-top:12px"><b>Befehlsform (Imperativ):</b> Man nimmt die Jussiv-Form der 2. Person, streicht die Vorsilbe ta- und setzt – wo zwei Konsonanten aufeinandertreffen – ein Verbindungs-Alif davor (mit u, wenn das Imperfekt u hat, sonst mit i). Verneinte Befehle bildet man mit <bdi class="ar" lang="ar">لَا</bdi> + Jussiv.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Schreib! (m.)">اُكْتُبْ</span> <span class="ex" data-de="Schreib! (f.)">اُكْتُبِي</span> <span class="ex" data-de="Schreibt!">اُكْتُبُوا</span></li>
+        <li><span class="ex" data-de="Trink!">اِشْرَبْ</span> <span class="ex" data-de="Setz dich!">اِجْلِسْ</span></li>
+        <li><span class="ex" data-de="Schick! (Form IV)">أَرْسِلْ</span> <span class="ex" data-de="Sprich! (Form V)">تَكَلَّمْ</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-zeit"><h2>Zukunft, Verlauf und Vorvergangenheit</h2>
+      <table class="stack"><thead><tr><th>Form</th><th>Bildung</th><th>Beispiel</th></tr></thead><tbody>
+        <tr><td>Zukunft</td><td><bdi class="ar" lang="ar">سَـ</bdi> oder <bdi class="ar" lang="ar">سَوْفَ</bdi> + Imperfekt</td><td><span class="ex" data-de="ich werde gehen">سَأَذْهَبُ</span></td></tr>
+        <tr><td>Verlauf / Gewohnheit in der Vergangenheit</td><td><bdi class="ar" lang="ar">كَانَ</bdi> + Imperfekt</td><td><span class="ex" data-de="er schrieb gerade / pflegte zu schreiben">كَانَ يَكْتُبُ</span></td></tr>
+        <tr><td>«schon» (vollendet)</td><td><bdi class="ar" lang="ar">قَدْ</bdi> + Perfekt</td><td><span class="ex" data-de="er hat bereits geschrieben">قَدْ كَتَبَ</span></td></tr>
+        <tr><td>Vorvergangenheit</td><td><bdi class="ar" lang="ar">كَانَ قَدْ</bdi> + Perfekt</td><td><span class="ex" data-de="er hatte geschrieben">كَانَ قَدْ كَتَبَ</span></td></tr>
+        <tr><td>«noch immer»</td><td><bdi class="ar" lang="ar">مَا زَالَ</bdi> + Imperfekt</td><td><span class="ex" data-de="er schreibt noch immer">مَا زَالَ يَكْتُبُ</span></td></tr>
+        <tr><td>«vielleicht»</td><td><bdi class="ar" lang="ar">قَدْ</bdi> + Imperfekt</td><td><span class="ex" data-de="vielleicht schreibt er">قَدْ يَكْتُبُ</span></td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="sec" id="g-stamm"><h2>Verbstämme (Formen I–X)</h2>
+      <p>Aus einer Wurzel lassen sich nach festen Mustern abgeleitete Verbstämme bilden, die die Bedeutung abwandeln. Die Muster werden mit der Musterwurzel f-ʿ-l dargestellt. Anders als bei Form I sind bei den Formen II–X das Imperfekt, das Verbalsubstantiv und die Partizipien vollständig vorhersagbar. Form IX ist selten (Farben: <bdi class="ar" lang="ar">اِحْمَرَّ</bdi> «rot werden»).</p>
+      <table class="stack" id="stamm"><thead><tr><th>Form</th><th>Muster</th><th>Bedeutung</th><th>Perfekt</th><th>Imperfekt</th><th>Maṣdar</th><th>Partizip</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="sec" id="g-partizip"><h2>Partizipien und Verbalsubstantiv (Maṣdar)</h2>
+      <p><b>Aktives Partizip</b> («tuend, der Tuende»): bei Form I <bdi class="ar" lang="ar">فَاعِل</bdi>, bei den anderen Formen Vorsilbe mu- und i vor dem letzten Konsonanten. Es dient als Adjektiv, als Personenbezeichnung und oft für einen gegenwärtigen Zustand. <b>Passives Partizip</b> («getan»): bei Form I <bdi class="ar" lang="ar">مَفْعُول</bdi>, sonst mu- mit a vor dem letzten Konsonanten.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Schreiber / schreibend">كَاتِب</span> <span class="ex" data-de="geschrieben">مَكْتُوب</span></li>
+        <li><span class="ex" data-de="Lehrer (aktiv, Form II)">مُدَرِّس</span> <span class="ex" data-de="unterrichtet (passiv)">مُدَرَّس</span></li>
+        <li><span class="ex" data-de="Ich gehe (gerade). – Partizip statt Verb">أَنَا ذَاهِبٌ</span></li>
+      </ul>
+      <p><b>Maṣdar</b> ist das Verbalsubstantiv («das Schreiben»). Bei Form I gibt es viele Muster, die man mitlernt; ab Form II ist es regelmässig (siehe Tabelle der Stammformen). Mit <bdi class="ar" lang="ar">أَنْ</bdi> + Verb lässt es sich oft austauschen.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="das Schreiben">كِتَابَة</span> <span class="ex" data-de="das Lernen, Studium">دِرَاسَة</span> <span class="ex" data-de="das Trinken">شُرْب</span> <span class="ex" data-de="das Gehen">ذَهَاب</span></li>
+        <li><span class="ex" data-de="Ich mag das Lesen.">أُحِبُّ الْقِرَاءَةَ</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-passiv"><h2>Passiv</h2>
+      <p>Das Passiv wird durch andere Vokale im Verb gebildet: im Perfekt u–i (<bdi class="ar" lang="ar">كُتِبَ</bdi>), im Imperfekt u–a (<bdi class="ar" lang="ar">يُكْتَبُ</bdi>). Der Handelnde wird meist nicht genannt. Da die Vokale selten geschrieben werden, erkennt man das Passiv oft nur aus dem Zusammenhang; im Alltag nutzt man häufig Form VII oder umschreibt.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="er schrieb → es wurde geschrieben">كَتَبَ</span> → <span class="ex" data-de="">كُتِبَ</span></li>
+        <li><span class="ex" data-de="Der Brief wurde geschrieben.">كُتِبَتِ الرِّسَالَةُ</span></li>
+        <li><span class="ex" data-de="Arabisch wird hier gesprochen.">تُتَكَلَّمُ الْعَرَبِيَّةُ هُنَا</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-schwach"><h2>Schwache und unregelmässige Verben</h2>
+      <p>Enthält die Wurzel ein <bdi class="ar" lang="ar">و</bdi> oder <bdi class="ar" lang="ar">ي</bdi>, eine Hamza oder zweimal denselben Konsonanten, verändert sich das Verb bei der Konjugation. Die Veränderungen folgen festen Typen. Auf den Verbkarten sind alle Formen ausgeschrieben.</p>
+      <table class="stack" id="schwach"><thead><tr><th>Typ</th><th>Was passiert</th><th>er (Perf.)</th><th>ich (Perf.)</th><th>er (Imperf.)</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <h2 class="grp">Weiteres</h2>
+    <div class="sec" id="g-zahlen"><h2>Zahlen und Zählen</h2>
+      <p>Das Zählen ist einer der kompliziertesten Bereiche, die Grundregeln sind aber überschaubar:</p>
+      <table class="stack"><thead><tr><th>Zahl</th><th>Regel</th><th>Beispiel</th></tr></thead><tbody>
+        <tr><td>1 und 2</td><td>Singular bzw. Dual genügt; die Zahl kann als Adjektiv folgen</td><td><span class="ex" data-de="ein Buch">كِتَابٌ وَاحِدٌ</span> <span class="ex" data-de="zwei Bücher">كِتَابَانِ</span></td></tr>
+        <tr><td>3–10</td><td>Nomen im <b>Plural, Genitiv</b>; die Zahl hat das «umgekehrte» Genus: bei männlichem Nomen mit <bdi class="ar" lang="ar">ة</bdi>, bei weiblichem ohne</td><td><span class="ex" data-de="drei Bücher (m.)">ثَلَاثَةُ كُتُبٍ</span> <span class="ex" data-de="drei Autos (f.)">ثَلَاثُ سَيَّارَاتٍ</span></td></tr>
+        <tr><td>11–99</td><td>Nomen im <b>Singular, Akkusativ</b></td><td><span class="ex" data-de="elf Bücher">أَحَدَ عَشَرَ كِتَابًا</span> <span class="ex" data-de="zwanzig Studenten">عِشْرُونَ طَالِبًا</span></td></tr>
+        <tr><td>100, 1000 …</td><td>Nomen im <b>Singular, Genitiv</b></td><td><span class="ex" data-de="hundert Bücher">مِئَةُ كِتَابٍ</span> <span class="ex" data-de="tausend Jahre">أَلْفُ سَنَةٍ</span></td></tr>
+        <tr><td>21, 35 …</td><td>Einer vor Zehner, verbunden mit «und»</td><td><span class="ex" data-de="fünfundzwanzig">خَمْسَةٌ وَعِشْرُونَ</span></td></tr>
+      </tbody></table>
+      <p style="margin-top:12px"><b>Ordnungszahlen</b> folgen dem Muster <bdi class="ar" lang="ar">فَاعِل</bdi> und verhalten sich wie Adjektive (Ausnahme: <bdi class="ar" lang="ar">أَوَّل</bdi> «erster»): <span class="ex" data-de="die dritte Lektion">الدَّرْسُ الثَّالِثُ</span> <span class="ex" data-de="die erste Stunde">السَّاعَةُ الْأُولَى</span></p>
+      <p>Ziffern werden – auch in arabischem Text – von links nach rechts geschrieben (siehe Tab «Alphabet»).</p>
+    </div>
+
+
+    <div class="sec" id="g-tunesisch"><h2>Tunesisches Arabisch (Derja)</h2>
+      <p>Die Alltagssprache in Tunesien ist die <b>Derja</b>. Sie geht auf das Arabische zurück, hat aber viele Wörter aus dem Berberischen, Französischen, Italienischen und Türkischen aufgenommen. Geschrieben wird sie informell – mal in arabischer Schrift, mal mit lateinischen Buchstaben und Ziffern (z. B. <i>3aslema</i>, <i>7liib</i>). Eine feste Rechtschreibung gibt es nicht. Auf den tunesischen Karten steht deshalb die Schreibweise ohne Vokalzeichen und darunter eine Lautschrift für die tunesische Aussprache.</p>
+      <h3>Wichtige Unterschiede zum Hocharabisch</h3>
+      <ul>
+        <li><b>Keine Fallendungen, kein Dual beim Verb</b>, und die weiblichen Pluralformen fehlen.</li>
+        <li><b>«du» ist für Männer und Frauen gleich:</b> <bdi class="ar" lang="ar">إنتي</bdi> (inti), Verb <i>tiktib</i> «du schreibst».</li>
+        <li><b>Präsens:</b> «ich» beginnt mit n-, «wir» mit n- und endet auf -u: <i>niktib</i> «ich schreibe», <i>niktbu</i> «wir schreiben».</li>
+        <li><b>Verneinung mit ma … -ʃ</b> um das Verb: <i>ma fhimtiʃ</i> «ich habe nicht verstanden», <i>ma naʕrafʃ</i> «ich weiss nicht».</li>
+        <li><b>Zukunft</b> mit <i>bæʃ</i> oder einfach <i>tawwa</i> («gleich»): <i>bæʃ nimʃi</i> «ich werde gehen».</li>
+        <li><b>«es gibt»</b> heisst <i>famma</i>, «es gibt nicht» <i>ma fammæːʃ</i>.</li>
+        <li><b>Aussprache:</b> <bdi class="ar" lang="ar">ج</bdi> wird wie «j» in «Journal» gesprochen (ʒ); kurze Vokale fallen oft weg, sodass Wörter mit zwei Konsonanten beginnen (<i>ktib</i>, <i>mʃa</i>); langes a klingt oft wie ä (æː).</li>
+        <li><b>Eigene Wörter:</b> <i>barʃa</i> (viel), <i>tawwa</i> (jetzt), <i>baːhi</i> (gut), <i>karhba</i> (Auto), <i>ħuːt</i> (Fisch), <i>zuːz</i> (zwei).</li>
+      </ul>
+      <p>Zum Hören eignen sich am besten Aufnahmen von Muttersprachlern (z. B. über den Forvo-Link oder tunesische Videos und Podcasts). Die Computerstimme spricht nur Hocharabisch.</p>
+    </div>
+    <div class="sec" id="g-dialekt"><h2>Hocharabisch und Dialekte</h2>
+      <p>Hocharabisch ist die gemeinsame Schrift-, Medien- und Bildungssprache aller arabischen Länder. Im Alltag spricht man regionale Dialekte (z. B. ägyptisch, levantinisch, golfarabisch, marokkanisch), die sich in Aussprache, Wortschatz und Grammatik teils stark unterscheiden: Fallendungen fehlen, Dual und Femininplural werden selten benutzt, die Verneinung und die Zukunft werden anders gebildet. Hocharabisch wird überall verstanden und ist die beste Grundlage, um später einen Dialekt zu lernen.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ DATEN + AUSSPRACHE (ohne DOM) ============ -->
+<script id="core">
+const VOCAB = `
+# Begrüssung & Ausdrücke
+مَرْحَبًا|Hallo
+السَّلَامُ عَلَيْكُمْ|Friede sei mit euch (Gruss)
+وَعَلَيْكُمُ السَّلَام|Und mit euch sei Friede (Antwort)
+صَبَاحُ الْخَيْر|Guten Morgen
+صَبَاحُ النُّور|Guten Morgen (Antwort)
+مَسَاءُ الْخَيْر|Guten Abend
+مَسَاءُ النُّور|Guten Abend (Antwort)
+تُصْبِحُ عَلَى خَيْر|Gute Nacht
+مَعَ السَّلَامَة|Auf Wiedersehen
+إِلَى اللِّقَاء|Bis bald
+شُكْرًا|Danke
+شُكْرًا جَزِيلًا|Vielen Dank
+عَفْوًا|Gern geschehen
+مِنْ فَضْلِك|Bitte (bei einer Bitte)
+نَعَم|ja
+لَا|nein
+آسِف|Es tut mir leid (m.)
+مَعْذِرَةً|Entschuldigung
+كَيْفَ حَالُك|Wie geht es dir?
+بِخَيْر|gut (mir geht es gut)
+الْحَمْدُ لِلّٰه|Gott sei Dank
+إِنْ شَاءَ اللّٰه|So Gott will
+أَهْلًا وَسَهْلًا|Willkommen
+تَشَرَّفْنَا|Freut mich (Sie kennenzulernen)
+طَيِّب|gut, in Ordnung
+بِالتَّأْكِيد|sicher, natürlich
+مَا اسْمُك|Wie heisst du?
+اِسْمِي|Mein Name ist …
+لَا بَأْس|kein Problem
+تَفَضَّل|Bitte schön (beim Anbieten)
+مَبْرُوك|Herzlichen Glückwunsch
+أَهْلًا|Hallo (informell)
+كَيْفَ الْحَال|Wie geht's?
+أَنَا بِخَيْر، شُكْرًا|Mir geht es gut, danke
+وَأَنْتَ|Und du? (m.)
+أَهْلًا بِك|Willkommen (dir)
+يَوْمًا سَعِيدًا|Einen schönen Tag
+عِيد مُبَارَك|Gesegnetes Fest
+رَمَضَان كَرِيم|Gesegneter Ramadan
+سَلَامَتُك|Gute Besserung
+بِالْهَنَاء وَالشِّفَاء|Guten Appetit, wohl bekomm's
+لَا أَفْهَم|Ich verstehe nicht
+لَا أَعْرِف|Ich weiss nicht
+مَرَّةً أُخْرَى، مِنْ فَضْلِك|Noch einmal, bitte
+بِبُطْء، مِنْ فَضْلِك|Langsam, bitte
+هَلْ تَتَكَلَّمُ الْعَرَبِيَّة|Sprichst du Arabisch?
+أَيْنَ الْحَمَّام|Wo ist die Toilette?
+بِكَمْ هٰذَا|Wie viel kostet das?
+أَنَا مِنْ سُوِيسْرَا|Ich komme aus der Schweiz
+تَشَرَّفْتُ بِمَعْرِفَتِك|Freut mich, dich kennenzulernen
+لَا شُكْرَ عَلَى وَاجِب|Keine Ursache
+حَظًّا سَعِيدًا|Viel Glück
+طَبْعًا|natürlich
+وَاللّٰه|wirklich, bei Gott
+مَا شَاءَ اللّٰه|Wie schön! (Bewunderung)
+عَلَى فِكْرَة|übrigens
+# Pronomen & Fragewörter
+أَنَا|ich
+أَنْتَ|du (m.)
+أَنْتِ|du (f.)
+هُوَ|er
+هِيَ|sie (Sg.)
+نَحْنُ|wir
+أَنْتُمْ|ihr
+هُمْ|sie (Pl.)
+مَنْ|wer
+مَا|was
+مَاذَا|was (vor Verben)
+أَيْن|wo
+مَتَى|wann
+كَيْف|wie
+لِمَاذَا|warum
+كَمْ|wie viel
+أَيّ|welcher
+مِنْ أَيْن|woher
+هَلْ|Fragepartikel (Ja/Nein-Frage)
+هٰذَا|dieser
+هٰذِهِ|diese
+ذٰلِكَ|jener
+تِلْكَ|jene
+هُنَا|hier
+هُنَاكَ|dort; es gibt
+كُلّ|jeder, alle
+بَعْض|einige
+شَيْء|etwas, Sache|أَشْيَاء
+لَا شَيْء|nichts
+أَحَد|jemand
+أَنْتُمَا|ihr beide
+هُمَا|sie beide
+أَنْتُنَّ|ihr (f.)
+هُنَّ|sie (Pl. f.)
+هٰؤُلَاءِ|diese (Pl.)
+أُولٰئِكَ|jene (Pl.)
+الَّتِي|die, welche (Relativpronomen f.)
+الَّذِينَ|die, welche (Relativpronomen Pl.)
+نَفْس|selbst
+إِلَى أَيْن|wohin
+مُنْذُ مَتَى|seit wann
+كَمْ مَرَّة|wie oft
+كُلُّ شَيْء|alles
+لَا أَحَد|niemand
+أَيُّ شَيْء|irgendetwas
+# Zahlen
+صِفْر|null
+وَاحِد|eins
+اِثْنَان|zwei
+ثَلَاثَة|drei
+أَرْبَعَة|vier
+خَمْسَة|fünf
+سِتَّة|sechs
+سَبْعَة|sieben
+ثَمَانِيَة|acht
+تِسْعَة|neun
+عَشَرَة|zehn
+أَحَدَ عَشَرَ|elf
+اِثْنَا عَشَرَ|zwölf
+عِشْرُون|zwanzig
+ثَلَاثُون|dreissig
+أَرْبَعُون|vierzig
+خَمْسُون|fünfzig
+سِتُّون|sechzig
+سَبْعُون|siebzig
+ثَمَانُون|achtzig
+تِسْعُون|neunzig
+مِئَة|hundert|مِئَات
+مِئَتَان|zweihundert
+أَلْف|tausend|آلَاف
+مِلْيُون|Million|مَلَايِين
+نِصْف|Hälfte
+رُبْع|Viertel|أَرْبَاع
+أَوَّل|erster
+ثَانٍ|zweiter
+ثَالِث|dritter
+رَقْم|Nummer, Zahl|أَرْقَام
+ثَلَاثَةَ عَشَرَ|dreizehn
+أَرْبَعَةَ عَشَرَ|vierzehn
+خَمْسَةَ عَشَرَ|fünfzehn
+سِتَّةَ عَشَرَ|sechzehn
+سَبْعَةَ عَشَرَ|siebzehn
+ثَمَانِيَةَ عَشَرَ|achtzehn
+تِسْعَةَ عَشَرَ|neunzehn
+ثَلَاثُمِئَة|dreihundert
+أَلْفَان|zweitausend
+مِلْيَار|Milliarde|مِلْيَارَات
+رَابِع|vierter
+خَامِس|fünfter
+سَادِس|sechster
+سَابِع|siebter
+ثَامِن|achter
+تَاسِع|neunter
+عَاشِر|zehnter
+ثُلُث|Drittel
+ضِعْف|das Doppelte
+عَدَد|Anzahl|أَعْدَاد
+فِي الْمِئَة|Prozent
+# Zeit
+يَوْم|Tag|أَيَّام
+لَيْلَة|Nacht|لَيَالٍ
+صَبَاح|Morgen (Tageszeit)
+ظُهْر|Mittag
+مَسَاء|Abend
+أُسْبُوع|Woche|أَسَابِيع
+شَهْر|Monat|شُهُور
+سَنَة|Jahr|سَنَوَات
+سَاعَة|Stunde; Uhr|سَاعَات
+دَقِيقَة|Minute|دَقَائِق
+ثَانِيَة|Sekunde|ثَوَانٍ
+وَقْت|Zeit|أَوْقَات
+الْيَوْم|heute
+أَمْس|gestern
+غَدًا|morgen (am nächsten Tag)
+الْآن|jetzt
+بَعْدَ|nach (zeitlich)
+قَبْلَ|vor (zeitlich)
+دَائِمًا|immer
+أَحْيَانًا|manchmal
+أَبَدًا|nie
+عَادَةً|normalerweise
+مُبَكِّرًا|früh
+مُتَأَخِّرًا|spät
+قَرِيبًا|bald
+الْأَحَد|Sonntag
+الِاثْنَيْن|Montag
+الثُّلَاثَاء|Dienstag
+الْأَرْبِعَاء|Mittwoch
+الْخَمِيس|Donnerstag
+الْجُمُعَة|Freitag
+السَّبْت|Samstag
+رَبِيع|Frühling
+صَيْف|Sommer
+خَرِيف|Herbst
+شِتَاء|Winter
+مَوْعِد|Termin|مَوَاعِيد
+تَارِيخ|Datum; Geschichte|تَوَارِيخ
+عُطْلَة|Ferien, Urlaub|عُطَل
+عِيد|Fest, Feiertag|أَعْيَاد
+قَرْن|Jahrhundert|قُرُون
+مُسْتَقْبَل|Zukunft
+مَاضٍ|Vergangenheit
+يَنَايِر|Januar
+فِبْرَايِر|Februar
+مَارِس|März
+أَبْرِيل|April
+مَايُو|Mai
+يُونْيُو|Juni
+يُولْيُو|Juli
+أُغُسْطُس|August
+سِبْتَمْبِر|September
+أُكْتُوبَر|Oktober
+نُوفَمْبِر|November
+دِيسَمْبِر|Dezember
+بَعْدَ غَد|übermorgen
+أَوَّلَ أَمْس|vorgestern
+الْأُسْبُوع الْقَادِم|nächste Woche
+الشَّهْر الْمَاضِي|letzten Monat
+السَّنَة الْقَادِمَة|nächstes Jahr
+مُنْتَصَفُ اللَّيْل|Mitternacht
+فَجْر|Morgendämmerung
+عَصْر|Nachmittag; Zeitalter
+غُرُوب|Sonnenuntergang
+لَحْظَة|Moment|لَحَظَات
+فَتْرَة|Zeitraum|فَتَرَات
+مُدَّة|Dauer
+فَوْرًا|sofort
+مُؤَخَّرًا|kürzlich
+يَوْمِيًّا|täglich
+أُسْبُوعِيًّا|wöchentlich
+سَنَوِيًّا|jährlich
+نِهَايَةُ الْأُسْبُوع|Wochenende
+عِيدُ الْمِيلَاد|Geburtstag; Weihnachten
+تَقْوِيم|Kalender
+# Familie & Menschen
+عَائِلَة|Familie|عَائِلَات
+أَب|Vater|آبَاء
+أُمّ|Mutter|أُمَّهَات
+اِبْن|Sohn|أَبْنَاء
+بِنْت|Tochter; Mädchen|بَنَات
+أَخ|Bruder|إِخْوَة
+أُخْت|Schwester|أَخَوَات
+جَدّ|Grossvater|أَجْدَاد
+جَدَّة|Grossmutter|جَدَّات
+زَوْج|Ehemann|أَزْوَاج
+زَوْجَة|Ehefrau|زَوْجَات
+عَمّ|Onkel (väterlicherseits)|أَعْمَام
+خَال|Onkel (mütterlicherseits)|أَخْوَال
+عَمَّة|Tante (väterlicherseits)|عَمَّات
+خَالَة|Tante (mütterlicherseits)|خَالَات
+طِفْل|Kind|أَطْفَال
+وَلَد|Junge|أَوْلَاد
+رَجُل|Mann|رِجَال
+اِمْرَأَة|Frau|نِسَاء
+نَاس|Leute
+شَخْص|Person|أَشْخَاص
+صَدِيق|Freund|أَصْدِقَاء
+صَدِيقَة|Freundin|صَدِيقَات
+جَار|Nachbar|جِيرَان
+ضَيْف|Gast|ضُيُوف
+حَفِيد|Enkel|أَحْفَاد
+أَهْل|Angehörige, Familie
+شَابّ|junger Mann|شَبَاب
+فَتَاة|junge Frau, Mädchen|فَتَيَات
+عَرُوس|Braut|عَرَائِس
+عَرِيس|Bräutigam|عِرْسَان
+زَمِيل|Kollege|زُمَلَاء
+سَيِّد|Herr|سَادَة
+سَيِّدَة|Dame, Frau (Anrede)|سَيِّدَات
+جِيل|Generation|أَجْيَال
+رَضِيع|Baby, Säugling|رُضَّع
+وَالِد|Vater (formell)
+وَالِدَة|Mutter (formell)
+وَالِدَان|Eltern
+أَقَارِب|Verwandte
+اِبْنُ عَمّ|Cousin (väterlicherseits)
+بِنْتُ عَمّ|Cousine (väterlicherseits)
+اِبْنُ أَخ|Neffe (Sohn des Bruders)
+حَفِيدَة|Enkelin|حَفِيدَات
+حَمَاة|Schwiegermutter
+صِهْر|Schwager; Schwiegersohn|أَصْهَار
+تَوْأَم|Zwilling|تَوَائِم
+خَطِيب|Verlobter
+خَطِيبَة|Verlobte
+أَرْمَلَة|Witwe|أَرَامِل
+يَتِيم|Waise|أَيْتَام
+عَجُوز|alte Person|عَجَائِز
+شَيْخ|alter Mann; Scheich|شُيُوخ
+عَازِب|ledig
+مُتَزَوِّج|verheiratet
+مُطَلَّق|geschieden
+حَبِيب|Geliebter, Liebling|أَحِبَّاء
+# Körper & Gesundheit
+جِسْم|Körper|أَجْسَام
+رَأْس|Kopf|رُؤُوس
+وَجْه|Gesicht|وُجُوه
+عَيْن|Auge|عُيُون
+أُذُن|Ohr|آذَان
+أَنْف|Nase|أُنُوف
+فَم|Mund|أَفْوَاه
+سِنّ|Zahn|أَسْنَان
+لِسَان|Zunge|أَلْسِنَة
+شَعْر|Haar
+يَد|Hand|أَيْدٍ
+ذِرَاع|Arm (Körperteil)|أَذْرُع
+إِصْبَع|Finger|أَصَابِع
+رِجْل|Bein|أَرْجُل
+قَدَم|Fuss|أَقْدَام
+ظَهْر|Rücken|ظُهُور
+بَطْن|Bauch|بُطُون
+قَلْب|Herz|قُلُوب
+دَم|Blut|دِمَاء
+رَقَبَة|Hals, Nacken|رِقَاب
+كَتِف|Schulter|أَكْتَاف
+صَدْر|Brust|صُدُور
+رُكْبَة|Knie|رُكَب
+جِلْد|Haut|جُلُود
+عَظْم|Knochen|عِظَام
+مَعِدَة|Magen
+صِحَّة|Gesundheit
+مَرَض|Krankheit|أَمْرَاض
+مَرِيض|krank|مَرْضَى
+طَبِيب|Arzt|أَطِبَّاء
+مُسْتَشْفَى|Krankenhaus|مُسْتَشْفَيَات
+دَوَاء|Medikament|أَدْوِيَة
+صَيْدَلِيَّة|Apotheke|صَيْدَلِيَّات
+أَلَم|Schmerz|آلَام
+حُمَّى|Fieber
+صُدَاع|Kopfschmerzen
+زُكَام|Schnupfen
+سُعَال|Husten
+جُرْح|Wunde|جُرُوح
+عِلَاج|Behandlung
+جَبْهَة|Stirn
+خَدّ|Wange|خُدُود
+ذَقْن|Kinn
+شَفَة|Lippe|شِفَاه
+حَاجِب|Augenbraue|حَوَاجِب
+رِئَة|Lunge|رِئَات
+كَبِد|Leber
+كُلْيَة|Niere|كُلًى
+دِمَاغ|Gehirn|أَدْمِغَة
+عَضَلَة|Muskel|عَضَلَات
+ظُفْر|Fingernagel|أَظَافِر
+إِبْهَام|Daumen
+كُوع|Ellbogen
+عِيَادَة|Arztpraxis|عِيَادَات
+وَصْفَة طِبِّيَّة|Rezept (Arzt)
+حُبُوب|Tabletten
+إِبْرَة|Spritze; Nadel
+ضَغْطُ الدَّم|Blutdruck
+حَسَاسِيَّة|Allergie
+إِسْهَال|Durchfall
+غَثَيَان|Übelkeit
+دُوَار|Schwindel
+كَسْر|Knochenbruch|كُسُور
+نَزْلَة بَرْد|Erkältung
+إِسْعَاف|Krankenwagen; Erste Hilfe
+طَوَارِئ|Notfall, Notaufnahme
+مُمَرِّض|Krankenpfleger|مُمَرِّضُون
+طَبِيبُ أَسْنَان|Zahnarzt
+تَعَب|Müdigkeit
+سَلِيم|gesund, unversehrt
+# Essen & Trinken
+طَعَام|Essen, Speise|أَطْعِمَة
+مَاء|Wasser|مِيَاه
+خُبْز|Brot
+لَحْم|Fleisch|لُحُوم
+دَجَاج|Huhn (Fleisch)
+سَمَك|Fisch|أَسْمَاك
+أَرُزّ|Reis
+بَيْض|Eier
+حَلِيب|Milch
+جُبْن|Käse
+زُبْدَة|Butter
+سُكَّر|Zucker
+مِلْح|Salz
+فُلْفُل|Pfeffer
+زَيْت|Öl|زُيُوت
+عَسَل|Honig
+شَاي|Tee
+قَهْوَة|Kaffee
+عَصِير|Saft|عَصَائِر
+فَاكِهَة|Obst|فَوَاكِه
+خُضَار|Gemüse
+تُفَّاحَة|Apfel|تُفَّاحَات
+مَوْزَة|Banane|مَوْزَات
+بُرْتُقَال|Orangen
+عِنَب|Trauben
+لَيْمُون|Zitrone
+بِطِّيخ|Wassermelone
+تَمْر|Datteln|تُمُور
+طَمَاطِم|Tomaten
+بَصَل|Zwiebeln
+ثُوم|Knoblauch
+بَطَاطِس|Kartoffeln
+جَزَر|Karotten
+خِيَار|Gurke
+زَيْتُون|Oliven
+حُمُّص|Kichererbsen, Hummus
+فَطُور|Frühstück
+غَدَاء|Mittagessen
+عَشَاء|Abendessen
+وَجْبَة|Mahlzeit|وَجَبَات
+حَلْوَى|Süssigkeiten
+كَعْكَة|Kuchen|كَعْكَات
+شُورْبَة|Suppe
+سَلَطَة|Salat|سَلَطَات
+مَشْرُوب|Getränk|مَشْرُوبَات
+جَائِع|hungrig|جِيَاع
+عَطْشَان|durstig|عِطَاش
+لَذِيذ|lecker
+حُلْو|süss
+مُرّ|bitter
+مَالِح|salzig
+كُوب|Glas, Becher|أَكْوَاب
+فِنْجَان|Tasse|فَنَاجِين
+صَحْن|Teller|صُحُون
+مِلْعَقَة|Löffel|مَلَاعِق
+شَوْكَة|Gabel|شَوْكَات
+سِكِّين|Messer|سَكَاكِين
+قَائِمَةُ الطَّعَام|Speisekarte
+حِسَاب|Rechnung|حِسَابَات
+لَحْمُ بَقَر|Rindfleisch
+لَحْمُ غَنَم|Lammfleisch
+فُول|Saubohnen (Ful)
+عَدَس|Linsen
+فَلَافِل|Falafel
+شَاوَرْمَا|Schawarma
+كُسْكُس|Couscous
+طَحِينَة|Tahini (Sesampaste)
+تَبُّولَة|Tabbouleh
+كُنَافَة|Kunafa
+بَقْلَاوَة|Baklava
+مُرَبَّى|Konfitüre
+كَرَز|Kirschen
+فَرَاوْلَة|Erdbeeren
+خَوْخ|Pfirsich
+مِشْمِش|Aprikose
+رُمَّان|Granatapfel
+تِين|Feigen
+فِطْر|Pilze
+بَاذِنْجَان|Aubergine
+فَاصُولِيَا|Bohnen
+بَازِلَّاء|Erbsen
+ذُرَة|Mais
+خَسّ|Kopfsalat
+كُوسَا|Zucchini
+نَعْنَاع|Minze
+بَقْدُونِس|Petersilie
+قِرْفَة|Zimt
+كَمُّون|Kreuzkümmel
+خَلّ|Essig
+طَحِين|Mehl
+مَاء مَعْدِنِيّ|Mineralwasser
+نَبِيذ|Wein
+كَأْس|Trinkglas|كُؤُوس
+زُجَاجَة|Flasche|زُجَاجَات
+إِبْرِيق|Kanne|أَبَارِيق
+طَبَق|Gericht; Teller|أَطْبَاق
+نِبَاتِيّ|vegetarisch; Vegetarier
+حَلَال|erlaubt (halal)
+حَرَام|verboten (religiös)
+مَشْوِيّ|gegrillt
+مَقْلِيّ|frittiert
+مَطْبُوخ|gekocht
+نَيِّئ|roh
+شَبْعَان|satt
+جُوع|Hunger
+عَطَش|Durst
+إِفْطَار|Fastenbrechen
+# Haus & Wohnen
+بَيْت|Haus|بُيُوت
+مَنْزِل|Wohnhaus, Zuhause|مَنَازِل
+شَقَّة|Wohnung|شُقَق
+غُرْفَة|Zimmer|غُرَف
+غُرْفَةُ النَّوْم|Schlafzimmer|غُرَفُ النَّوْم
+مَطْبَخ|Küche|مَطَابِخ
+حَمَّام|Badezimmer|حَمَّامَات
+صَالَة|Wohnzimmer, Halle|صَالَات
+بَاب|Tür|أَبْوَاب
+نَافِذَة|Fenster|نَوَافِذ
+جِدَار|Wand|جُدْرَان
+سَقْف|Zimmerdecke, Dach|أَسْقُف
+أَرْض|Boden; Erde|أَرَاضٍ
+دَرَج|Treppe
+طَابِق|Stockwerk|طَوَابِق
+مِفْتَاح|Schlüssel|مَفَاتِيح
+سَرِير|Bett|أَسِرَّة
+كُرْسِيّ|Stuhl|كَرَاسِيّ
+طَاوِلَة|Tisch|طَاوِلَات
+خِزَانَة|Schrank|خَزَائِن
+مِصْبَاح|Lampe|مَصَابِيح
+ثَلَّاجَة|Kühlschrank|ثَلَّاجَات
+فُرْن|Ofen|أَفْرَان
+غَسَّالَة|Waschmaschine|غَسَّالَات
+مِرْآة|Spiegel|مَرَايَا
+صُورَة|Bild, Foto|صُوَر
+سَجَّادَة|Teppich|سَجَاجِيد
+سِتَارَة|Vorhang|سَتَائِر
+وِسَادَة|Kissen|وَسَائِد
+بَطَّانِيَّة|Wolldecke|بَطَّانِيَّات
+حَدِيقَة|Garten|حَدَائِق
+كَهْرَبَاء|Strom, Elektrizität
+ضَوْء|Licht|أَضْوَاء
+تِلْفَاز|Fernseher|تِلْفَازَات
+هَاتِف|Telefon|هَوَاتِف
+حَاسُوب|Computer|حَوَاسِيب
+صَابُون|Seife
+مِنْشَفَة|Handtuch|مَنَاشِف
+إِيجَار|Miete
+أَثَاث|Möbel
+رَفّ|Regal|رُفُوف
+مَمَرّ|Flur, Gang|مَمَرَّات
+شُرْفَة|Balkon|شُرُفَات
+مِصْعَد|Lift|مَصَاعِد
+سُلَّم|Leiter; Treppe|سَلَالِم
+مَدْخَل|Eingang|مَدَاخِل
+مَخْرَج|Ausgang|مَخَارِج
+كَنَبَة|Sofa|كَنَبَات
+مِرْحَاض|Toilette|مَرَاحِيض
+حَوْض|Waschbecken|أَحْوَاض
+مُكَيِّف|Klimaanlage|مُكَيِّفَات
+مِدْفَأَة|Heizung, Ofen|مَدَافِئ
+مِكْنَسَة|Besen; Staubsauger|مَكَانِس
+قُمَامَة|Abfall
+سَلَّة|Korb|سِلَال
+دُرْج|Schublade|أَدْرَاج
+جَرَس|Klingel, Glocke|أَجْرَاس
+مِقْبَس|Steckdose|مَقَابِس
+شَمْعَة|Kerze|شُمُوع
+صَاحِبُ الْبَيْت|Vermieter, Hausbesitzer
+غَسَّالَةُ صُحُون|Geschirrspüler
+مِكْوَاة|Bügeleisen
+مِشْط|Kamm|أَمْشَاط
+فُرْشَاةُ أَسْنَان|Zahnbürste
+مَعْجُونُ أَسْنَان|Zahnpasta
+شَامْبُو|Shampoo
+تَنْظِيف|Putzen, Reinigung
+غَسِيل|Wäsche
+طَبْخ|Kochen
+تَرْتِيب|Aufräumen; Ordnung
+# Stadt & Orte
+مَدِينَة|Stadt|مُدُن
+قَرْيَة|Dorf|قُرًى
+شَارِع|Strasse|شَوَارِع
+طَرِيق|Weg|طُرُق
+سُوق|Markt|أَسْوَاق
+مَتْجَر|Geschäft, Laden|مَتَاجِر
+مَطْعَم|Restaurant|مَطَاعِم
+مَقْهَى|Café|مَقَاهٍ
+فُنْدُق|Hotel|فَنَادِق
+بَنْك|Bank|بُنُوك
+مَكْتَب|Büro|مَكَاتِب
+مَدْرَسَة|Schule|مَدَارِس
+جَامِعَة|Universität|جَامِعَات
+مَسْجِد|Moschee|مَسَاجِد
+كَنِيسَة|Kirche|كَنَائِس
+مَكْتَبَة|Bibliothek; Buchhandlung|مَكْتَبَات
+مَتْحَف|Museum|مَتَاحِف
+مَلْعَب|Stadion, Sportplatz|مَلَاعِب
+سِينِمَا|Kino
+مَسْرَح|Theater|مَسَارِح
+مَحَطَّة|Bahnhof, Station|مَحَطَّات
+مَطَار|Flughafen|مَطَارَات
+مِينَاء|Hafen|مَوَانِئ
+جِسْر|Brücke|جُسُور
+مَيْدَان|Platz|مَيَادِين
+مَبْنَى|Gebäude|مَبَانٍ
+بَرِيد|Post
+شُرْطَة|Polizei
+سَفَارَة|Botschaft|سَفَارَات
+مَصْنَع|Fabrik|مَصَانِع
+مَخْبَز|Bäckerei|مَخَابِز
+مَرْكَز|Zentrum|مَرَاكِز
+حَيّ|Stadtviertel|أَحْيَاء
+عَاصِمَة|Hauptstadt|عَوَاصِم
+بَلَد|Land|بُلْدَان
+دَوْلَة|Staat|دُوَل
+عَالَم|Welt
+زَاوِيَة|Ecke|زَوَايَا
+مَوْقِف|Haltestelle; Parkplatz|مَوَاقِف
+مَحَلّ|Laden, Lokal|مَحَلَّات
+دُكَّان|kleiner Laden|دَكَاكِين
+سُوبَرْمَارْكِت|Supermarkt
+مَرْكَز تِجَارِيّ|Einkaufszentrum
+مَقْبَرَة|Friedhof|مَقَابِر
+قَصْر|Palast|قُصُور
+قَلْعَة|Burg, Festung|قِلَاع
+بُرْج|Turm|أَبْرَاج
+نَافُورَة|Springbrunnen|نَافُورَات
+مَحْكَمَة|Gericht (Justiz)|مَحَاكِم
+بَلَدِيَّة|Gemeinde, Rathaus|بَلَدِيَّات
+وِزَارَة|Ministerium|وِزَارَات
+ضَاحِيَة|Vorort|ضَوَاحٍ
+رَصِيف|Trottoir; Bahnsteig|أَرْصِفَة
+زُقَاق|Gasse|أَزِقَّة
+حَدِيقَةُ حَيَوَانَات|Zoo
+مَسْبَح|Schwimmbad|مَسَابِح
+مَوْقِفُ سَيَّارَات|Parkplatz
+كُشْك|Kiosk|أَكْشَاك
+مَكْتَبُ بَرِيد|Postamt
+مَرْكَزُ الشُّرْطَة|Polizeiwache
+إِشَارَةُ مُرُور|Ampel
+سُور|Stadtmauer|أَسْوَار
+# Verkehr & Reisen
+سَيَّارَة|Auto|سَيَّارَات
+حَافِلَة|Bus|حَافِلَات
+قِطَار|Zug|قِطَارَات
+طَائِرَة|Flugzeug|طَائِرَات
+سَفِينَة|Schiff|سُفُن
+دَرَّاجَة|Fahrrad|دَرَّاجَات
+تَاكْسِي|Taxi
+مِتْرُو|U-Bahn
+تَذْكِرَة|Fahrkarte, Ticket|تَذَاكِر
+جَوَازُ سَفَر|Reisepass|جَوَازَاتُ سَفَر
+حَقِيبَة|Tasche, Koffer|حَقَائِب
+رِحْلَة|Reise, Ausflug|رِحْلَات
+سَفَر|das Reisen
+سَائِح|Tourist|سُيَّاح
+خَرِيطَة|Landkarte|خَرَائِط
+اِتِّجَاه|Richtung|اِتِّجَاهَات
+يَمِين|rechts
+يَسَار|links
+أَمَامَ|vor, vorne
+خَلْفَ|hinter
+مُبَاشَرَةً|direkt, geradeaus
+قَرِيب|nah
+بَعِيد|weit, fern
+شَمَال|Norden
+جَنُوب|Süden
+شَرْق|Osten
+غَرْب|Westen
+حُدُود|Grenze
+وُصُول|Ankunft
+مُغَادَرَة|Abfahrt, Abreise
+سَائِق|Fahrer|سَائِقُون
+رَاكِب|Passagier|رُكَّاب
+حَجْز|Reservierung|حُجُوزَات
+تَأْشِيرَة|Visum|تَأْشِيرَات
+مَقْعَد|Sitzplatz|مَقَاعِد
+أَمْتِعَة|Gepäck
+مَحَطَّةُ الْحَافِلَات|Busbahnhof
+إِقْلَاع|Abflug, Start
+هُبُوط|Landung
+بَوَّابَة|Gate, Tor|بَوَّابَات
+جَمَارِك|Zoll
+ذَهَاب وَإِيَاب|hin und zurück
+تَأْخِير|Verspätung
+إِلْغَاء|Annullierung
+زَحْمَة|Stau, Gedränge
+طَرِيق سَرِيع|Autobahn
+شَاحِنَة|Lastwagen|شَاحِنَات
+دَرَّاجَة نَارِيَّة|Motorrad
+وَقُود|Treibstoff
+مَحَطَّةُ بَنْزِين|Tankstelle
+رُخْصَةُ قِيَادَة|Führerschein
+حَادِث|Unfall|حَوَادِث
+دَلِيل|Reiseführer; Hinweis|أَدِلَّة
+مَعْلَم|Sehenswürdigkeit|مَعَالِم
+غُرْفَة مُزْدَوِجَة|Doppelzimmer
+غُرْفَة مُفْرَدَة|Einzelzimmer
+اِسْتِقْبَال|Rezeption, Empfang
+إِقَامَة|Aufenthalt; Wohnsitz
+# Natur & Wetter
+طَقْس|Wetter
+شَمْس|Sonne
+قَمَر|Mond|أَقْمَار
+نَجْم|Stern|نُجُوم
+سَمَاء|Himmel|سَمَاوَات
+سَحَاب|Wolken
+مَطَر|Regen|أَمْطَار
+ثَلْج|Schnee; Eis|ثُلُوج
+رِيح|Wind|رِيَاح
+حَرَارَة|Hitze, Temperatur
+بَرْد|Kälte
+حَارّ|heiss
+بَارِد|kalt
+دَافِئ|warm
+مُشْمِس|sonnig
+غَائِم|bewölkt
+بَحْر|Meer|بِحَار
+نَهْر|Fluss|أَنْهَار
+بُحَيْرَة|See|بُحَيْرَات
+جَبَل|Berg|جِبَال
+صَحْرَاء|Wüste|صَحَارَى
+شَاطِئ|Strand|شَوَاطِئ
+جَزِيرَة|Insel|جُزُر
+غَابَة|Wald|غَابَات
+شَجَرَة|Baum|أَشْجَار
+زَهْرَة|Blume|زُهُور
+وَرْدَة|Rose|وُرُود
+عُشْب|Gras|أَعْشَاب
+حَجَر|Stein|أَحْجَار
+رَمْل|Sand|رِمَال
+نَار|Feuer|نِيرَان
+هَوَاء|Luft
+تُرَاب|Erde, Staub
+طَبِيعَة|Natur
+وَادٍ|Tal|وِدْيَان
+مُحِيط|Ozean|مُحِيطَات
+نَبَات|Pflanze|نَبَاتَات
+عَاصِفَة|Sturm|عَوَاصِف
+ضَبَاب|Nebel
+فَصْل|Jahreszeit; Kapitel|فُصُول
+بَرْق|Blitz
+رَعْد|Donner
+قَوْسُ قُزَح|Regenbogen
+زِلْزَال|Erdbeben|زَلَازِل
+فَيَضَان|Überschwemmung|فَيَضَانَات
+جَفَاف|Dürre
+دَرَجَةُ الْحَرَارَة|Temperatur (Grad)
+رُطُوبَة|Feuchtigkeit
+ظِلّ|Schatten|ظِلَال
+نَسِيم|Brise
+كَوْكَب|Planet|كَوَاكِب
+تَلّ|Hügel|تِلَال
+كَهْف|Höhle|كُهُوف
+بِئْر|Brunnen (Wasser)|آبَار
+نَبْع|Quelle|يَنَابِيع
+شَلَّال|Wasserfall|شَلَّالَات
+وَاحَة|Oase|وَاحَات
+جَلِيد|Eis (gefroren)
+مَوْجَة|Welle|أَمْوَاج
+سَاحِل|Küste|سَوَاحِل
+جَوّ|Wetter; Atmosphäre
+مُمْطِر|regnerisch
+صَافٍ|klar (Himmel)
+غُبَار|Staub
+شُرُوق|Sonnenaufgang
+# Tiere
+حَيَوَان|Tier|حَيَوَانَات
+كَلْب|Hund|كِلَاب
+قِطَّة|Katze|قِطَط
+حِصَان|Pferd|أَحْصِنَة
+جَمَل|Kamel|جِمَال
+بَقَرَة|Kuh|بَقَرَات
+خَرُوف|Schaf|خِرَاف
+مَاعِز|Ziege
+حِمَار|Esel|حَمِير
+طَائِر|Vogel|طُيُور
+عُصْفُور|Spatz|عَصَافِير
+دَجَاجَة|Huhn (Tier)|دَجَاجَات
+سَمَكَة|ein Fisch|سَمَكَات
+أَسَد|Löwe|أُسُود
+فِيل|Elefant|فِيَلَة
+نَمِر|Tiger|نُمُور
+دُبّ|Bär|دِبَبَة
+ذِئْب|Wolf|ذِئَاب
+ثَعْلَب|Fuchs|ثَعَالِب
+أَرْنَب|Hase|أَرَانِب
+فَأْر|Maus|فِئْرَان
+ثُعْبَان|Schlange|ثَعَابِين
+قِرْد|Affe|قُرُود
+حَشَرَة|Insekt|حَشَرَات
+نَحْلَة|Biene
+ذُبَابَة|Fliege
+فَرَاشَة|Schmetterling|فَرَاشَات
+سُلَحْفَاة|Schildkröte|سَلَاحِف
+غَزَال|Gazelle|غِزْلَان
+نَسْر|Adler|نُسُور
+بَطَّة|Ente|بَطَّات
+دِيك|Hahn|دُيُوك
+حَمَامَة|Taube|حَمَامَات
+بُومَة|Eule
+غُرَاب|Rabe|غِرْبَان
+بَعُوضَة|Mücke
+نَمْلَة|Ameise
+عَنْكَبُوت|Spinne|عَنَاكِب
+دُودَة|Wurm|دِيدَان
+ضِفْدَع|Frosch|ضَفَادِع
+تِمْسَاح|Krokodil|تَمَاسِيح
+حُوت|Wal|حِيتَان
+دُلْفِين|Delfin|دَلَافِين
+زَرَافَة|Giraffe|زَرَافَات
+فَهْد|Gepard|فُهُود
+خِنْزِير|Schwein|خَنَازِير
+عِجْل|Kalb|عُجُول
+جَرْو|Welpe|جِرَاء
+قُنْفُذ|Igel|قَنَافِذ
+سِنْجَاب|Eichhörnchen|سَنَاجِب
+عَقْرَب|Skorpion|عَقَارِب
+# Kleidung & Farben
+مَلَابِس|Kleidung
+قَمِيص|Hemd|قُمْصَان
+بِنْطَال|Hose|بَنَاطِيل
+فُسْتَان|Kleid|فَسَاتِين
+تَنُّورَة|Rock|تَنَانِير
+مِعْطَف|Mantel|مَعَاطِف
+سُتْرَة|Jacke|سُتَر
+حِذَاء|Schuh|أَحْذِيَة
+جَوْرَب|Socke|جَوَارِب
+قُبَّعَة|Hut, Mütze|قُبَّعَات
+حِزَام|Gürtel|أَحْزِمَة
+نَظَّارَة|Brille|نَظَّارَات
+خَاتَم|Ring|خَوَاتِم
+جَيْب|Tasche (an Kleidern)|جُيُوب
+ثَوْب|Gewand|ثِيَاب
+حِجَاب|Kopftuch
+قُفَّاز|Handschuh|قُفَّازَات
+وِشَاح|Schal|أَوْشِحَة
+لَوْن|Farbe|أَلْوَان
+أَحْمَر|rot
+أَزْرَق|blau
+أَخْضَر|grün
+أَصْفَر|gelb
+أَسْوَد|schwarz
+أَبْيَض|weiss
+بُنِّيّ|braun
+رَمَادِيّ|grau
+بُرْتُقَالِيّ|orange
+وَرْدِيّ|rosa
+بَنَفْسَجِيّ|violett
+ذَهَبِيّ|golden
+فِضِّيّ|silbern
+بَدْلَة|Anzug|بَدَلَات
+بِيجَامَة|Pyjama
+مَلَابِس دَاخِلِيَّة|Unterwäsche
+صَنْدَل|Sandale|صَنَادِل
+قِلَادَة|Halskette|قَلَائِد
+سِوَار|Armband|أَسَاوِر
+قُرْط|Ohrring|أَقْرَاط
+مِظَلَّة|Regenschirm|مِظَلَّات
+زِرّ|Knopf|أَزْرَار
+مَقَاس|Kleidergrösse|مَقَاسَات
+وَاسِع|weit
+قُطْن|Baumwolle
+صُوف|Wolle
+حَرِير|Seide
+كُحْلِيّ|dunkelblau
+سَمَاوِيّ|himmelblau
+فَاتِح|hell (Farbe)
+غَامِق|dunkel (Farbe)
+بَيْج|beige
+# Schule & Lernen
+مُدَرِّس|Lehrer|مُدَرِّسُون
+مُعَلِّم|Lehrer, Meister|مُعَلِّمُون
+طَالِب|Student|طُلَّاب
+تِلْمِيذ|Schüler|تَلَامِيذ
+أُسْتَاذ|Professor|أَسَاتِذَة
+دَرْس|Lektion, Unterrichtsstunde|دُرُوس
+صَفّ|Klasse|صُفُوف
+اِمْتِحَان|Prüfung|اِمْتِحَانَات
+سُؤَال|Frage|أَسْئِلَة
+جَوَاب|Antwort|أَجْوِبَة
+كِتَاب|Buch|كُتُب
+دَفْتَر|Heft|دَفَاتِر
+قَلَم|Stift|أَقْلَام
+وَرَقَة|Blatt, Papier|أَوْرَاق
+لُغَة|Sprache|لُغَات
+كَلِمَة|Wort|كَلِمَات
+جُمْلَة|Satz|جُمَل
+حَرْف|Buchstabe|حُرُوف
+قَوَاعِد|Grammatik, Regeln
+تَرْجَمَة|Übersetzung|تَرْجَمَات
+قَامُوس|Wörterbuch|قَوَامِيس
+عِلْم|Wissenschaft, Wissen|عُلُوم
+رِيَاضِيَّات|Mathematik
+اللُّغَةُ الْعَرَبِيَّة|die arabische Sprache
+شَهَادَة|Zeugnis, Diplom|شَهَادَات
+وَاجِب|Hausaufgabe; Pflicht|وَاجِبَات
+مِثَال|Beispiel|أَمْثِلَة
+سَبُّورَة|Wandtafel|سَبُّورَات
+مِمْحَاة|Radiergummi|مَمَاحٍ
+مِسْطَرَة|Lineal|مَسَاطِر
+مَادَّة|Schulfach; Stoff|مَوَادّ
+جُغْرَافِيَا|Geografie
+كِيمْيَاء|Chemie
+فِيزْيَاء|Physik
+عِلْمُ الْأَحْيَاء|Biologie
+أَدَب|Literatur|آدَاب
+فَلْسَفَة|Philosophie
+طِبّ|Medizin
+هَنْدَسَة|Ingenieurwesen; Geometrie
+مُحَاضَرَة|Vorlesung|مُحَاضَرَات
+بَحْث|Forschung; Aufsatz|أَبْحَاث
+نَجَاح|Erfolg; Bestehen
+رُسُوب|Durchfallen (Prüfung)
+عَلَامَة|Note; Zeichen|عَلَامَات
+خَطَأ|Fehler|أَخْطَاء
+تَمْرِين|Übung|تَمَارِين
+مُسْتَوًى|Niveau|مُسْتَوَيَات
+نَصّ|Text|نُصُوص
+مَعْنًى|Bedeutung|مَعَانٍ
+نُطْق|Aussprache
+قِرَاءَة|Lesen
+كِتَابَة|Schreiben
+مُبْتَدِئ|Anfänger|مُبْتَدِئُون
+مُتَقَدِّم|fortgeschritten
+رَوْضَةُ أَطْفَال|Kindergarten
+مَدْرَسَة ثَانَوِيَّة|Gymnasium, Sekundarschule
+طَالِبَة|Studentin|طَالِبَات
+# Arbeit & Berufe
+عَمَل|Arbeit|أَعْمَال
+وَظِيفَة|Stelle, Job|وَظَائِف
+شَرِكَة|Firma|شَرِكَات
+مُدِير|Chef, Direktor|مُدِيرُون
+مُوَظَّف|Angestellter|مُوَظَّفُون
+رَاتِب|Gehalt|رَوَاتِب
+اِجْتِمَاع|Sitzung, Treffen|اِجْتِمَاعَات
+مَشْرُوع|Projekt|مَشَارِيع
+مُهَنْدِس|Ingenieur|مُهَنْدِسُون
+مُحَامٍ|Anwalt|مُحَامُون
+مُمَرِّضَة|Krankenschwester, Pflegerin|مُمَرِّضَات
+شُرْطِيّ|Polizist
+طَبَّاخ|Koch|طَبَّاخُون
+نَجَّار|Schreiner|نَجَّارُون
+خَبَّاز|Bäcker|خَبَّازُون
+تَاجِر|Händler|تُجَّار
+فَلَّاح|Bauer|فَلَّاحُون
+صَحَفِيّ|Journalist|صَحَفِيُّون
+فَنَّان|Künstler|فَنَّانُون
+كَاتِب|Schriftsteller|كُتَّاب
+بَائِع|Verkäufer|بَاعَة
+جُنْدِيّ|Soldat|جُنُود
+عَامِل|Arbeiter|عُمَّال
+مُتَرْجِم|Übersetzer|مُتَرْجِمُون
+طَيَّار|Pilot|طَيَّارُون
+مُوسِيقِيّ|Musiker|مُوسِيقِيُّون
+مُبَرْمِج|Programmierer|مُبَرْمِجُون
+زَبُون|Kunde|زَبَائِن
+مَال|Geld|أَمْوَال
+نُقُود|Bargeld
+سِعْر|Preis|أَسْعَار
+بِطَاقَة|Karte (z. B. Bankkarte)|بِطَاقَات
+اِقْتِصَاد|Wirtschaft
+مِهْنَة|Beruf|مِهَن
+خِبْرَة|Erfahrung|خِبْرَات
+سِيرَة ذَاتِيَّة|Lebenslauf
+مُقَابَلَة|Vorstellungsgespräch; Interview|مُقَابَلَات
+عَقْد|Vertrag|عُقُود
+إِجَازَة|Urlaub; Erlaubnis|إِجَازَات
+اِسْتِقَالَة|Kündigung
+بِطَالَة|Arbeitslosigkeit
+دَوَام|Arbeitszeit
+زَمِيلَة|Kollegin|زَمِيلَات
+مُسَاعِد|Assistent|مُسَاعِدُون
+مُحَاسِب|Buchhalter|مُحَاسِبُون
+صَيْدَلِيّ|Apotheker|صَيَادِلَة
+حَلَّاق|Friseur|حَلَّاقُون
+خَيَّاط|Schneider|خَيَّاطُون
+مِيكَانِيكِيّ|Mechaniker|مِيكَانِيكِيُّون
+كَهْرَبَائِيّ|Elektriker|كَهْرَبَائِيُّون
+سَبَّاك|Klempner|سَبَّاكُون
+نَادِل|Kellner|نُدُل
+حَارِس|Wächter|حُرَّاس
+مُزَارِع|Landwirt|مُزَارِعُون
+صَيَّاد|Fischer; Jäger|صَيَّادُون
+مُصَوِّر|Fotograf|مُصَوِّرُون
+قَاضٍ|Richter|قُضَاة
+سَفِير|Botschafter|سُفَرَاء
+مُعَلِّمَة|Lehrerin|مُعَلِّمَات
+طَبِيبَة|Ärztin|طَبِيبَات
+رَبَّةُ بَيْت|Hausfrau
+مُتَقَاعِد|pensioniert|مُتَقَاعِدُون
+# Gefühle & Eigenschaften
+سَعِيد|glücklich|سُعَدَاء
+حَزِين|traurig
+غَاضِب|wütend|غَاضِبُون
+خَائِف|ängstlich|خَائِفُون
+تَعْبَان|müde
+مَشْغُول|beschäftigt|مَشْغُولُون
+مَسْرُور|erfreut
+قَلِق|besorgt
+هَادِئ|ruhig
+مُتَوَتِّر|nervös
+فَرَح|Freude|أَفْرَاح
+حُبّ|Liebe
+خَوْف|Angst|مَخَاوِف
+أَمَل|Hoffnung|آمَال
+صَبْر|Geduld
+شُعُور|Gefühl|مَشَاعِر
+كَرِيم|grosszügig|كِرَام
+ذَكِيّ|klug|أَذْكِيَاء
+غَبِيّ|dumm|أَغْبِيَاء
+لَطِيف|nett
+صَادِق|ehrlich
+كَسْلَان|faul|كُسَالَى
+نَشِيط|aktiv, fleissig
+شُجَاع|mutig|شُجْعَان
+خَجُول|schüchtern
+مُهَذَّب|höflich|مُهَذَّبُون
+مَلَل|Langeweile
+غَضَب|Wut
+حُزْن|Trauer|أَحْزَان
+سَعَادَة|Glück
+قَلَق|Sorge, Unruhe
+خَجَل|Scham
+غَيْرَة|Eifersucht
+فَخْر|Stolz
+ثِقَة|Vertrauen
+اِحْتِرَام|Respekt
+شَوْق|Sehnsucht|أَشْوَاق
+رَاحَة|Erholung, Ruhe
+وَحِيد|einsam; einzig
+مُتَحَمِّس|begeistert
+مُنْدَهِش|erstaunt
+مُحْرَج|verlegen
+فَخُور|stolz (Adjektiv)
+مَرِح|fröhlich, lustig
+جَادّ|ernst
+عَصَبِيّ|reizbar, nervös
+أَنَانِيّ|egoistisch
+مُتَوَاضِع|bescheiden
+صَبُور|geduldig
+طَمُوح|ehrgeizig
+وَفِيّ|treu
+مَحْبُوب|beliebt
+حَنُون|liebevoll
+# Adjektive
+كَبِير|gross; alt (Person)|كِبَار
+صَغِير|klein; jung|صِغَار
+طَوِيل|lang; gross (Person)|طِوَال
+قَصِير|kurz; klein (Person)|قِصَار
+جَدِيد|neu|جُدُد
+قَدِيم|alt (Dinge)
+جَمِيل|schön
+قَبِيح|hässlich
+جَيِّد|gut
+سَيِّئ|schlecht
+سَهْل|einfach
+صَعْب|schwierig
+سَرِيع|schnell
+بَطِيء|langsam
+غَالٍ|teuer
+رَخِيص|billig
+كَثِير|viel
+قَلِيل|wenig
+ثَقِيل|schwer (Gewicht)
+خَفِيف|leicht
+نَظِيف|sauber
+وَسِخ|schmutzig
+مَفْتُوح|offen
+مُغْلَق|geschlossen
+مَلِيء|voll
+فَارِغ|leer
+غَنِيّ|reich|أَغْنِيَاء
+فَقِير|arm|فُقَرَاء
+قَوِيّ|stark|أَقْوِيَاء
+ضَعِيف|schwach|ضُعَفَاء
+صَحِيح|richtig
+خَاطِئ|falsch
+مُهِمّ|wichtig
+مُمْتِع|unterhaltsam, spannend
+مُفِيد|nützlich
+مُمِلّ|langweilig
+عَرِيض|breit
+ضَيِّق|eng
+عَمِيق|tief
+عَالٍ|hoch
+مُنْخَفِض|niedrig
+جَاهِز|fertig, bereit
+حَقِيقِيّ|echt, wirklich
+مُخْتَلِف|verschieden
+آخَر|anderer|آخَرُون
+أَخِير|letzter
+كَامِل|vollständig
+خَاصّ|privat; besonders
+عَامّ|öffentlich; allgemein
+حُرّ|frei|أَحْرَار
+مَشْهُور|berühmt
+مُزْدَحِم|überfüllt
+وَاضِح|klar, deutlich
+مُمْكِن|möglich
+مُسْتَحِيل|unmöglich
+سَمِين|dick
+نَحِيف|dünn, schlank
+طَازَج|frisch
+جَافّ|trocken
+رَطْب|feucht
+حَدِيث|modern
+عَادِيّ|normal
+غَرِيب|fremd, seltsam|غُرَبَاء
+دَقِيق|genau
+مُرِيح|bequem
+خَطِير|gefährlich
+آمِن|sicher
+بَسِيط|einfach, schlicht|بُسَطَاء
+مُعَقَّد|kompliziert
+صَاخِب|laut
+مُضْحِك|lustig, witzig
+مُتْعِب|anstrengend
+رَائِع|grossartig
+مُمْتَاز|ausgezeichnet
+كَافٍ|genügend
+نَاقِص|unvollständig, fehlend
+مُتَشَابِه|ähnlich
+مُسْتَقِيم|gerade
+مُرَبَّع|quadratisch
+مُسْتَدِير|rund
+حَادّ|scharf (Messer)
+نَاعِم|weich, glatt
+خَشِن|rau
+صُلْب|hart, fest
+طَرِيّ|weich, zart
+سَاخِن|heiss (Getränk, Essen)
+مُظْلِم|dunkel
+مُضِيء|hell, leuchtend
+ضَخْم|riesig
+صَغِير جِدًّا|winzig
+أَصْلِيّ|original, echt
+مَحَلِّيّ|lokal, einheimisch
+دَوْلِيّ|international
+رَسْمِيّ|offiziell
+مَجَّانِيّ|kostenlos
+مُتَاح|verfügbar
+مَمْنُوع|verboten
+مَسْمُوح|erlaubt
+ضَرُورِيّ|notwendig
+مُنَاسِب|passend, geeignet
+مَشْغُول جِدًّا|sehr beschäftigt
+# Präpositionen & Partikeln
+فِي|in
+عَلَى|auf
+مِنْ|von, aus
+إِلَى|nach, zu
+مَعَ|mit (zusammen)
+عِنْدَ|bei
+عَنْ|über, von (Thema)
+لِـ|für
+بِـ|mit, durch (Mittel)
+تَحْتَ|unter
+فَوْقَ|über, oberhalb
+بَيْنَ|zwischen
+حَوْلَ|um … herum
+دَاخِلَ|innerhalb
+خَارِجَ|ausserhalb
+بِجَانِبِ|neben
+مُنْذُ|seit
+حَتَّى|bis
+بِدُونِ|ohne
+ضِدَّ|gegen
+وَ|und
+أَوْ|oder
+لٰكِنْ|aber
+لِأَنَّ|weil
+إِذَا|wenn, falls
+ثُمَّ|dann
+أَيْضًا|auch
+جِدًّا|sehr
+فَقَط|nur
+رُبَّمَا|vielleicht
+مَعًا|zusammen
+تَقْرِيبًا|ungefähr
+لَيْسَ|ist nicht
+سَوْفَ|werden (Zukunft)
+قَدْ|bereits; vielleicht
+أَنَّ|dass
+الَّذِي|der, welcher (Relativpronomen)
+عِنْدِي|ich habe
+يُوجَد|es gibt
+كَثِيرًا|oft, viel
+قَلِيلًا|ein wenig
+أَوَّلًا|zuerst
+أَخِيرًا|endlich, schliesslich
+فَجْأَةً|plötzlich
+بِسُرْعَة|schnell (Adverb)
+لِكَيْ|damit, um zu
+حَيْثُ|wo (Relativ)
+عِنْدَمَا|als, wenn
+بَيْنَمَا|während
+قَبْلَ أَنْ|bevor
+بَعْدَ أَنْ|nachdem
+إِلَّا|ausser
+بَلْ|sondern
+لَوْ|wenn (unwirklich)
+إِنْ|wenn, falls (formell)
+كَأَنَّ|als ob
+لَعَلَّ|vielleicht, hoffentlich
+نَحْوَ|in Richtung
+عَبْرَ|über, durch
+وَرَاءَ|hinter, dahinter
+لَدَى|bei (formell)
+حَسَبَ|gemäss
+رَغْمَ|trotz
+بِسَبَبِ|wegen
+مِثْلَ|wie (Vergleich)
+تَمَامًا|völlig, genau
+حَقًّا|wirklich
+مَا زَالَ|noch immer
+إِذَنْ|also, dann
+يَعْنِي|das heisst
+كَذٰلِكَ|ebenso
+بَدَلًا مِنْ|anstatt
+غَالِبًا|meistens
+# Gesellschaft & Alltag
+حَيَاة|Leben
+مَوْت|Tod
+حُرِّيَّة|Freiheit|حُرِّيَّات
+سَلَام|Frieden
+حَرْب|Krieg|حُرُوب
+حُكُومَة|Regierung|حُكُومَات
+رَئِيس|Präsident, Chef|رُؤَسَاء
+مَلِك|König|مُلُوك
+قَانُون|Gesetz|قَوَانِين
+حَقّ|Recht|حُقُوق
+مُشْكِلَة|Problem|مَشَاكِل
+حَلّ|Lösung|حُلُول
+فِكْرَة|Idee|أَفْكَار
+رَأْي|Meinung|آرَاء
+سَبَب|Grund|أَسْبَاب
+نَتِيجَة|Ergebnis|نَتَائِج
+قِصَّة|Geschichte (Erzählung)|قِصَص
+خَبَر|Nachricht, Meldung|أَخْبَار
+صَحِيفَة|Zeitung|صُحُف
+مَجَلَّة|Zeitschrift|مَجَلَّات
+إِنْتَرْنِت|Internet
+بَرِيد إِلِكْتْرُونِيّ|E-Mail
+رِسَالَة|Brief, Nachricht|رَسَائِل
+ثَقَافَة|Kultur|ثَقَافَات
+دِين|Religion|أَدْيَان
+شَعْب|Volk|شُعُوب
+مُجْتَمَع|Gesellschaft|مُجْتَمَعَات
+سِيَاسَة|Politik
+تَعْلِيم|Bildung
+عَلَاقَة|Beziehung|عَلَاقَات
+فُرْصَة|Gelegenheit|فُرَص
+مُسَاعَدَة|Hilfe
+حُلْم|Traum|أَحْلَام
+هَدِيَّة|Geschenk|هَدَايَا
+حَفْلَة|Party, Feier|حَفَلَات
+زِيَارَة|Besuch|زِيَارَات
+رِيَاضَة|Sport
+كُرَةُ الْقَدَم|Fussball
+مُوسِيقَى|Musik
+أُغْنِيَة|Lied|أَغَانٍ
+فِيلْم|Film|أَفْلَام
+لُعْبَة|Spiel|أَلْعَاب
+هِوَايَة|Hobby|هِوَايَات
+جَائِزَة|Preis, Auszeichnung|جَوَائِز
+نَوْع|Art, Sorte|أَنْوَاع
+جُزْء|Teil|أَجْزَاء
+طَرِيقَة|Methode, Art und Weise|طُرُق
+نِظَام|System, Ordnung|أَنْظِمَة
+مَكَان|Ort|أَمَاكِن
+عُنْوَان|Adresse; Titel|عَنَاوِين
+اِسْم|Name|أَسْمَاء
+عُمْر|Alter|أَعْمَار
+هَاتِف مَحْمُول|Handy|هَوَاتِفُ مَحْمُولَة
+مُوَاطِن|Bürger|مُوَاطِنُون
+جَمْعِيَّة|Verein|جَمْعِيَّات
+ضَرِيبَة|Steuer|ضَرَائِب
+تَقْلِيد|Tradition|تَقَالِيد
+عَادَة|Gewohnheit, Brauch|عَادَات
+زَوَاج|Heirat
+طَلَاق|Scheidung
+وِلَادَة|Geburt
+جِنَازَة|Beerdigung|جَنَائِز
+عُرْس|Hochzeit|أَعْرَاس
+مُنَاسَبَة|Anlass|مُنَاسَبَات
+دَعْوَة|Einladung|دَعَوَات
+خِدْمَة|Dienst, Service|خِدْمَات
+أَمْن|Sicherheit
+خَطَر|Gefahr|أَخْطَار
+سِرّ|Geheimnis|أَسْرَار
+كَذِب|Lüge
+حَقِيقَة|Wahrheit|حَقَائِق
+عَدْل|Gerechtigkeit
+# Länder & Nationalitäten
+أَلْمَانِيَا|Deutschland
+سُوِيسْرَا|Schweiz
+النِّمْسَا|Österreich
+مِصْر|Ägypten
+الْمَغْرِب|Marokko
+السُّعُودِيَّة|Saudi-Arabien
+سُورِيَا|Syrien
+لُبْنَان|Libanon
+الْأُرْدُنّ|Jordanien
+الْعِرَاق|Irak
+تُونِس|Tunesien
+الْجَزَائِر|Algerien
+فَرَنْسَا|Frankreich
+أُورُوبَّا|Europa
+عَرَبِيّ|arabisch; Araber|عَرَب
+أَلْمَانِيّ|deutsch; Deutscher|أَلْمَان
+سُوِيسْرِيّ|schweizerisch; Schweizer|سُوِيسْرِيُّون
+إِنْجِلِيزِيّ|englisch|إِنْجِلِيز
+أَجْنَبِيّ|ausländisch; Ausländer|أَجَانِب
+أَمْرِيكَا|Amerika
+الْإِمَارَات|Vereinigte Arabische Emirate
+قَطَر|Katar
+الْكُوَيْت|Kuwait
+عُمَان|Oman
+الْيَمَن|Jemen
+لِيبْيَا|Libyen
+السُّودَان|Sudan
+فِلَسْطِين|Palästina
+تُرْكِيَا|Türkei
+إِيرَان|Iran
+إِيطَالِيَا|Italien
+إِسْبَانْيَا|Spanien
+بِرِيطَانْيَا|Grossbritannien
+الْوِلَايَاتُ الْمُتَّحِدَة|USA
+الصِّين|China
+الْيَابَان|Japan
+الْهِنْد|Indien
+رُوسْيَا|Russland
+أَفْرِيقْيَا|Afrika
+آسْيَا|Asien
+مِصْرِيّ|ägyptisch; Ägypter|مِصْرِيُّون
+مَغْرِبِيّ|marokkanisch; Marokkaner|مَغَارِبَة
+سُورِيّ|syrisch; Syrer|سُورِيُّون
+لُبْنَانِيّ|libanesisch; Libanese|لُبْنَانِيُّون
+فَرَنْسِيّ|französisch; Franzose|فَرَنْسِيُّون
+أَمْرِيكِيّ|amerikanisch; Amerikaner|أَمْرِيكِيُّون
+# Einkaufen & Geld
+تَسَوُّق|Einkaufen
+مُشْتَرَيَات|Einkäufe
+كِيس|Tüte, Beutel|أَكْيَاس
+عَرْض|Angebot|عُرُوض
+تَخْفِيض|Rabatt|تَخْفِيضَات
+ثَمَن|Preis, Wert|أَثْمَان
+دَفْع|Zahlung
+صَرَّاف آلِيّ|Bankomat
+عُمْلَة|Währung; Münze|عُمُلَات
+دُولَار|Dollar|دُولَارَات
+يُورُو|Euro
+فَرَنْك|Franken
+دِرْهَم|Dirham|دَرَاهِم
+دِينَار|Dinar|دَنَانِير
+جُنَيْه|Pfund (Ägypten)|جُنَيْهَات
+رِيَال|Rial|رِيَالَات
+إِيصَال|Quittung|إِيصَالَات
+فَاتُورَة|Rechnung (Firma)|فَوَاتِير
+بِطَاقَةُ ائْتِمَان|Kreditkarte
+حِسَاب مَصْرِفِيّ|Bankkonto
+مَصْرِف|Bank (formell)|مَصَارِف
+قَرْض|Kredit, Darlehen|قُرُوض
+تَوْفِير|Sparen
+نَقْدًا|bar (bezahlen)
+بِالْبِطَاقَة|mit Karte
+صَرْف|Geldwechsel
+الْبَاقِي|das Wechselgeld; der Rest
+جَوْدَة|Qualität
+كَمِّيَّة|Menge|كَمِّيَّات
+مِيزَانِيَّة|Budget|مِيزَانِيَّات
+رِبْح|Gewinn|أَرْبَاح
+خَسَارَة|Verlust|خَسَائِر
+# Technik & Medien
+تِكْنُولُوجْيَا|Technologie
+جِهَاز|Gerät|أَجْهِزَة
+شَاشَة|Bildschirm|شَاشَات
+لَوْحَةُ مَفَاتِيح|Tastatur
+فَأْرَة|Maus (Computer)
+طَابِعَة|Drucker|طَابِعَات
+بَرْنَامَج|Programm; Sendung|بَرَامِج
+تَطْبِيق|App, Anwendung|تَطْبِيقَات
+مَوْقِع|Website; Ort|مَوَاقِع
+كَلِمَةُ السِّرّ|Passwort
+مِلَفّ|Datei|مِلَفَّات
+رِسَالَة نَصِّيَّة|SMS, Textnachricht
+شَبَكَة|Netz|شَبَكَات
+شَاحِن|Ladegerät|شَوَاحِن
+بَطَّارِيَّة|Batterie, Akku|بَطَّارِيَّات
+كَامِيرَا|Kamera
+رَادْيُو|Radio
+قَنَاة|Fernsehsender, Kanal|قَنَوَات
+إِعْلَان|Werbung; Anzeige|إِعْلَانَات
+وَسَائِلُ الْإِعْلَام|Medien
+وَسَائِلُ التَّوَاصُلِ الِاجْتِمَاعِيّ|soziale Medien
+صَفْحَة|Seite|صَفَحَات
+رَابِط|Link|رَوَابِط
+تَحْمِيل|Herunterladen
+تَحْدِيث|Aktualisierung, Update|تَحْدِيثَات
+ذَكَاء اِصْطِنَاعِيّ|künstliche Intelligenz
+رَقْمِيّ|digital
+إِلِكْتْرُونِيّ|elektronisch
+سَمَّاعَة|Kopfhörer; Lautsprecher|سَمَّاعَات
+صَوْت|Stimme; Ton|أَصْوَات
+فِيدْيُو|Video|فِيدْيُوهَات
+# Sport & Freizeit
+نَادٍ|Klub, Verein|أَنْدِيَة
+فَرِيق|Mannschaft|فِرَق
+لَاعِب|Spieler|لَاعِبُون
+مُبَارَاة|Spiel, Match|مُبَارَيَات
+هَدَف|Tor; Ziel|أَهْدَاف
+كُرَة|Ball|كُرَات
+سِبَاحَة|Schwimmen
+جَرْي|Laufen, Joggen
+تَزَلُّج|Skifahren
+كُرَةُ السَّلَّة|Basketball
+كُرَةُ الْمِضْرَب|Tennis
+مَشْي|Wandern, Gehen
+تَدْرِيب|Training
+مُدَرِّب|Trainer|مُدَرِّبُون
+بُطُولَة|Meisterschaft|بُطُولَات
+فَوْز|Sieg
+هَزِيمَة|Niederlage|هَزَائِم
+تَعَادُل|Unentschieden
+جُمْهُور|Publikum
+نُزْهَة|Spaziergang, Ausflug
+تَخْيِيم|Camping
+صَيْد|Fischen; Jagd
+رَسْم|Zeichnen, Malen
+رَقْص|Tanz
+غِنَاء|Gesang
+حَفْلَة مُوسِيقِيَّة|Konzert
+مَعْرِض|Ausstellung; Messe|مَعَارِض
+شِطْرَنْج|Schach
+وَقْتُ الْفَرَاغ|Freizeit
+لِيَاقَة|Fitness
+# Religion & Kultur
+إِسْلَام|Islam
+مُسْلِم|Muslim|مُسْلِمُون
+مَسِيحِيّ|Christ|مَسِيحِيُّون
+يَهُودِيّ|Jude|يَهُود
+اللّٰه|Gott (Allah)
+رَبّ|Herr (Gott)
+نَبِيّ|Prophet|أَنْبِيَاء
+قُرْآن|Koran
+إِنْجِيل|Evangelium
+صَلَاة|Gebet|صَلَوَات
+صَوْم|Fasten
+حَجّ|Pilgerfahrt
+رَمَضَان|Ramadan
+عِيدُ الْفِطْر|Fest des Fastenbrechens
+عِيدُ الْأَضْحَى|Opferfest
+إِمَام|Imam|أَئِمَّة
+دُعَاء|Bittgebet
+إِيمَان|Glaube
+جَنَّة|Paradies; Garten
+رُوح|Seele|أَرْوَاح
+مَلَاك|Engel|مَلَائِكَة
+تُرَاث|kulturelles Erbe
+حَضَارَة|Zivilisation, Kultur|حَضَارَات
+فَنّ|Kunst|فُنُون
+شِعْر|Dichtung, Poesie
+شَاعِر|Dichter|شُعَرَاء
+رِوَايَة|Roman|رِوَايَات
+خَطّ|Kalligrafie; Linie|خُطُوط
+أُسْطُورَة|Legende|أَسَاطِير
+لَوْحَة|Gemälde|لَوْحَات
+# Politik & Wirtschaft
+دُسْتُور|Verfassung|دَسَاتِير
+بَرْلَمَان|Parlament|بَرْلَمَانَات
+اِنْتِخَابَات|Wahlen
+حِزْب|Partei|أَحْزَاب
+وَزِير|Minister|وُزَرَاء
+رَئِيسُ الْوُزَرَاء|Premierminister
+دِيمُقْرَاطِيَّة|Demokratie
+اِتِّفَاقِيَّة|Abkommen|اِتِّفَاقِيَّات
+مُفَاوَضَات|Verhandlungen
+جَيْش|Armee|جُيُوش
+ثَوْرَة|Revolution|ثَوْرَات
+مُظَاهَرَة|Demonstration|مُظَاهَرَات
+لَاجِئ|Flüchtling|لَاجِئُون
+هِجْرَة|Migration, Auswanderung
+حُقُوقُ الْإِنْسَان|Menschenrechte
+أَزْمَة|Krise|أَزَمَات
+تِجَارَة|Handel
+اِسْتِثْمَار|Investition|اِسْتِثْمَارَات
+إِنْتَاج|Produktion
+تَصْدِير|Export
+اِسْتِيرَاد|Import
+تَضَخُّم|Inflation
+مَصْلَحَة|Interesse|مَصَالِح
+تَنْمِيَة|Entwicklung
+فَقْر|Armut
+مُنَظَّمَة|Organisation|مُنَظَّمَات
+الْأُمَمُ الْمُتَّحِدَة|Vereinte Nationen
+سِيَاسِيّ|politisch; Politiker|سِيَاسِيُّون
+اِقْتِصَادِيّ|wirtschaftlich
+اِجْتِمَاعِيّ|sozial
+عَالَمِيّ|global, weltweit
+وَطَن|Heimat|أَوْطَان
+# Kommunikation
+مُحَادَثَة|Gespräch|مُحَادَثَات
+حِوَار|Dialog|حِوَارَات
+نِقَاش|Diskussion|نِقَاشَات
+طَلَب|Antrag; Bestellung|طَلَبَات
+اِقْتِرَاح|Vorschlag|اِقْتِرَاحَات
+نَصِيحَة|Ratschlag|نَصَائِح
+شَكْوَى|Beschwerde|شَكَاوَى
+اِعْتِذَار|Entschuldigung (Bitte um)|اِعْتِذَارَات
+شُكْر|Dank
+تَحِيَّة|Gruss|تَحِيَّات
+مُكَالَمَة|Anruf|مُكَالَمَات
+رَقْمُ الْهَاتِف|Telefonnummer
+ظَرْف|Briefumschlag|ظُرُوف
+طَابَع|Briefmarke|طَوَابِع
+لَهْجَة|Dialekt|لَهَجَات
+لُغَةُ الْأُمّ|Muttersprache
+إِشَارَة|Zeichen, Signal|إِشَارَات
+وَعْد|Versprechen|وُعُود
+مَوْضُوع|Thema|مَوَاضِيع
+نُكْتَة|Witz|نُكَت
+خِطَاب|Rede|خِطَابَات
+# Uhrzeit
+كَمِ السَّاعَة|Wie spät ist es?
+السَّاعَةُ الْوَاحِدَة|ein Uhr
+السَّاعَةُ الثَّانِيَة|zwei Uhr
+السَّاعَةُ الثَّالِثَة|drei Uhr
+السَّاعَةُ الرَّابِعَة|vier Uhr
+السَّاعَةُ الْخَامِسَة|fünf Uhr
+السَّاعَةُ السَّادِسَة|sechs Uhr
+السَّاعَةُ السَّابِعَة|sieben Uhr
+السَّاعَةُ الثَّامِنَة|acht Uhr
+السَّاعَةُ التَّاسِعَة|neun Uhr
+السَّاعَةُ الْعَاشِرَة|zehn Uhr
+السَّاعَةُ الْحَادِيَةَ عَشْرَة|elf Uhr
+السَّاعَةُ الثَّانِيَةَ عَشْرَة|zwölf Uhr
+وَالرُّبْع|und Viertel (Viertel nach)
+وَالنِّصْف|und halb (…:30)
+إِلَّا رُبْعًا|Viertel vor
+صَبَاحًا|morgens
+ظُهْرًا|mittags
+مَسَاءً|abends
+لَيْلًا|nachts
+فِي الْمَوْعِد|pünktlich
+بِالضَّبْط|genau (Zeit)
+# Masse & Mengen
+كِيلُوغْرَام|Kilogramm
+غِرَام|Gramm
+لِتْر|Liter
+مِتْر|Meter|أَمْتَار
+كِيلُومِتْر|Kilometer|كِيلُومِتْرَات
+سَنْتِيمِتْر|Zentimeter
+طُول|Länge
+عَرْض|Breite
+وَزْن|Gewicht|أَوْزَان
+حَجْم|Grösse, Volumen|أَحْجَام
+مِسَاحَة|Fläche|مِسَاحَات
+قِطْعَة|Stück|قِطَع
+عُلْبَة|Dose, Schachtel|عُلَب
+أَكْثَرُ مِنْ|mehr als
+أَقَلُّ مِنْ|weniger als
+حَوَالَيْ|etwa, ungefähr
+كِفَايَة|genug
+كُلُّ وَاحِد|jeder (Einzelne)
+# Umwelt & Wissenschaft
+بِيئَة|Umwelt
+تَلَوُّث|Verschmutzung
+مُنَاخ|Klima
+تَغَيُّرُ الْمُنَاخ|Klimawandel
+طَاقَة|Energie|طَاقَات
+طَاقَة شَمْسِيَّة|Sonnenenergie
+نِفْط|Erdöl
+غَاز|Gas|غَازَات
+إِعَادَةُ التَّدْوِير|Recycling
+زِرَاعَة|Landwirtschaft
+مَزْرَعَة|Bauernhof|مَزَارِع
+حَقْل|Feld|حُقُول
+مَحْصُول|Ernte|مَحَاصِيل
+قَمْح|Weizen
+بَذْرَة|Samen|بُذُور
+تُرْبَة|Erdboden
+تَجْرِبَة|Experiment; Erfahrung|تَجَارِب
+نَظَرِيَّة|Theorie|نَظَرِيَّات
+اِكْتِشَاف|Entdeckung|اِكْتِشَافَات
+اِخْتِرَاع|Erfindung|اِخْتِرَاعَات
+عَالِم|Wissenschaftler|عُلَمَاء
+فَضَاء|Weltraum
+ذَرَّة|Atom|ذَرَّات
+مَعْدِن|Metall; Mineral|مَعَادِن
+حَدِيد|Eisen
+ذَهَب|Gold
+فِضَّة|Silber
+خَشَب|Holz|أَخْشَاب
+بِلَاسْتِيك|Plastik
+زُجَاج|Glas (Material)
+وَرَق|Papier (Material)
+# TN Begrüssung & Floskeln
+عسلامة|Hallo|ʕaslæːma
+أهلا|Hallo (informell)|ahla
+صباح الخير|Guten Morgen|sˤbaːħ ilxiːr
+مساء الخير|Guten Abend|msæː ilxiːr
+لاباس؟|Alles gut? / Wie geht's?|læːbæːs
+لاباس، الحمد لله|Gut, Gott sei Dank|læːbæːs, ilħamdulillæːh
+شنوة أحوالك؟|Wie geht es dir?|ʃnuwwa aħwæːlik
+عيشك|Danke|ʕayʃik
+ربّي يعيشك|Danke (herzlich)|rabbi yʕayʃik
+بربّي|bitte (bei einer Bitte)|brabbi
+مرحبا|Willkommen|marħba
+مرحبا بيك|Willkommen (dir)|marħba biːk
+بالسلامة|Tschüss|bisslæːma
+نشوفك مبعد|Bis später|nʃuːfik mbaʕd
+تصبح على خير|Gute Nacht|tusˤbaħ ʕla xiːr
+سامحني|Entschuldigung|saːmħni
+معليش|Macht nichts|maʕliːʃ
+إيه|ja|eːh
+لا|nein|læː
+باهي|gut, okay|baːhi
+يزّي|genug, es reicht|yizzi
+يلّا|los, komm|yalla
+إن شاء الله|So Gott will|inʃalla
+بالصحّة|Zum Wohl; Guten Appetit|bisˤsˤaħħa
+مبروك|Herzlichen Glückwunsch|mabruːk
+صحّيت|Gut gemacht! / Danke|sˤaħħiːt
+ما فهمتش|Ich habe nicht verstanden|ma fhimtiʃ
+ما نعرفش|Ich weiss nicht|ma naʕrafʃ
+شسمك؟|Wie heisst du?|ʃismik
+إسمي…|Ich heisse …|ismi
+منين إنتي؟|Woher kommst du?|mniːn inti
+آنا من سويسرا|Ich komme aus der Schweiz|æːna min swiːsra
+تحكي بالعربي؟|Sprichst du Arabisch?|taħki bilʕarbi
+شويّة برك|nur ein bisschen|ʃwayya bark
+عاود بربّي|Wiederhol bitte|ʕaːwid brabbi
+# TN Pronomen & Fragewörter
+آنا|ich|æːna
+إنتي|du (m./f.)|inti
+هو|er|huːwa
+هي|sie (Sg.)|hiːya
+أحنا|wir|aħna
+إنتوما|ihr|intuːma
+هوما|sie (Pl.)|huːma
+شنوة|was|ʃnuwwa
+شكون|wer|ʃkuːn
+وين|wo|wiːn
+منين|woher|mniːn
+وقتاش|wann|waqtæːʃ
+علاش|warum|ʕlæːʃ
+كيفاش|wie|kiːfæːʃ
+قدّاش|wie viel|qaddæːʃ
+أناهو|welcher|anæːhu
+هذا|dieser|hæːða
+هذي|diese|hæːði
+هوني|hier|huːni
+غادي|dort|ɣæːdi
+فمّا|es gibt|famma
+ما فمّاش|es gibt nicht|ma fammæːʃ
+# TN Zahlen
+واحد|eins|waːħid
+زوز|zwei|zuːz
+ثلاثة|drei|θlæːθa
+أربعة|vier|arbʕa
+خمسة|fünf|xamsa
+ستّة|sechs|sitta
+سبعة|sieben|sabʕa
+ثمنية|acht|θmanya
+تسعة|neun|tisʕa
+عشرة|zehn|ʕaʃra
+حداش|elf|ħdæːʃ
+طناش|zwölf|tˤnæːʃ
+عشرين|zwanzig|ʕiʃriːn
+ميّة|hundert|miyya
+ألف|tausend|alf
+نصّ|Hälfte|nusˤsˤ
+ربع|Viertel|rubʕ
+# TN Zeit
+توّا|jetzt; gleich|tawwa
+اليوم|heute|ilyuːm
+غدوة|morgen|ɣudwa
+البارح|gestern|ilbæːraħ
+مبعد|später, nachher|mbaʕd
+ديما|immer|diːma
+ساعات|manchmal|saːʕæːt
+عمري ما|nie (ich habe nie …)|ʕumri ma
+الصباح|am Morgen|issˤbaːħ
+العشيّة|am Nachmittag, am Abend|ilʕʃiyya
+الليل|in der Nacht|illiːl
+جمعة|Woche|ʒumʕa
+شهر|Monat|ʃhar
+عام|Jahr|ʕaːm
+ساعة|Stunde; Uhr|saːʕa
+دقيقة|Minute|dqiːqa
+بكري|früh|bikri
+فيسع|schnell, sofort|fiːsaʕ
+# TN Familie & Menschen
+بابا|Papa, mein Vater|bæːba
+أمّي|meine Mutter|ummi
+خويا|mein Bruder|xuːya
+أختي|meine Schwester|uxti
+ولد|Sohn, Junge|wild
+بنت|Tochter, Mädchen|bint
+طفل|Kind, Junge|tˤfil
+طفلة|Mädchen|tˤufla
+راجل|Mann; Ehemann|raːʒil
+مرا|Frau; Ehefrau|mra
+صاحبي|mein Freund|sˤaːħbi
+عايلة|Familie|ʕaːyla
+جدّي|mein Grossvater|ʒaddi
+عمّي|mein Onkel (väterlicherseits)|ʕammi
+خالي|mein Onkel (mütterlicherseits)|xæːli
+عباد|Leute|ʕbæːd
+# TN Essen & Trinken
+ماء|Wasser|maː
+خبز|Brot|xubz
+حوت|Fisch|ħuːt
+لحم|Fleisch|lħam
+دجاج|Huhn (Fleisch)|dʒæːʒ
+حليب|Milch|ħliːb
+قهوة|Kaffee|qahwa
+تاي|Tee|taːy
+سكّر|Zucker|sukkar
+ملح|Salz|milħ
+زيت|Öl|ziːt
+طماطم|Tomaten|tˤmaːtˤim
+بطاطا|Kartoffeln|batˤaːtˤa
+بصل|Zwiebeln|bsˤal
+فلفل|Peperoni|filfil
+هريسة|Harissa|hriːsa
+كسكسي|Couscous|kusksi
+بريك|Brik (gefüllte Teigtasche)|briːk
+لبلابي|Lablabi (Kichererbsensuppe)|lablæːbi
+كسكروت|Sandwich|kaskruːt
+غلّة|Obst|ɣalla
+خضرة|Gemüse|xudˤra
+دلاع|Wassermelone|dillæːʕ
+بنين|lecker|bniːn
+جيعان|hungrig|ʒiːʕæːn
+عطشان|durstig|ʕatˤʃæːn
+الحساب بربّي|Die Rechnung, bitte|ilħsæːb brabbi
+# TN Haus, Stadt & Alltag
+دار|Haus, Zuhause|daːr
+بيت|Zimmer|biːt
+كوجينة|Küche|kuːʒiːna
+بيت الراحة|Toilette|biːt irraːħa
+باب|Tür|bæːb
+شبّاك|Fenster|ʃubbæːk
+طاولة|Tisch|tˤaːwla
+كرسي|Stuhl|kursi
+كرهبة|Auto|karhba
+كار|Bus|kaːr
+تاكسي|Taxi|taksi
+لواج|Sammeltaxi (Louage)|lwæːʒ
+ترينو|Zug|triːnu
+نهج|Strasse|nahʒ
+حانوت|Laden|ħaːnuːt
+سوق|Markt|suːq
+بلاد|Stadt, Ort; Heimat|blæːd
+بحر|Meer; Strand|baħr
+خدمة|Arbeit|xidma
+فلوس|Geld|fluːs
+تلفون|Telefon|tilifuːn
+حاجة|Sache; etwas|ħæːʒa
+# TN Wichtige Wörter
+برشا|viel, sehr|barʃa
+شويّة|ein bisschen, wenig|ʃwayya
+مزيان|schön, hübsch|mizyæːn
+خايب|schlecht; hässlich|xæːyib
+كبير|gross; alt|kbiːr
+صغير|klein; jung|sˤɣiːr
+سخون|heiss|sxuːn
+بارد|kalt|bæːrid
+غالي|teuer|ɣæːli
+رخيص|billig|rxiːsˤ
+جديد|neu|ʒdiːd
+قديم|alt (Dinge)|qdiːm
+ساهل|einfach|sæːhil
+صعيب|schwierig|sˤʕiːb
+فرحان|froh|farħæːn
+مقلّق|genervt|mqalliq
+تعبان|müde|taʕbæːn
+مريض|krank|mriːdˤ
+زادة|auch|zæːda
+أما|aber|ama
+ولّا|oder|walla
+على خاطر|weil|ʕla xaːtˤir
+كان|wenn, falls; nur|kæːn
+مازال|noch, immer noch|mæːzæːl
+ياسر|zu viel, sehr|yæːsir
+كيف كيف|gleich, egal|kiːf kiːf
+ممكن|vielleicht; möglich|mumkin
+مع|mit|mʕa
+عند|bei|ʕand
+قدّام|vor|quddæːm
+تالي|hinten; hinter|tæːli
+فوق|oben; auf|fuːq
+لوطة|unten|luːtˤa
+# TN Sätze für den Alltag
+آنا نحبّ…|Ich möchte …|æːna nħibb
+قدّاش يسوى؟|Wie viel kostet es?|qaddæːʃ yiswa
+غالي برشا|zu teuer|ɣæːli barʃa
+وين الكار؟|Wo ist der Bus?|wiːn ilkaːr
+وين بيت الراحة؟|Wo ist die Toilette?|wiːn biːt irraːħa
+آنا جيعان|Ich habe Hunger|æːna ʒiːʕæːn
+آنا عييت|Ich bin müde|æːna ʕyiːt
+ما عنديش فلوس|Ich habe kein Geld|ma ʕandiːʃ fluːs
+شنوة هذا؟|Was ist das?|ʃnuwwa hæːða
+ما فمّا مشكل|Kein Problem|ma famma muʃkil
+هات بربّي|Gib (es mir) bitte|hæːt brabbi
+استنّى شويّة|Warte kurz|stanna ʃwayya
+نحبّك|Ich liebe dich; ich mag dich|nħibbik
+وحشتني|Du fehlst mir|waħʃtni
+قدّاش عمرك؟|Wie alt bist du?|qaddæːʃ ʕumrik
+وين ماشي؟|Wohin gehst du?|wiːn mæːʃi
+توّا نجي|Ich komme gleich|tawwa nʒi
+# Phrasen: Kennenlernen
+اِسْمِي سَارَة|Ich heisse Sara.
+مِنْ أَيْنَ أَنْتَ؟|Woher kommst du? (m.)
+أَنَا مِنْ أَلْمَانِيَا|Ich komme aus Deutschland.
+أَيْنَ تَسْكُنُ؟|Wo wohnst du? (m.)
+أَسْكُنُ فِي زِيُورِخ|Ich wohne in Zürich.
+مَاذَا تَعْمَلُ؟|Was arbeitest du? (m.)
+أَعْمَلُ مُهَنْدِسًا|Ich arbeite als Ingenieur.
+كَمْ عُمْرُكَ؟|Wie alt bist du? (m.)
+عُمْرِي ثَلَاثُونَ سَنَةً|Ich bin dreissig Jahre alt.
+هَلْ أَنْتَ مُتَزَوِّج؟|Bist du verheiratet? (m.)
+عِنْدِي أَخٌ وَأُخْتَان|Ich habe einen Bruder und zwei Schwestern.
+أَتَعَلَّمُ اللُّغَةَ الْعَرَبِيَّة|Ich lerne Arabisch.
+هٰذَا صَدِيقِي|Das ist mein Freund.
+سُرِرْتُ بِلِقَائِك|Schön, dich getroffen zu haben.
+# Phrasen: Verständigung
+مَاذَا يَعْنِي هٰذَا؟|Was bedeutet das?
+مَا مَعْنَى هٰذِهِ الْكَلِمَة؟|Was bedeutet dieses Wort?
+كَيْفَ أَقُولُ هٰذَا بِالْعَرَبِيَّة؟|Wie sage ich das auf Arabisch?
+كَيْفَ تُكْتَبُ هٰذِهِ الْكَلِمَة؟|Wie schreibt man dieses Wort?
+هَلْ يُمْكِنُكَ أَنْ تُكَرِّر؟|Kannst du das wiederholen? (m.)
+تَكَلَّمْ بِبُطْءٍ مِنْ فَضْلِك|Sprich bitte langsam. (m.)
+لَمْ أَفْهَم|Ich habe nicht verstanden.
+أَفْهَمُ قَلِيلًا|Ich verstehe ein wenig.
+هَلْ تَتَكَلَّمُ الْإِنْجِلِيزِيَّة؟|Sprichst du Englisch? (m.)
+عِنْدِي سُؤَال|Ich habe eine Frage.
+أَنَا مُبْتَدِئ|Ich bin Anfänger. (m.)
+اُكْتُبْهُ مِنْ فَضْلِك|Schreib es bitte auf. (m.)
+# Phrasen: Unterwegs
+أَيْنَ مَحَطَّةُ الْقِطَار؟|Wo ist der Bahnhof?
+كَيْفَ أَصِلُ إِلَى الْمَطَار؟|Wie komme ich zum Flughafen?
+هَلْ هٰذَا بَعِيد؟|Ist das weit?
+اِذْهَبْ مُبَاشَرَةً ثُمَّ إِلَى الْيَمِين|Geh geradeaus, dann nach rechts.
+أَيْنَ أَقْرَبُ صَيْدَلِيَّة؟|Wo ist die nächste Apotheke?
+تَذْكِرَةٌ إِلَى الْقَاهِرَةِ مِنْ فَضْلِك|Ein Ticket nach Kairo, bitte.
+مَتَى يُغَادِرُ الْقِطَار؟|Wann fährt der Zug ab?
+أَنَا ضَائِع|Ich habe mich verirrt. (m.)
+عِنْدِي حَجْز|Ich habe eine Reservierung.
+هَلْ عِنْدَكُمْ غُرْفَةٌ فَارِغَة؟|Habt ihr ein freies Zimmer?
+خُذْنِي إِلَى هٰذَا الْعُنْوَانِ مِنْ فَضْلِك|Bring mich bitte zu dieser Adresse. (m.)
+تَوَقَّفْ هُنَا مِنْ فَضْلِك|Halt bitte hier an. (m.)
+# Phrasen: Restaurant & Einkaufen
+قَائِمَةُ الطَّعَامِ مِنْ فَضْلِك|Die Speisekarte, bitte.
+أُرِيدُ فِنْجَانَ قَهْوَة|Ich möchte eine Tasse Kaffee.
+مَاذَا تَنْصَحُنِي؟|Was empfiehlst du mir? (m.)
+أَنَا نَبَاتِيّ|Ich bin Vegetarier. (m.)
+بِدُونِ سُكَّرٍ مِنْ فَضْلِك|Ohne Zucker, bitte.
+الطَّعَامُ لَذِيذٌ جِدًّا|Das Essen ist sehr lecker.
+الْحِسَابُ مِنْ فَضْلِك|Die Rechnung, bitte.
+هٰذَا غَالٍ جِدًّا|Das ist zu teuer.
+هَلْ يُمْكِنُ أَنْ تُخَفِّضَ السِّعْر؟|Kannst du mit dem Preis runtergehen? (m.)
+هَلْ يُمْكِنُنِي الدَّفْعُ بِالْبِطَاقَة؟|Kann ich mit Karte bezahlen?
+أُرِيدُ أَنْ أَشْتَرِيَ هٰذَا|Ich möchte das kaufen.
+أَبْحَثُ عَنْ هَدِيَّة|Ich suche ein Geschenk.
+هَلْ عِنْدَكُمْ مَقَاسٌ أَكْبَر؟|Habt ihr eine grössere Grösse?
+# Phrasen: Höflichkeit & Gefühle
+لَا مُشْكِلَة|Kein Problem.
+بِكُلِّ سُرُور|Sehr gern.
+أَنَا آسِفٌ جِدًّا|Es tut mir sehr leid. (m.)
+لَا تَقْلَق|Mach dir keine Sorgen. (m.)
+أَنَا مُوَافِق|Ich bin einverstanden. (m.)
+لَسْتُ مُتَأَكِّدًا|Ich bin nicht sicher. (m.)
+فِكْرَةٌ جَيِّدَة|Gute Idee.
+هٰذَا رَائِع|Das ist grossartig.
+أَنَا سَعِيدٌ بِرُؤْيَتِك|Ich freue mich, dich zu sehen. (m.)
+اِشْتَقْتُ إِلَيْك|Ich habe dich vermisst.
+شُكْرًا عَلَى مُسَاعَدَتِك|Danke für deine Hilfe.
+أَتَمَنَّى لَكَ يَوْمًا سَعِيدًا|Ich wünsche dir einen schönen Tag. (m.)
+مَعَ أَطْيَبِ التَّحِيَّات|Mit freundlichen Grüssen
+# Phrasen: Notfall & Gesundheit
+النَّجْدَة|Hilfe!
+اُطْلُبِ الْإِسْعَاف|Ruf einen Krankenwagen! (m.)
+اِتَّصِلْ بِالشُّرْطَة|Ruf die Polizei! (m.)
+أَحْتَاجُ إِلَى طَبِيب|Ich brauche einen Arzt.
+أَشْعُرُ بِأَلَمٍ هُنَا|Ich habe hier Schmerzen.
+عِنْدِي حَسَاسِيَّة|Ich habe eine Allergie.
+أَنَا مَرِيض|Ich bin krank. (m.)
+سُرِقَتْ حَقِيبَتِي|Meine Tasche wurde gestohlen.
+فَقَدْتُ جَوَازَ سَفَرِي|Ich habe meinen Pass verloren.
+أَيْنَ مَرْكَزُ الشُّرْطَة؟|Wo ist die Polizeiwache?
+# TN Typische Phrasen
+شنوة الحكاية؟|Was ist los?|ʃnuwwa ilħkæːya
+بالحق؟|Wirklich?|bilħaqq
+موش مشكل|Kein Problem|muːʃ muʃkil
+آنا موش فاهم|Ich verstehe nicht (m.)|æːna muːʃ fæːhim
+نحبّ قهوة بربّي|Einen Kaffee, bitte|nħibb qahwa brabbi
+بقدّاش هذا؟|Wie viel kostet das?|bqaddæːʃ hæːða
+نقّص شويّة|Mach es etwas billiger|naqqasˤ ʃwayya
+آنا تايه|Ich habe mich verirrt|æːna tæːyih
+عندك وقت؟|Hast du Zeit?|ʕandik waqt
+نتلاقاو غدوة|Wir treffen uns morgen|nitlæːqæːw ɣudwa
+آش تحبّ؟|Was möchtest du?|æːʃ tħibb
+ربّي يبارك|Gott segne (Lob, Bewunderung)|rabbi ybaːrik
+بربّي عاوني|Hilf mir bitte|brabbi ʕæːwinni
+أيّا|okay, los geht's|ayya
+وقتاش تحلّ؟|Wann öffnet es?|waqtæːʃ tħill
+كلّ شيء باهي|Alles gut|kull ʃay baːhi
+`;
+
+/* Verben: [Arabisch (er-Form Perfekt), Deutsch Infinitiv, Präsens ich|du|er|wir|ihr|sie, Partizip II, Hilfsverb h/s, [Perfekt×8, Präsens×8]] */
+const R=(p,s,v)=>{const P=v==='u'?'ُ':'َ';return [[p+'ْتُ',p+'ْتَ',p+'ْتِ',p+'َ',p+'َتْ',p+'ْنَا',p+'ْتُمْ',p+'ُوا'],['أ'+P+s+'ُ','ت'+P+s+'ُ','ت'+P+s+'ِينَ','ي'+P+s+'ُ','ت'+P+s+'ُ','ن'+P+s+'ُ','ت'+P+s+'ُونَ','ي'+P+s+'ُونَ']]};
+const L=(a,b)=>[a.trim().split(/\s+/),b.trim().split(/\s+/)];
+const VERBS=[
+['schreiben','schreibe,schreibst,schreibt,schreiben,schreibt,schreiben','geschrieben','h',R('كَتَب','كْتُب','a')],
+['lesen','lese,liest,liest,lesen,lest,lesen','gelesen','h',L('قَرَأْتُ قَرَأْتَ قَرَأْتِ قَرَأَ قَرَأَتْ قَرَأْنَا قَرَأْتُمْ قَرَؤُوا','أَقْرَأُ تَقْرَأُ تَقْرَئِينَ يَقْرَأُ تَقْرَأُ نَقْرَأُ تَقْرَؤُونَ يَقْرَؤُونَ')],
+['gehen','gehe,gehst,geht,gehen,geht,gehen','gegangen','s',R('ذَهَب','ذْهَب','a')],
+['essen','esse,isst,isst,essen,esst,essen','gegessen','h',L('أَكَلْتُ أَكَلْتَ أَكَلْتِ أَكَلَ أَكَلَتْ أَكَلْنَا أَكَلْتُمْ أَكَلُوا','آكُلُ تَأْكُلُ تَأْكُلِينَ يَأْكُلُ تَأْكُلُ نَأْكُلُ تَأْكُلُونَ يَأْكُلُونَ')],
+['trinken','trinke,trinkst,trinkt,trinken,trinkt,trinken','getrunken','h',R('شَرِب','شْرَب','a')],
+['verstehen','verstehe,verstehst,versteht,verstehen,versteht,verstehen','verstanden','h',R('فَهِم','فْهَم','a')],
+['wissen, kennen','weiss,weisst,weiss,wissen,wisst,wissen','gewusst','h',R('عَرَف','عْرِف','a')],
+['wohnen','wohne,wohnst,wohnt,wohnen,wohnt,wohnen','gewohnt','h',((f)=>{f[0][5]='سَكَنَّا';return f})(R('سَكَن','سْكُن','a'))],
+['arbeiten','arbeite,arbeitest,arbeitet,arbeiten,arbeitet,arbeiten','gearbeitet','h',R('عَمِل','عْمَل','a')],
+['studieren','studiere,studierst,studiert,studieren,studiert,studieren','studiert','h',R('دَرَس','دْرُس','a')],
+['öffnen','öffne,öffnest,öffnet,öffnen,öffnet,öffnen','geöffnet','h',R('فَتَح','فْتَح','a')],
+['sitzen, sich setzen','sitze,sitzt,sitzt,sitzen,sitzt,sitzen','gesessen','h',R('جَلَس','جْلِس','a')],
+['hinausgehen','gehe hinaus,gehst hinaus,geht hinaus,gehen hinaus,geht hinaus,gehen hinaus','hinausgegangen','s',R('خَرَج','خْرُج','a')],
+['eintreten','trete ein,trittst ein,tritt ein,treten ein,tretet ein,treten ein','eingetreten','s',R('دَخَل','دْخُل','a')],
+['hören','höre,hörst,hört,hören,hört,hören','gehört','h',R('سَمِع','سْمَع','a')],
+['spielen','spiele,spielst,spielt,spielen,spielt,spielen','gespielt','h',R('لَعِب','لْعَب','a')],
+['zurückkehren','kehre zurück,kehrst zurück,kehrt zurück,kehren zurück,kehrt zurück,kehren zurück','zurückgekehrt','s',R('رَجَع','رْجِع','a')],
+['kochen','koche,kochst,kocht,kochen,kocht,kochen','gekocht','h',R('طَبَخ','طْبُخ','a')],
+['sprechen','spreche,sprichst,spricht,sprechen,sprecht,sprechen','gesprochen','h',R('تَكَلَّم','تَكَلَّم','a')],
+['lernen','lerne,lernst,lernt,lernen,lernt,lernen','gelernt','h',R('تَعَلَّم','تَعَلَّم','a')],
+['reisen','reise,reist,reist,reisen,reist,reisen','gereist','s',R('سَافَر','سَافِر','u')],
+['helfen','helfe,hilfst,hilft,helfen,helft,helfen','geholfen','h',R('سَاعَد','سَاعِد','u')],
+['anschauen','schaue an,schaust an,schaut an,schauen an,schaut an,schauen an','angeschaut','h',R('شَاهَد','شَاهِد','u')],
+['kaufen','kaufe,kaufst,kauft,kaufen,kauft,kaufen','gekauft','h',L('اِشْتَرَيْتُ اِشْتَرَيْتَ اِشْتَرَيْتِ اِشْتَرَى اِشْتَرَتْ اِشْتَرَيْنَا اِشْتَرَيْتُمْ اِشْتَرَوْا','أَشْتَرِي تَشْتَرِي تَشْتَرِينَ يَشْتَرِي تَشْتَرِي نَشْتَرِي تَشْتَرُونَ يَشْتَرُونَ')],
+['sagen','sage,sagst,sagt,sagen,sagt,sagen','gesagt','h',L('قُلْتُ قُلْتَ قُلْتِ قَالَ قَالَتْ قُلْنَا قُلْتُمْ قَالُوا','أَقُولُ تَقُولُ تَقُولِينَ يَقُولُ تَقُولُ نَقُولُ تَقُولُونَ يَقُولُونَ')],
+['sein','bin,bist,ist,sind,seid,sind','gewesen','s',L('كُنْتُ كُنْتَ كُنْتِ كَانَ كَانَتْ كُنَّا كُنْتُمْ كَانُوا','أَكُونُ تَكُونُ تَكُونِينَ يَكُونُ تَكُونُ نَكُونُ تَكُونُونَ يَكُونُونَ')],
+['wollen','will,willst,will,wollen,wollt,wollen','gewollt','h',L('أَرَدْتُ أَرَدْتَ أَرَدْتِ أَرَادَ أَرَادَتْ أَرَدْنَا أَرَدْتُمْ أَرَادُوا','أُرِيدُ تُرِيدُ تُرِيدِينَ يُرِيدُ تُرِيدُ نُرِيدُ تُرِيدُونَ يُرِيدُونَ')],
+['lieben, mögen','liebe,liebst,liebt,lieben,liebt,lieben','geliebt','h',L('أَحْبَبْتُ أَحْبَبْتَ أَحْبَبْتِ أَحَبَّ أَحَبَّتْ أَحْبَبْنَا أَحْبَبْتُمْ أَحَبُّوا','أُحِبُّ تُحِبُّ تُحِبِّينَ يُحِبُّ تُحِبُّ نُحِبُّ تُحِبُّونَ يُحِبُّونَ')],
+['sehen','sehe,siehst,sieht,sehen,seht,sehen','gesehen','h',L('رَأَيْتُ رَأَيْتَ رَأَيْتِ رَأَى رَأَتْ رَأَيْنَا رَأَيْتُمْ رَأَوْا','أَرَى تَرَى تَرَيْنَ يَرَى تَرَى نَرَى تَرَوْنَ يَرَوْنَ')],
+['kommen','komme,kommst,kommt,kommen,kommt,kommen','gekommen','s',L('جِئْتُ جِئْتَ جِئْتِ جَاءَ جَاءَتْ جِئْنَا جِئْتُمْ جَاؤُوا','أَجِيءُ تَجِيءُ تَجِيئِينَ يَجِيءُ تَجِيءُ نَجِيءُ تَجِيئُونَ يَجِيئُونَ')],
+['schlafen','schlafe,schläfst,schläft,schlafen,schlaft,schlafen','geschlafen','h',L('نِمْتُ نِمْتَ نِمْتِ نَامَ نَامَتْ نِمْنَا نِمْتُمْ نَامُوا','أَنَامُ تَنَامُ تَنَامِينَ يَنَامُ تَنَامُ نَنَامُ تَنَامُونَ يَنَامُونَ')],
+['zu Fuss gehen, laufen','laufe,läufst,läuft,laufen,lauft,laufen','gelaufen','s',L('مَشَيْتُ مَشَيْتَ مَشَيْتِ مَشَى مَشَتْ مَشَيْنَا مَشَيْتُمْ مَشَوْا','أَمْشِي تَمْشِي تَمْشِينَ يَمْشِي تَمْشِي نَمْشِي تَمْشُونَ يَمْشُونَ')],
+['vergessen','vergesse,vergisst,vergisst,vergessen,vergesst,vergessen','vergessen','h',L('نَسِيتُ نَسِيتَ نَسِيتِ نَسِيَ نَسِيَتْ نَسِينَا نَسِيتُمْ نَسُوا','أَنْسَى تَنْسَى تَنْسَيْنَ يَنْسَى تَنْسَى نَنْسَى تَنْسَوْنَ يَنْسَوْنَ')],
+['ankommen','komme an,kommst an,kommt an,kommen an,kommt an,kommen an','angekommen','s',L('وَصَلْتُ وَصَلْتَ وَصَلْتِ وَصَلَ وَصَلَتْ وَصَلْنَا وَصَلْتُمْ وَصَلُوا','أَصِلُ تَصِلُ تَصِلِينَ يَصِلُ تَصِلُ نَصِلُ تَصِلُونَ يَصِلُونَ')],
+['finden','finde,findest,findet,finden,findet,finden','gefunden','h',L('وَجَدْتُ وَجَدْتَ وَجَدْتِ وَجَدَ وَجَدَتْ وَجَدْنَا وَجَدْتُمْ وَجَدُوا','أَجِدُ تَجِدُ تَجِدِينَ يَجِدُ تَجِدُ نَجِدُ تَجِدُونَ يَجِدُونَ')],
+['nehmen','nehme,nimmst,nimmt,nehmen,nehmt,nehmen','genommen','h',L('أَخَذْتُ أَخَذْتَ أَخَذْتِ أَخَذَ أَخَذَتْ أَخَذْنَا أَخَذْتُمْ أَخَذُوا','آخُذُ تَأْخُذُ تَأْخُذِينَ يَأْخُذُ تَأْخُذُ نَأْخُذُ تَأْخُذُونَ يَأْخُذُونَ')],
+['fragen','frage,fragst,fragt,fragen,fragt,fragen','gefragt','h',R('سَأَل','سْأَل','a')],
+['können','kann,kannst,kann,können,könnt,können','gekonnt','h',L('اِسْتَطَعْتُ اِسْتَطَعْتَ اِسْتَطَعْتِ اِسْتَطَاعَ اِسْتَطَاعَتْ اِسْتَطَعْنَا اِسْتَطَعْتُمْ اِسْتَطَاعُوا','أَسْتَطِيعُ تَسْتَطِيعُ تَسْتَطِيعِينَ يَسْتَطِيعُ تَسْتَطِيعُ نَسْتَطِيعُ تَسْتَطِيعُونَ يَسْتَطِيعُونَ')],
+['geben','gebe,gibst,gibt,geben,gebt,geben','gegeben','h',L('أَعْطَيْتُ أَعْطَيْتَ أَعْطَيْتِ أَعْطَى أَعْطَتْ أَعْطَيْنَا أَعْطَيْتُمْ أَعْطَوْا','أُعْطِي تُعْطِي تُعْطِينَ يُعْطِي تُعْطِي نُعْطِي تُعْطُونَ يُعْطُونَ')],
+['beginnen','beginne,beginnst,beginnt,beginnen,beginnt,beginnen','begonnen','h',L('بَدَأْتُ بَدَأْتَ بَدَأْتِ بَدَأَ بَدَأَتْ بَدَأْنَا بَدَأْتُمْ بَدَؤُوا','أَبْدَأُ تَبْدَأُ تَبْدَئِينَ يَبْدَأُ تَبْدَأُ نَبْدَأُ تَبْدَؤُونَ يَبْدَؤُونَ')],
+['warten','warte,wartest,wartet,warten,wartet,warten','gewartet','h',R('اِنْتَظَر','نْتَظِر','a')],
+['benutzen','benutze,benutzt,benutzt,benutzen,benutzt,benutzen','benutzt','h',R('اِسْتَخْدَم','سْتَخْدِم','a')],
+['schicken','schicke,schickst,schickt,schicken,schickt,schicken','geschickt','h',R('أَرْسَل','رْسِل','u')],
+['unterrichten','unterrichte,unterrichtest,unterrichtet,unterrichten,unterrichtet,unterrichten','unterrichtet','h',R('دَرَّس','دَرِّس','u')],
+['denken','denke,denkst,denkt,denken,denkt,denken','gedacht','h',R('فَكَّر','فَكِّر','u')],
+['waschen','wasche,wäschst,wäscht,waschen,wascht,waschen','gewaschen','h',R('غَسَل','غْسِل','a')],
+['fahren (mit), einsteigen','fahre,fährst,fährt,fahren,fahrt,fahren','gefahren','s',R('رَكِب','رْكَب','a')],
+['aussteigen, hinuntergehen','steige aus,steigst aus,steigt aus,steigen aus,steigt aus,steigen aus','ausgestiegen','s',R('نَزَل','نْزِل','a')],
+['suchen','suche,suchst,sucht,suchen,sucht,suchen','gesucht','h',R('بَحَث','بْحَث','a')],
+['machen, tun','mache,machst,macht,machen,macht,machen','gemacht','h',R('فَعَل','فْعَل','a')],
+['versuchen','versuche,versuchst,versucht,versuchen,versucht,versuchen','versucht','h',R('حَاوَل','حَاوِل','u')],
+['brauchen','brauche,brauchst,braucht,brauchen,braucht,brauchen','gebraucht','h',L('اِحْتَجْتُ اِحْتَجْتَ اِحْتَجْتِ اِحْتَاجَ اِحْتَاجَتْ اِحْتَجْنَا اِحْتَجْتُمْ اِحْتَاجُوا','أَحْتَاجُ تَحْتَاجُ تَحْتَاجِينَ يَحْتَاجُ تَحْتَاجُ نَحْتَاجُ تَحْتَاجُونَ يَحْتَاجُونَ')],
+['aufwachen','wache auf,wachst auf,wacht auf,wachen auf,wacht auf,wachen auf','aufgewacht','s',R('اِسْتَيْقَظ','سْتَيْقِظ','a')],
+['schliessen','schliesse,schliesst,schliesst,schliessen,schliesst,schliessen','geschlossen','h',R('أَغْلَق','غْلِق','u')],
+['zeichnen','zeichne,zeichnest,zeichnet,zeichnen,zeichnet,zeichnen','gezeichnet','h',R('رَسَم','رْسُم','a')],
+['tragen','trage,trägst,trägt,tragen,tragt,tragen','getragen','h',R('حَمَل','حْمِل','a')],
+['lachen','lache,lachst,lacht,lachen,lacht,lachen','gelacht','h',R('ضَحِك','ضْحَك','a')],
+['weinen','weine,weinst,weint,weinen,weint,weinen','geweint','h',L('بَكَيْتُ بَكَيْتَ بَكَيْتِ بَكَى بَكَتْ بَكَيْنَا بَكَيْتُمْ بَكَوْا','أَبْكِي تَبْكِي تَبْكِينَ يَبْكِي تَبْكِي نَبْكِي تَبْكُونَ يَبْكُونَ')],
+['herstellen','stelle her,stellst her,stellt her,stellen her,stellt her,stellen her','hergestellt','h',R('صَنَع','صْنَع','a')],
+['schneiden','schneide,schneidest,schneidet,schneiden,schneidet,schneiden','geschnitten','h',R('قَطَع','قْطَع','a')],
+['auswendig lernen, bewahren','lerne auswendig,lernst auswendig,lernt auswendig,lernen auswendig,lernt auswendig,lernen auswendig','auswendig gelernt','h',R('حَفِظ','حْفَظ','a')],
+['fühlen (شَعَرَ بِـ)','fühle,fühlst,fühlt,fühlen,fühlt,fühlen','gefühlt','h',R('شَعَر','شْعُر','a')],
+['bestehen, Erfolg haben','bestehe,bestehst,besteht,bestehen,besteht,bestehen','bestanden','h',R('نَجَح','نْجَح','a')],
+['bezahlen','bezahle,bezahlst,bezahlt,bezahlen,bezahlt,bezahlen','bezahlt','h',R('دَفَع','دْفَع','a')],
+['bestellen, verlangen','bestelle,bestellst,bestellt,bestellen,bestellt,bestellen','bestellt','h',R('طَلَب','طْلُب','a')],
+['teilnehmen, anwesend sein','nehme teil,nimmst teil,nimmt teil,nehmen teil,nehmt teil,nehmen teil','teilgenommen','h',R('حَضَر','حْضُر','a')],
+['verlassen, lassen','verlasse,verlässt,verlässt,verlassen,verlasst,verlassen','verlassen','h',R('تَرَك','تْرُك','a')],
+['erlauben','erlaube,erlaubst,erlaubt,erlauben,erlaubt,erlauben','erlaubt','h',R('سَمَح','سْمَح','a')],
+['verbieten, verhindern','verbiete,verbietest,verbietet,verbieten,verbietet,verbieten','verboten','h',R('مَنَع','مْنَع','a')],
+['hinaufsteigen','steige hinauf,steigst hinauf,steigt hinauf,steigen hinauf,steigt hinauf,steigen hinauf','hinaufgestiegen','s',R('صَعِد','صْعَد','a')],
+['fallen','falle,fällst,fällt,fallen,fallt,fallen','gefallen','s',R('سَقَط','سْقُط','a')],
+['zerbrechen (etwas)','zerbreche,zerbrichst,zerbricht,zerbrechen,zerbrecht,zerbrechen','zerbrochen','h',R('كَسَر','كْسِر','a')],
+['sammeln','sammle,sammelst,sammelt,sammeln,sammelt,sammeln','gesammelt','h',R('جَمَع','جْمَع','a')],
+['danken','danke,dankst,dankt,danken,dankt,danken','gedankt','h',R('شَكَر','شْكُر','a')],
+['schlagen','schlage,schlägst,schlägt,schlagen,schlagt,schlagen','geschlagen','h',R('ضَرَب','ضْرِب','a')],
+['lehren','lehre,lehrst,lehrt,lehren,lehrt,lehren','gelehrt','h',R('عَلَّم','عَلِّم','u')],
+['putzen','putze,putzt,putzt,putzen,putzt,putzen','geputzt','h',R('نَظَّف','نَظِّف','u')],
+['aufräumen, ordnen','räume auf,räumst auf,räumt auf,räumen auf,räumt auf,räumen auf','aufgeräumt','h',R('رَتَّب','رَتِّب','u')],
+['ändern','ändere,änderst,ändert,ändern,ändert,ändern','geändert','h',R('غَيَّر','غَيِّر','u')],
+['ausprobieren','probiere aus,probierst aus,probiert aus,probieren aus,probiert aus,probieren aus','ausprobiert','h',R('جَرَّب','جَرِّب','u')],
+['glauben (jemandem)','glaube,glaubst,glaubt,glauben,glaubt,glauben','geglaubt','h',R('صَدَّق','صَدِّق','u')],
+['entscheiden','entscheide,entscheidest,entscheidet,entscheiden,entscheidet,entscheiden','entschieden','h',R('قَرَّر','قَرِّر','u')],
+['treffen','treffe,triffst,trifft,treffen,trefft,treffen','getroffen','h',R('قَابَل','قَابِل','u')],
+['mitmachen, teilen','mache mit,machst mit,macht mit,machen mit,macht mit,machen mit','mitgemacht','h',R('شَارَك','شَارِك','u')],
+['mitteilen, informieren','informiere,informierst,informiert,informieren,informiert,informieren','informiert','h',R('أَخْبَر','خْبِر','u')],
+['reparieren','repariere,reparierst,repariert,reparieren,repariert,reparieren','repariert','h',R('أَصْلَح','صْلِح','u')],
+['beenden, abschliessen','beende,beendest,beendet,beenden,beendet,beenden','beendet','h',R('أَكْمَل','كْمِل','u')],
+['bringen','bringe,bringst,bringt,bringen,bringt,bringen','gebracht','h',R('أَحْضَر','حْضِر','u')],
+['sich erinnern','erinnere mich,erinnerst dich,erinnert sich,erinnern uns,erinnert euch,erinnern sich','{r} erinnert','h',R('تَذَكَّر','تَذَكَّر','a')],
+['anhalten, aufhören','halte an,hältst an,hält an,halten an,haltet an,halten an','angehalten','h',R('تَوَقَّف','تَوَقَّف','a')],
+['sich verspäten','verspäte mich,verspätest dich,verspätet sich,verspäten uns,verspätet euch,verspäten sich','{r} verspätet','h',R('تَأَخَّر','تَأَخَّر','a')],
+['kennenlernen (تَعَرَّفَ عَلَى)','lerne kennen,lernst kennen,lernt kennen,lernen kennen,lernt kennen,lernen kennen','kennengelernt','h',R('تَعَرَّف','تَعَرَّف','a')],
+['umziehen (Wohnort)','ziehe um,ziehst um,zieht um,ziehen um,zieht um,ziehen um','umgezogen','s',R('اِنْتَقَل','نْتَقِل','a')],
+['feiern','feiere,feierst,feiert,feiern,feiert,feiern','gefeiert','h',R('اِحْتَفَل','حْتَفِل','a')],
+['zuhören','höre zu,hörst zu,hört zu,hören zu,hört zu,hören zu','zugehört','h',R('اِسْتَمَع','سْتَمِع','a')],
+['anrufen (اِتَّصَلَ بِـ)','rufe an,rufst an,ruft an,rufen an,ruft an,rufen an','angerufen','h',R('اِتَّصَل','تَّصِل','a')],
+['empfangen','empfange,empfängst,empfängt,empfangen,empfangt,empfangen','empfangen','h',R('اِسْتَقْبَل','سْتَقْبِل','a')],
+['verwenden','verwende,verwendest,verwendet,verwenden,verwendet,verwenden','verwendet','h',R('اِسْتَعْمَل','سْتَعْمِل','a')],
+['mieten','miete,mietest,mietet,mieten,mietet,mieten','gemietet','h',R('اِسْتَأْجَر','سْتَأْجِر','a')],
+['fertig werden, enden','werde fertig,wirst fertig,wird fertig,werden fertig,werdet fertig,werden fertig','fertig geworden','s',L('اِنْتَهَيْتُ اِنْتَهَيْتَ اِنْتَهَيْتِ اِنْتَهَى اِنْتَهَتْ اِنْتَهَيْنَا اِنْتَهَيْتُمْ اِنْتَهَوْا','أَنْتَهِي تَنْتَهِي تَنْتَهِينَ يَنْتَهِي تَنْتَهِي نَنْتَهِي تَنْتَهُونَ يَنْتَهُونَ')],
+['besuchen','besuche,besuchst,besucht,besuchen,besucht,besuchen','besucht','h',L('زُرْتُ زُرْتَ زُرْتِ زَارَ زَارَتْ زُرْنَا زُرْتُمْ زَارُوا','أَزُورُ تَزُورُ تَزُورِينَ يَزُورُ تَزُورُ نَزُورُ تَزُورُونَ يَزُورُونَ')],
+['verkaufen','verkaufe,verkaufst,verkauft,verkaufen,verkauft,verkaufen','verkauft','h',L('بِعْتُ بِعْتَ بِعْتِ بَاعَ بَاعَتْ بِعْنَا بِعْتُمْ بَاعُوا','أَبِيعُ تَبِيعُ تَبِيعِينَ يَبِيعُ تَبِيعُ نَبِيعُ تَبِيعُونَ يَبِيعُونَ')],
+['zurückkommen','komme zurück,kommst zurück,kommt zurück,kommen zurück,kommt zurück,kommen zurück','zurückgekommen','s',L('عُدْتُ عُدْتَ عُدْتِ عَادَ عَادَتْ عُدْنَا عُدْتُمْ عَادُوا','أَعُودُ تَعُودُ تَعُودِينَ يَعُودُ تَعُودُ نَعُودُ تَعُودُونَ يَعُودُونَ')],
+['fliegen','fliege,fliegst,fliegt,fliegen,fliegt,fliegen','geflogen','s',L('طِرْتُ طِرْتَ طِرْتِ طَارَ طَارَتْ طِرْنَا طِرْتُمْ طَارُوا','أَطِيرُ تَطِيرُ تَطِيرِينَ يَطِيرُ تَطِيرُ نَطِيرُ تَطِيرُونَ يَطِيرُونَ')],
+['Angst haben','habe Angst,hast Angst,hat Angst,haben Angst,habt Angst,haben Angst','Angst gehabt','h',L('خِفْتُ خِفْتَ خِفْتِ خَافَ خَافَتْ خِفْنَا خِفْتُمْ خَافُوا','أَخَافُ تَخَافُ تَخَافِينَ يَخَافُ تَخَافُ نَخَافُ تَخَافُونَ يَخَافُونَ')],
+['leben','lebe,lebst,lebt,leben,lebt,leben','gelebt','h',L('عِشْتُ عِشْتَ عِشْتِ عَاشَ عَاشَتْ عِشْنَا عِشْتُمْ عَاشُوا','أَعِيشُ تَعِيشُ تَعِيشِينَ يَعِيشُ تَعِيشُ نَعِيشُ تَعِيشُونَ يَعِيشُونَ')],
+['(Auto) fahren, lenken','lenke,lenkst,lenkt,lenken,lenkt,lenken','gelenkt','h',L('قُدْتُ قُدْتَ قُدْتِ قَادَ قَادَتْ قُدْنَا قُدْتُمْ قَادُوا','أَقُودُ تَقُودُ تَقُودِينَ يَقُودُ تَقُودُ نَقُودُ تَقُودُونَ يَقُودُونَ')],
+['antworten','antworte,antwortest,antwortet,antworten,antwortet,antworten','geantwortet','h',L('أَجَبْتُ أَجَبْتَ أَجَبْتِ أَجَابَ أَجَابَتْ أَجَبْنَا أَجَبْتُمْ أَجَابُوا','أُجِيبُ تُجِيبُ تُجِيبِينَ يُجِيبُ تُجِيبُ نُجِيبُ تُجِيبُونَ يُجِيبُونَ')],
+['einladen, rufen','lade ein,lädst ein,lädt ein,laden ein,ladet ein,laden ein','eingeladen','h',L('دَعَوْتُ دَعَوْتَ دَعَوْتِ دَعَا دَعَتْ دَعَوْنَا دَعَوْتُمْ دَعَوْا','أَدْعُو تَدْعُو تَدْعِينَ يَدْعُو تَدْعُو نَدْعُو تَدْعُونَ يَدْعُونَ')],
+['bleiben','bleibe,bleibst,bleibt,bleiben,bleibt,bleiben','geblieben','s',L('بَقِيتُ بَقِيتَ بَقِيتِ بَقِيَ بَقِيَتْ بَقِينَا بَقِيتُمْ بَقُوا','أَبْقَى تَبْقَى تَبْقَيْنَ يَبْقَى تَبْقَى نَبْقَى تَبْقَوْنَ يَبْقَوْنَ')],
+['bauen','baue,baust,baut,bauen,baut,bauen','gebaut','h',L('بَنَيْتُ بَنَيْتَ بَنَيْتِ بَنَى بَنَتْ بَنَيْنَا بَنَيْتُمْ بَنَوْا','أَبْنِي تَبْنِي تَبْنِينَ يَبْنِي تَبْنِي نَبْنِي تَبْنُونَ يَبْنُونَ')],
+['rennen','renne,rennst,rennt,rennen,rennt,rennen','gerannt','s',L('جَرَيْتُ جَرَيْتَ جَرَيْتِ جَرَى جَرَتْ جَرَيْنَا جَرَيْتُمْ جَرَوْا','أَجْرِي تَجْرِي تَجْرِينَ يَجْرِي تَجْرِي نَجْرِي تَجْرُونَ يَجْرُونَ')],
+['verbringen (Zeit)','verbringe,verbringst,verbringt,verbringen,verbringt,verbringen','verbracht','h',L('قَضَيْتُ قَضَيْتَ قَضَيْتِ قَضَى قَضَتْ قَضَيْنَا قَضَيْتُمْ قَضَوْا','أَقْضِي تَقْضِي تَقْضِينَ يَقْضِي تَقْضِي نَقْضِي تَقْضُونَ يَقْضُونَ')],
+['beten','bete,betest,betet,beten,betet,beten','gebetet','h',L('صَلَّيْتُ صَلَّيْتَ صَلَّيْتِ صَلَّى صَلَّتْ صَلَّيْنَا صَلَّيْتُمْ صَلَّوْا','أُصَلِّي تُصَلِّي تُصَلِّينَ يُصَلِّي تُصَلِّي نُصَلِّي تُصَلُّونَ يُصَلُّونَ')],
+['singen','singe,singst,singt,singen,singt,singen','gesungen','h',L('غَنَّيْتُ غَنَّيْتَ غَنَّيْتِ غَنَّى غَنَّتْ غَنَّيْنَا غَنَّيْتُمْ غَنَّوْا','أُغَنِّي تُغَنِّي تُغَنِّينَ يُغَنِّي تُغَنِّي نُغَنِّي تُغَنُّونَ يُغَنُّونَ')],
+['legen, stellen','lege,legst,legt,legen,legt,legen','gelegt','h',[R('وَضَع','','a')[0],R('','ضَع','a')[1]]],
+['stehen, stehen bleiben','stehe,stehst,steht,stehen,steht,stehen','gestanden','h',[R('وَقَف','','a')[0],R('','قِف','a')[1]]],
+['meinen, vermuten','meine,meinst,meint,meinen,meint,meinen','gemeint','h',L('ظَنَنْتُ ظَنَنْتَ ظَنَنْتِ ظَنَّ ظَنَّتْ ظَنَنَّا ظَنَنْتُمْ ظَنُّوا','أَظُنُّ تَظُنُّ تَظُنِّينَ يَظُنُّ تَظُنُّ نَظُنُّ تَظُنُّونَ يَظُنُّونَ')],
+['schauen (نَظَرَ إِلَى)','schaue,schaust,schaut,schauen,schaut,schauen','geschaut','h',R('نَظَر','نْظُر','a')],
+['anziehen (Kleidung)','ziehe an,ziehst an,zieht an,ziehen an,zieht an,ziehen an','angezogen','h',R('لَبِس','لْبَس','a')],
+['schwimmen','schwimme,schwimmst,schwimmt,schwimmen,schwimmt,schwimmen','geschwommen','s',R('سَبَح','سْبَح','a')],
+['träumen','träume,träumst,träumt,träumen,träumt,träumen','geträumt','h',R('حَلَم','حْلُم','a')],
+['verlieren','verliere,verlierst,verliert,verlieren,verliert,verlieren','verloren','h',R('فَقَد','فْقِد','a')],
+['lügen','lüge,lügst,lügt,lügen,lügt,lügen','gelogen','h',R('كَذَب','كْذِب','a')],
+];
+
+const AR_PRON=['أَنَا','أَنْتَ','أَنْتِ','هُوَ','هِيَ','نَحْنُ','أَنْتُمْ','هُمْ'];
+const DE_PRON=['ich','du','du','er','sie','wir','ihr','sie'];
+const DE_TAG=['','(m.)','(f.)','','(Sg.)','','','(Pl.)'];
+const DE_IDX=[0,1,1,2,2,3,4,5];
+const REFL=['mich','dich','dich','sich','sich','uns','euch','sich'];
+const AUX={h:['habe','hast','hast','hat','hat','haben','habt','haben'],s:['bin','bist','bist','ist','ist','sind','seid','sind']};
+
+/* ---------- Lautschrift (IPA) aus vokalisiertem Arabisch ---------- */
+const CONS={'ب':'b','ت':'t','ث':'θ','ج':'dʒ','ح':'ħ','خ':'x','د':'d','ذ':'ð','ر':'r','ز':'z','س':'s','ش':'ʃ','ص':'sˤ','ض':'dˤ','ط':'tˤ','ظ':'ðˤ','ع':'ʕ','غ':'ɣ','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','ء':'ʔ','أ':'ʔ','إ':'ʔ','ؤ':'ʔ','ئ':'ʔ','و':'w','ي':'j','ة':'t'};
+const isMark=c=>(c>='ً'&&c<='ْ')||c==='ٰ';
+const SHORT='aiu';
+function vow(m){return m.includes('َ')?'a':m.includes('ِ')?'i':m.includes('ُ')?'u':m.includes('ً')?'an':m.includes('ٍ')?'in':m.includes('ٌ')?'un':''}
+function ipaWord(w,first,pc){
+  const t=[];for(const c of w){if(c==='ـ')continue;if(isMark(c)){if(t.length)t[t.length-1].m+=c}else t.push({c,m:''})}
+  let o='',i=0;
+  if(t.length>3&&'بلوفك'.includes(t[0].c)&&vow(t[0].m).length===1&&t[1].c==='ا'&&t[2].c==='ل'){o=CONS[t[0].c]+vow(t[0].m);t.shift();first=false;pc=false}
+  if(t.length>2&&t[0].c==='ا'&&t[1].c==='ل'&&!t[1].m.includes('\u0651')){
+    const nx=t[2],sun=nx.m.includes('ّ')&&!t[1].m.includes('ْ');
+    o+=first||pc?'a':'';
+    if(sun){o+=CONS[nx.c]+'-';nx.nodbl=true}else o+='l-';
+    if(t[2].c==='ا'){i=3;o+=vow(t[2].m)||'i'}else i=2;
+  }
+  const last=()=>o.slice(-1);
+  for(;i<t.length;i++){
+    const {c,m}=t[i],v=vow(m),sh=m.includes('ّ'),dg=m.includes('ٰ'),end=i===t.length-1,prev=t[i-1];
+    if(c==='ا'){
+      if(i===0){o+=first?(v||(t[1]&&t[1].c==='ل'?'a':'i')):(pc?(v||'i'):'');continue}
+      if(prev&&prev.m.includes('ً'))continue;
+      if(prev&&prev.c==='و'&&end&&!vow(prev.m))continue;
+      o+=last()==='a'?'ː':'aː';continue}
+    if(c==='ى'){if(prev&&prev.m.includes('ً'))continue;o+=last()==='a'?'ː':'aː';continue}
+    if(c==='آ'){o+='ʔaː';continue}
+    if((c==='و'||c==='ي')&&!v&&!sh){
+      const lv=c==='و'?'u':'i',dip=c==='و'?'w':'j',sk=m.includes('ْ');
+      if(last()===lv&&!sk)o+='ː';
+      else if(last()==='a'||last()==='ː')o+=dip;
+      else o+=sk?dip:lv+'ː';
+      continue}
+    if(c==='ة'){if(v)o+='t'+v;else if(last()!=='a'&&last()!=='ː')o+='a';continue}
+    const b=CONS[c];
+    if(!b){o+=c;continue}
+    o+=(sh&&!t[i].nodbl)?b[0]+b:b;
+    o+=v;
+    if(dg)o+=v==='a'?'ː':'aː';
+  }
+  return o;
+}
+function ipa(s){let prev='';return s.replace(/[؟،?!.]/g,'').trim().split(/\s+/).map((w,i)=>{const r=ipaWord(w,i===0,i>0&&!/[aiuːw]$/.test(prev)&&!/[aiu]j$/.test(prev));prev=r;return r}).join(' ')}
+function strip(s){return s.replace(/[ً-ْٰ]/g,'')}
+
+const TN_VERBS=[
+['schreiben','schreibe,schreibst,schreibt,schreiben,schreibt,schreiben','geschrieben','h','كتب','يكتب','كتبت كتبت كتب كتبت كتبنا كتبتو كتبو','ktibt ktibt ktib kitbit ktibna ktibtu kitbu','نكتب تكتب يكتب تكتب نكتبو تكتبو يكتبو','niktib tiktib yiktib tiktib niktbu tiktbu yiktbu'],
+['gehen','gehe,gehst,geht,gehen,geht,gehen','gegangen','s','مشى','يمشي','مشيت مشيت مشى مشات مشينا مشيتو مشاو','mʃiːt mʃiːt mʃa mʃaːt mʃiːna mʃiːtu mʃaːw','نمشي تمشي يمشي تمشي نمشيو تمشيو يمشيو','nimʃi timʃi yimʃi timʃi nimʃiw timʃiw yimʃiw'],
+['kommen','komme,kommst,kommt,kommen,kommt,kommen','gekommen','s','جا','يجي','جيت جيت جا جات جينا جيتو جاو','ʒiːt ʒiːt ʒa ʒaːt ʒiːna ʒiːtu ʒaːw','نجي تجي يجي تجي نجيو تجيو يجيو','nʒi tʒi yʒi tʒi nʒiw tʒiw yʒiw'],
+['essen','esse,isst,isst,essen,esst,essen','gegessen','h','كلا','ياكل','كليت كليت كلا كلات كلينا كليتو كلاو','kliːt kliːt kla klaːt kliːna kliːtu klaːw','ناكل تاكل ياكل تاكل ناكلو تاكلو ياكلو','naːkil taːkil yaːkil taːkil naːklu taːklu yaːklu'],
+['trinken','trinke,trinkst,trinkt,trinken,trinkt,trinken','getrunken','h','شرب','يشرب','شربت شربت شرب شربت شربنا شربتو شربو','ʃribt ʃribt ʃrib ʃirbit ʃribna ʃribtu ʃirbu','نشرب تشرب يشرب تشرب نشربو تشربو يشربو','nuʃrub tuʃrub yuʃrub tuʃrub nuʃurbu tuʃurbu yuʃurbu'],
+['wollen, mögen','will,willst,will,wollen,wollt,wollen','gewollt','h','حبّ','يحبّ','حبّيت حبّيت حبّ حبّت حبّينا حبّيتو حبّو','ħabbiːt ħabbiːt ħabb ħabbit ħabbiːna ħabbiːtu ħabbu','نحبّ تحبّ يحبّ تحبّ نحبّو تحبّو يحبّو','nħibb tħibb yħibb tħibb nħibbu tħibbu yħibbu'],
+['machen','mache,machst,macht,machen,macht,machen','gemacht','h','عمل','يعمل','عملت عملت عمل عملت عملنا عملتو عملو','ʕmilt ʕmilt ʕmal ʕamlit ʕmilna ʕmiltu ʕamlu','نعمل تعمل يعمل تعمل نعملو تعملو يعملو','naʕmil taʕmil yaʕmil taʕmil naʕmlu taʕmlu yaʕmlu'],
+['sagen','sage,sagst,sagt,sagen,sagt,sagen','gesagt','h','قال','يقول','قلت قلت قال قالت قلنا قلتو قالو','qult qult qaːl qaːlit qulna qultu qaːlu','نقول تقول يقول تقول نقولو تقولو يقولو','nquːl tquːl yquːl tquːl nquːlu tquːlu yquːlu'],
+['sehen','sehe,siehst,sieht,sehen,seht,sehen','gesehen','h','شاف','يشوف','شفت شفت شاف شافت شفنا شفتو شافو','ʃuft ʃuft ʃaːf ʃaːfit ʃufna ʃuftu ʃaːfu','نشوف تشوف يشوف تشوف نشوفو تشوفو يشوفو','nʃuːf tʃuːf yʃuːf tʃuːf nʃuːfu tʃuːfu yʃuːfu'],
+['arbeiten','arbeite,arbeitest,arbeitet,arbeiten,arbeitet,arbeiten','gearbeitet','h','خدم','يخدم','خدمت خدمت خدم خدمت خدمنا خدمتو خدمو','xdimt xdimt xdim xidmit xdimna xdimtu xidmu','نخدم تخدم يخدم تخدم نخدمو تخدمو يخدمو','nixdim tixdim yixdim tixdim nixdmu tixdmu yixdmu'],
+['schlafen','schlafe,schläfst,schläft,schlafen,schlaft,schlafen','geschlafen','h','رقد','يرقد','رقدت رقدت رقد رقدت رقدنا رقدتو رقدو','rqadt rqadt rqad raqdit rqadna rqadtu raqdu','نرقد ترقد يرقد ترقد نرقدو ترقدو يرقدو','nurqud turqud yurqud turqud nurqdu turqdu yurqdu'],
+['verstehen','verstehe,verstehst,versteht,verstehen,versteht,verstehen','verstanden','h','فهم','يفهم','فهمت فهمت فهم فهمت فهمنا فهمتو فهمو','fhimt fhimt fhim fihmit fhimna fhimtu fihmu','نفهم تفهم يفهم تفهم نفهمو تفهمو يفهمو','nifhim tifhim yifhim tifhim nifhmu tifhmu yifhmu'],
+['wissen, kennen','weiss,weisst,weiss,wissen,wisst,wissen','gewusst','h','عرف','يعرف','عرفت عرفت عرف عرفت عرفنا عرفتو عرفو','ʕraft ʕraft ʕraf ʕarfit ʕrafna ʕraftu ʕarfu','نعرف تعرف يعرف تعرف نعرفو تعرفو يعرفو','naʕraf taʕraf yaʕraf taʕraf naʕrfu taʕrfu yaʕrfu'],
+['kaufen','kaufe,kaufst,kauft,kaufen,kauft,kaufen','gekauft','h','شرى','يشري','شريت شريت شرى شرات شرينا شريتو شراو','ʃriːt ʃriːt ʃra ʃraːt ʃriːna ʃriːtu ʃraːw','نشري تشري يشري تشري نشريو تشريو يشريو','niʃri tiʃri yiʃri tiʃri niʃriw tiʃriw yiʃriw'],
+['sprechen, reden','spreche,sprichst,spricht,sprechen,sprecht,sprechen','gesprochen','h','حكى','يحكي','حكيت حكيت حكى حكات حكينا حكيتو حكاو','ħkiːt ħkiːt ħka ħkaːt ħkiːna ħkiːtu ħkaːw','نحكي تحكي يحكي تحكي نحكيو تحكيو يحكيو','naħki taħki yaħki taħki naħkiw taħkiw yaħkiw'],
+['bleiben, sitzen','bleibe,bleibst,bleibt,bleiben,bleibt,bleiben','geblieben','s','قعد','يقعد','قعدت قعدت قعد قعدت قعدنا قعدتو قعدو','qʕadt qʕadt qʕad qaʕdit qʕadna qʕadtu qaʕdu','نقعد تقعد يقعد تقعد نقعدو تقعدو يقعدو','nuqʕud tuqʕud yuqʕud tuqʕud nuqʕdu tuqʕdu yuqʕdu'],
+['nehmen','nehme,nimmst,nimmt,nehmen,nehmt,nehmen','genommen','h','خذا','ياخو','خذيت خذيت خذا خذات خذينا خذيتو خذاو','xðiːt xðiːt xða xðaːt xðiːna xðiːtu xðaːw','ناخو تاخو ياخو تاخو ناخذو تاخذو ياخذو','naːxu taːxu yaːxu taːxu naːxðu taːxðu yaːxðu'],
+['geben','gebe,gibst,gibt,geben,gebt,geben','gegeben','h','عطى','يعطي','عطيت عطيت عطى عطات عطينا عطيتو عطاو','ʕtˤiːt ʕtˤiːt ʕtˤa ʕtˤaːt ʕtˤiːna ʕtˤiːtu ʕtˤaːw','نعطي تعطي يعطي تعطي نعطيو تعطيو يعطيو','naʕtˤi taʕtˤi yaʕtˤi taʕtˤi naʕtˤiw taʕtˤiw yaʕtˤiw'],
+];
+const TN_PRON=['آنا','إنتي','هو','هي','أحنا','إنتوما','هوما'];
+const TN_PRON_LAT=['æːna','inti','huːwa','hiːya','aħna','intuːma','huːma'];
+const TN_DE=['ich','du','er','sie','wir','ihr','sie'];
+const TN_TAG=['','(m./f.)','','(Sg.)','','','(Pl.)'];
+const TN_IDX=[0,1,2,2,3,4,5];
+const TN_AUX={h:['habe','hast','hat','hat','haben','habt','haben'],s:['bin','bist','ist','ist','sind','seid','sind']};
+
+/* ---------- Kartenaufbau ---------- */
+const CARDS=[],CATS=[];
+(function build(){
+  let cat=null;
+  for(const line of VOCAB.split('\n')){
+    const l=line.trim();if(!l)continue;
+    if(l.startsWith('#')){const nm=l.slice(1).trim(),tn=nm.startsWith('TN ');cat={id:'c'+CATS.length,name:tn?'Tunesisch: '+nm.slice(3):nm,n:0,dia:tn?'tn':''};CATS.push(cat);continue}
+    const [ar,de,x]=l.split('|');
+    if(cat.dia)CARDS.push({id:cat.id+':'+strip(ar)+':'+de,cat:cat.id,ar,de,lat:x,dia:'tn'});
+    else CARDS.push({id:cat.id+':'+strip(ar)+':'+de,cat:cat.id,ar,de,pl:x});
+    cat.n++;
+  }
+  const tenses=[['vp','Verben – Präsens',1,'Präsens'],['vv','Verben – Vergangenheit',0,'Vergangenheit']];
+  for(const [cid,name,ti,tl] of tenses){
+    const cat={id:cid,name,n:0,verb:true};CATS.push(cat);
+    VERBS.forEach(([inf,pres,part,aux,forms],vi)=>{
+      const lemma=forms[0][3]+' – '+forms[1][3];
+      const de6=pres.split(',');
+      for(let p=0;p<8;p++){
+        const deForm=ti?de6[DE_IDX[p]]:AUX[aux][p]+' '+part.replace('{r}',REFL[p]);
+        CARDS.push({id:cid+':'+vi+':'+strip(forms[0][3])+':'+p,cat:cid,ar:forms[ti][p],pron:AR_PRON[p],
+          de:DE_PRON[p]+' '+deForm,tag:DE_TAG[p],lemma,inf,tense:tl});
+        cat.n++;
+      }
+    });
+  }
+  for(const [cid,name,ti,tl] of [['tp','Tunesisch: Verben – Präsens',1,'Präsens'],['tv','Tunesisch: Verben – Vergangenheit',0,'Vergangenheit']]){
+    const cat={id:cid,name,n:0,verb:true,dia:'tn'};CATS.push(cat);
+    TN_VERBS.forEach(([inf,pres,part,aux,l1,l2,pa,pl,ia,il],vi)=>{
+      const A=[pa.split(' '),ia.split(' ')],Lt=[pl.split(' '),il.split(' ')],de6=pres.split(',');
+      const lemma=l1+' – '+l2,lemmaLat=Lt[0][2]+' – '+Lt[1][2];
+      for(let p=0;p<7;p++){
+        const deForm=ti?de6[TN_IDX[p]]:TN_AUX[aux][p]+' '+part;
+        CARDS.push({id:cid+':'+vi+':'+l1+':'+p,cat:cid,ar:A[ti][p],pron:TN_PRON[p],lat:TN_PRON_LAT[p]+' '+Lt[ti][p],
+          de:TN_DE[p]+' '+deForm,tag:TN_TAG[p],lemma,lemmaLat,inf,tense:tl,dia:'tn'});
+        cat.n++;
+      }
+    });
+  }
+})();
+if(typeof module!=='undefined')module.exports={CARDS,CATS,VERBS,TN_VERBS,ipa,strip};
+</script>
+
+<!-- ============ OBERFLÄCHE ============ -->
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+/* ---- Speicher ---- */
+const KEY='arabKarten.v1';
+let store={p:{},s:{}};
+try{const r=localStorage.getItem(KEY);if(r)store=Object.assign(store,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+/* Übernahme des Fortschritts bei korrigierten Karten */
+const ID_MIGRATE={"c3:صباح:Morgen": "c3:صباح:Morgen (Tageszeit)", "c3:غدا:morgen": "c3:غدا:morgen (am nächsten Tag)", "c8:محل:Geschäft, Laden": "c8:محل:Laden, Lokal", "c15:فخور:stolz": "c15:فخور:stolz (Adjektiv)", "c17:إن:wenn, falls": "c17:إن:wenn, falls (formell)", "c5:ذراع:Arm": "c5:ذراع:Arm (Körperteil)", "c17:وراء:hinter": "c17:وراء:hinter, dahinter", "c20:ثمن:Preis": "c20:ثمن:Preis, Wert", "c12:جيب:Hosentasche": "c12:جيب:Tasche (an Kleidern)", "c13:أحياء:Biologie": "c13:علم الأحياء:Biologie", "c0:آسف:Es tut mir leid": "c0:آسف:Es tut mir leid (m.)", "c40:خذني إلى هذا العنوان من فضلك:Bringen Sie mich bitte zu dieser Adresse.": "c40:خذني إلى هذا العنوان من فضلك:Bring mich bitte zu dieser Adresse. (m.)", "c40:توقف هنا من فضلك:Halten Sie bitte hier.": "c40:توقف هنا من فضلك:Halt bitte hier an. (m.)", "c41:هل يمكن أن تخفض السعر؟:Können Sie mit dem Preis runtergehen?": "c41:هل يمكن أن تخفض السعر؟:Kannst du mit dem Preis runtergehen? (m.)", "c40:أنا ضائع:Ich habe mich verirrt.": "c40:أنا ضائع:Ich habe mich verirrt. (m.)", "c39:أنا مبتدئ:Ich bin Anfänger.": "c39:أنا مبتدئ:Ich bin Anfänger. (m.)", "c41:أنا نباتي:Ich bin Vegetarier.": "c41:أنا نباتي:Ich bin Vegetarier. (m.)", "c42:أنا موافق:Ich bin einverstanden.": "c42:أنا موافق:Ich bin einverstanden. (m.)"};
+{let ch=false;for(const [o,n] of Object.entries(ID_MIGRATE)){if(store.p[o]!==undefined){if(store.p[n]===undefined)store.p[n]=store.p[o];delete store.p[o];ch=true}}if(ch)save()}
+const box=id=>store.p[id];
+
+/* ---- Sprachausgabe ---- */
+let arVoice=null;
+function pickVoice(){
+  if(!('speechSynthesis' in window))return;
+  const vs=speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));
+  arVoice=vs.find(v=>/SA|EG/i.test(v.lang))||vs[0]||null;
+  const n=$('#voiceNote');
+  if(n)n.textContent=arVoice?`Aussprache über die Browser-Stimme «${arVoice.name}». Auf jeder Karte zusätzlich Links zu Forvo (Muttersprachler-Aufnahmen) und Google Übersetzer.`
+    :'Dein Browser hat keine arabische Stimme installiert. Nutze die Links zu Forvo (Muttersprachler-Aufnahmen) und Google Übersetzer auf jeder Karte – oder installiere in den Systemeinstellungen eine arabische Sprachausgabe.';
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else pickVoice();
+/* Pausalform erzwingen: Wortende ohne Vokalzeichen bekommt ein Sukūn, sonst ergänzen manche Stimmen -u/-un/-an */
+function pausal(t){
+  return t.replace(/\u0640/g,'')
+    .replace(/([\u0621\u0623-\u0626\u0628-\u064A])(?=[\s،؟.!?]|$)/g,(m,c)=>c==='ى'?c:c+'\u0652')
+    .replace(/\u0651(?=[\s،؟.!?]|$)/g,'\u0651\u0652');
+}
+function speak(text){
+  try{
+    if(!('speechSynthesis' in window))return;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(pausal(text));
+    u.lang=arVoice?arVoice.lang:'ar-SA';if(arVoice)u.voice=arVoice;u.rate=.8;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+const forvo=s=>'https://forvo.com/word/'+encodeURIComponent(strip(s))+'/#ar';
+const gtr=s=>'https://translate.google.com/?sl=ar&tl=de&op=translate&text='+encodeURIComponent(strip(s));
+
+/* ---- Tabs ---- */
+function route(){
+  const v=(location.hash||'#lernen').slice(1);
+  const view=['lernen','alphabet','grundlagen'].includes(v)?v:(v.startsWith('g-')?'grundlagen':'lernen');
+  $$('[data-view]').forEach(s=>s.hidden=s.id!=='v-'+view);
+  $$('header nav a').forEach(a=>{if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v.startsWith('g-')){const el=document.getElementById(v);if(el)el.scrollIntoView()}else window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---- Dashboard ---- */
+const fmt=n=>n.toLocaleString('de-CH');
+function renderHome(){
+  const sel=new Set(store.s.cats||CATS.filter(c=>!c.verb).slice(0,3).map(c=>c.id));
+  let tot=0,sure=0,begun=0;
+  const order=[...CATS.filter(c=>!c.dia),...CATS.filter(c=>c.dia)];
+  $('#cats').innerHTML=order.map((c,i)=>{
+    const head=(i===0?'<li class="cgrp">Hocharabisch (Fuṣḥā)</li>':'')+(c.dia&&!order[i-1].dia?'<li class="cgrp tn">Tunesisches Arabisch (Derja)<small>Ohne feste Rechtschreibung, darum ohne Vokalzeichen. Die Computerstimme spricht hocharabisch – auf die Lautschrift achten.</small></li>':'');
+    const cs=CARDS.filter(k=>k.cat===c.id);let s=0,b=0;
+    for(const k of cs){const x=box(k.id);if(x>=3)s++;else if(x!==undefined)b++}
+    tot+=cs.length;sure+=s;begun+=b;
+    return head+`<li><div class="row"><input type="checkbox" value="${c.id}" ${sel.has(c.id)?'checked':''} aria-label="${esc(c.name)} auswählen"><button class="nm" data-browse="${c.id}">${esc(c.dia?c.name.replace(/^Tunesisch: /,''):c.name)}</button><span class="ct">${s} / ${cs.length}</span><span class="bar"><i class="s" style="width:${s/cs.length*100}%"></i><i class="b" style="width:${b/cs.length*100}%"></i></span></div></li>`}).join('');
+  const words=CARDS.filter(k=>!k.pron&&!k.dia).length+VERBS.length,tnw=CARDS.filter(k=>!k.pron&&k.dia).length+TN_VERBS.length,plc=CARDS.filter(k=>k.pl).length;
+  $('#stats').innerHTML=[[fmt(words),'Wörter Hocharabisch'],[fmt(tnw),'Wörter Tunesisch'],[fmt(plc),'mit Mehrzahl'],[fmt(tot),'Karten insgesamt'],[fmt(sure),'sicher gelernt'],[fmt(begun),'begonnen']]
+    .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  const st=store.s;
+  for(const k of ['dir','har','num','ord','auto'])if(st[k]!=null){const r=document.querySelector(`input[name=${k}][value="${st[k]}"]`);if(r)r.checked=true}
+  updStart();
+}
+const getOpt=k=>document.querySelector(`input[name=${k}]:checked`).value;
+function selected(){return $$('#cats input:checked').map(i=>i.value)}
+function pool(){const s=new Set(selected());return CARDS.filter(k=>s.has(k.cat))}
+function updStart(){
+  const n=pool().length,num=+getOpt('num'),take=num?Math.min(num,n):n;
+  $('#start').disabled=!n;$('#start').textContent=n?`Lernen starten (${fmt(take)} Karten)`:'Bitte Kategorie wählen';
+  store.s.cats=selected();for(const k of ['dir','har','num','ord','auto'])store.s[k]=getOpt(k);save();
+}
+$('#settings').addEventListener('change',updStart);
+$('#cats').addEventListener('change',updStart);
+$('#all').onclick=()=>{$$('#cats input').forEach(i=>i.checked=true);updStart()};
+$('#none').onclick=()=>{$$('#cats input').forEach(i=>i.checked=false);updStart()};
+let resetArm=0;
+$('#reset').onclick=e=>{
+  if(Date.now()-resetArm<4000){store.p={};save();renderHome();e.target.textContent='Fortschritt zurückgesetzt';resetArm=0;setTimeout(()=>e.target.textContent='Fortschritt zurücksetzen',2500)}
+  else{resetArm=Date.now();e.target.textContent='Wirklich zurücksetzen? Nochmals klicken';setTimeout(()=>{if(resetArm)e.target.textContent='Fortschritt zurücksetzen'},4000)}
+};
+
+/* ---- Sichern / Import ---- */
+const bkMsg=(t,cls)=>{const m=$('#bkMsg');m.textContent=t;m.className='note'+(cls?' '+cls:'')};
+function exportJSON(){return JSON.stringify({app:'arabisch-karteikarten',version:1,exportiert:new Date().toISOString(),karten:Object.keys(store.p).length,fortschritt:store.p,einstellungen:store.s},null,1)}
+const today=()=>new Date().toISOString().slice(0,10);
+let dlP=null;
+const getDl=()=>dlP||(dlP=(window.claude&&typeof window.claude.use==='function')?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null));
+getDl();
+$('#expFile').onclick=async()=>{
+  const name=`arabisch-fortschritt-${today()}.json`,data=exportJSON();
+  const dl=await getDl();
+  if(dl){
+    try{await dl.save({filename:name,data});bkMsg(`«${name}» gespeichert.`,'ok')}
+    catch(e){const c=e&&e.code;bkMsg(c==='declined'?'Speichern abgebrochen.':c==='rate_limited'?'Bitte kurz warten und nochmals versuchen.':'Speichern als Datei ist hier nicht möglich – nutze «JSON kopieren».','err')}
+    return;
+  }
+  try{
+    const blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=name;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+    bkMsg(`«${name}» wird heruntergeladen. Falls nichts passiert, nutze «JSON kopieren».`);
+  }catch(e){bkMsg('Speichern als Datei ist hier nicht möglich – nutze «JSON kopieren».','err')}
+};
+$('#expCopy').onclick=async()=>{
+  const t=exportJSON();
+  try{await navigator.clipboard.writeText(t);bkMsg('JSON in die Zwischenablage kopiert. Füge es z. B. in eine Notiz oder Textdatei ein.','ok')}
+  catch(e){$('#impPaste').hidden=false;$('#impText').value=t;$('#impText').select();bkMsg('Kopieren wurde blockiert – der JSON-Text steht im Feld oben; markiere und kopiere ihn von Hand.','err')}
+};
+function importJSON(text){
+  let d;
+  try{d=JSON.parse(text)}catch(e){bkMsg('Das ist kein gültiges JSON.','err');return}
+  const prog=d&&(d.fortschritt||d.p);
+  if(!prog||typeof prog!=='object'||Array.isArray(prog)){bkMsg('In der Datei wurde kein Lernfortschritt gefunden.','err');return}
+  const valid=new Set(CARDS.map(k=>k.id));let n=0,skip=0;
+  const merge=$('#impMerge').checked,next=merge?Object.assign({},store.p):{};
+  for(const [id,v] of Object.entries(prog)){
+    const b=Number(v);
+    if(!valid.has(id)||!Number.isInteger(b)||b<0||b>5){skip++;continue}
+    next[id]=merge&&next[id]!==undefined?Math.max(next[id],b):b;n++;
+  }
+  store.p=next;
+  const st=d.einstellungen||d.s;
+  if(st&&typeof st==='object'&&!merge){for(const k of ['dir','har','num','ord','auto'])if(typeof st[k]==='string')store.s[k]=st[k];if(Array.isArray(st.cats))store.s.cats=st.cats.filter(c=>CATS.some(x=>x.id===c))}
+  save();renderHome();
+  bkMsg(`${n} Karten ${merge?'zusammengeführt':'importiert'}${skip?`, ${skip} unbekannte Einträge übersprungen`:''}.`,'ok');
+}
+$('#impFile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>importJSON(String(r.result));r.onerror=()=>bkMsg('Die Datei konnte nicht gelesen werden.','err');r.readAsText(f);
+  e.target.value='';
+});
+$('#impFileBtn').onclick=()=>$('#impFile').click();
+$('#impPasteToggle').onclick=()=>{const el=$('#impPaste');el.hidden=!el.hidden;if(!el.hidden){$('#impText').value='';$('#impText').focus()}};
+$('#impTextBtn').onclick=()=>{const t=$('#impText').value.trim();if(t)importJSON(t);else bkMsg('Bitte zuerst JSON einfügen.','err')};
+
+/* ---- Wortliste ---- */
+let bCat=null;
+function stLabel(id){const x=box(id);return x===undefined?'<span class="st n">neu</span>':x>=3?'<span class="st s">sicher</span>':'<span class="st b">begonnen</span>'}
+function renderBrowse(){
+  const c=CATS.find(c=>c.id===bCat);if(!c)return;
+  const har=$('#bHar').checked,q=$('#bSearch').value.trim().toLowerCase(),qa=strip(q);
+  const A=t=>har?t:strip(t);
+  const say=t=>`<button class="mini" data-say="${esc(t)}" aria-label="Anhören">${SPK}</button>`;
+  const hit=k=>!q||k.de.toLowerCase().includes(q)||(k.lat||'').toLowerCase().includes(q)||(k.inf||'').toLowerCase().includes(q)||strip(k.ar).includes(qa)||(k.pl&&strip(k.pl).includes(qa))||(k.lemma&&strip(k.lemma).includes(qa));
+  const cs=CARDS.filter(k=>k.cat===bCat&&hit(k));
+  let html='',last='';
+  for(const k of cs){
+    if(k.pron){
+      if(k.lemma!==last){last=k.lemma;html+=`<tr class="vh"><td><bdi class="ar" lang="ar">${esc(A(k.lemma))}</bdi></td><td>/${esc(k.lemmaLat||ipa(k.lemma))}/</td><td>${esc(k.inf)}</td><td></td><td></td><td>${say(k.lemma)}</td></tr>`}
+      const full=k.pron+' '+k.ar;
+      html+=`<tr><td><bdi class="ar" lang="ar">${esc(A(full))}</bdi></td><td class="muted">/${esc(k.lat||ipa(full))}/</td><td>${esc(k.de)} <span class="muted">${esc(k.tag||'')}</span></td><td></td><td>${stLabel(k.id)}</td><td>${say(full)}</td></tr>`;
+    }else{
+      html+=`<tr><td><bdi class="ar" lang="ar">${esc(A(k.ar))}</bdi></td><td class="muted">/${esc(k.lat||ipa(k.ar))}/</td><td>${esc(k.de)}</td><td>${k.pl?`<bdi class="ar" lang="ar">${esc(A(k.pl))}</bdi> <span class="muted">/${esc(ipa(k.pl))}/</span>`:''}</td><td>${stLabel(k.id)}</td><td>${say(k.ar)}${k.pl?' '+say(k.pl):''}</td></tr>`;
+    }
+  }
+  $('#bTable tbody').innerHTML=html||'<tr><td colspan="6" class="muted">Keine Treffer.</td></tr>';
+  $('#bCount').textContent=`${cs.length} von ${c.n} Karten`;
+}
+function openBrowse(id){
+  bCat=id;const c=CATS.find(c=>c.id===id);
+  $('#bTitle').textContent=c.name;$('#bSearch').value='';
+  $('#home').hidden=true;$('#browse').hidden=false;renderBrowse();window.scrollTo(0,0);
+}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-browse]');if(b)openBrowse(b.dataset.browse)});
+$('#bSearch').addEventListener('input',renderBrowse);
+$('#bHar').addEventListener('change',renderBrowse);
+$('#bBack').onclick=()=>{$('#browse').hidden=true;$('#home').hidden=false;renderHome()};
+$('#bTable').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
+$('#bLearn').onclick=()=>{
+  $('#browse').hidden=true;$('#home').hidden=false;renderHome();
+  $$('#cats input').forEach(i=>i.checked=i.value===bCat);updStart();$('#start').click();
+};
+
+/* ---- Lernmodus ---- */
+let deck=[],pos=0,flipped=false,right=0,wrong=[],opt={};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function rank(k){const x=box(k.id);return x===0?0:x===undefined?1:x+1}
+function begin(cards){
+  opt={dir:getOpt('dir'),har:getOpt('har')==='1',auto:getOpt('auto')==='1'};
+  deck=cards;pos=0;right=0;wrong=[];
+  $('#home').hidden=true;$('#done').hidden=true;$('#study').hidden=false;
+  window.scrollTo(0,0);show();$('#card').focus({preventScroll:true});
+}
+$('#start').onclick=()=>{
+  let c=shuffle(pool());
+  if(getOpt('ord')==='weak')c.sort((a,b)=>rank(a)-rank(b));
+  const n=+getOpt('num');if(n)c=c.slice(0,n);
+  begin(c);
+};
+function arSize(t){const n=strip(t).length;return n>16?' l':n>9?' m':''}
+function arFace(k){
+  const txt=opt.har?k.ar:strip(k.ar),full=k.pron?k.pron+' '+k.ar:k.ar;
+  const meta=k.pron?`<span>${badge(k)}${esc(k.tense)}</span><span class="ar" lang="ar">${esc(opt.har?k.lemma:strip(k.lemma))}</span>`:`<span>${badge(k)}${esc(catName(k.cat).replace(/^Tunesisch: /,''))}</span><span></span>`;
+  return `<div class="meta">${meta}</div>
+  <div class="mid"><div class="big-ar ar${arSize(full)}" lang="ar">${k.pron?`<span class="pron">${esc(opt.har?k.pron:strip(k.pron))}</span> `:''}${esc(txt)}</div>${k.pl?`<div class="plw"><span>Mehrzahl</span><bdi class="ar" lang="ar">${esc(opt.har?k.pl:strip(k.pl))}</bdi><span>/${esc(ipa(k.pl))}/</span><button class="mini" data-say="${esc(k.pl)}" aria-label="Mehrzahl anhören">${SPK}</button></div>`:''}</div>
+  <div class="foot"><div class="ipa">/${esc(k.lat||ipa(full))}/</div>
+  <div class="aud"><button class="say" data-say="${esc(full)}"${k.dia?' title="Die Computerstimme spricht hocharabisch – Lautschrift beachten"':''}>${SPK}Anhören</button><a href="${forvo(k.ar)}" target="_blank" rel="noopener">Forvo ↗</a>${k.dia?'':`<a href="${gtr(full)}" target="_blank" rel="noopener">Google ↗</a>`}</div></div>`;
+}
+function deFace(k){
+  const meta=k.pron?`<span>${badge(k)}${esc(k.tense)}</span><span>${esc(k.inf)}</span>`:`<span>${badge(k)}${esc(catName(k.cat).replace(/^Tunesisch: /,''))}</span><span></span>`;
+  return `<div class="meta">${meta}</div><div class="mid"><div class="big-de">${esc(k.de)}${k.tag?`<small>${esc(k.tag)}</small>`:''}</div></div><div class="foot"></div>`;
+}
+const badge=k=>k.dia==='tn'?'<span class="badge tn">Tunesisch</span>':'<span class="badge">Hocharabisch</span>';
+const catName=id=>(CATS.find(c=>c.id===id)||{}).name||'';
+function show(){
+  const k=deck[pos];flipped=false;
+  const card=$('#card');card.classList.remove('flip');
+  const f=opt.dir==='ar'?arFace(k):deFace(k),b=opt.dir==='ar'?deFace(k):arFace(k);
+  $('#front').innerHTML=f;$('#back').innerHTML=b;
+  $('#cnt').textContent=`${pos+1} / ${deck.length}`;
+  $('#progBar').style.width=(pos/deck.length*100)+'%';
+  $('#ctrlFlip').hidden=false;$('#ctrlRate').hidden=true;
+  if(opt.auto&&opt.dir==='ar')speak(k.pron?k.pron+' '+k.ar:k.ar);
+}
+function flip(){
+  if(flipped)return;flipped=true;$('#card').classList.add('flip');
+  $('#ctrlFlip').hidden=true;$('#ctrlRate').hidden=false;
+  const k=deck[pos];if(opt.auto&&opt.dir==='de')speak(k.pron?k.pron+' '+k.ar:k.ar);
+}
+function rate(ok){
+  if(!flipped)return;
+  const k=deck[pos],x=box(k.id);
+  if(ok){store.p[k.id]=Math.min(5,(x||0)+1);right++}else{store.p[k.id]=0;wrong.push(k)}
+  save();pos++;
+  if(pos>=deck.length)finish();else show();
+}
+function finish(){
+  $('#study').hidden=true;$('#done').hidden=false;
+  $('#doneScore').textContent=`${right} / ${deck.length}`;
+  $('#doneText').textContent=wrong.length?`${wrong.length} Karte${wrong.length>1?'n':''} noch nicht gewusst.`:'Alle Karten gewusst.';
+  $('#againWrong').hidden=!wrong.length;
+}
+function home(){$('#study').hidden=true;$('#done').hidden=true;$('#browse').hidden=true;$('#home').hidden=false;renderHome()}
+$('#card').addEventListener('click',e=>{
+  const s=e.target.closest('[data-say]');if(s){e.stopPropagation();speak(s.dataset.say);return}
+  if(e.target.closest('a')){e.stopPropagation();return}
+  flipped?null:flip();
+});
+$('#flipBtn').onclick=flip;
+$('#yesBtn').onclick=()=>rate(true);
+$('#noBtn').onclick=()=>rate(false);
+$('#quit').onclick=()=>{if(pos>0&&pos<deck.length){deck=deck.slice(0,pos);finish()}else home()};
+$('#againWrong').onclick=()=>begin(shuffle(wrong.slice()));
+$('#again').onclick=()=>$('#start').click();
+$('#toHome').onclick=home;
+document.addEventListener('keydown',e=>{
+  if($('#study').hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  if(k===' '||k==='Enter'){if(e.target.closest('button,a')&&e.target.id!=='card')return;e.preventDefault();flipped?rate(true):flip()}
+  else if(k==='ArrowLeft'||k==='1'){e.preventDefault();rate(false)}
+  else if(k==='ArrowRight'||k==='2'){e.preventDefault();rate(true)}
+  else if(k==='a'||k==='A'){const d=deck[pos];speak(d.pron?d.pron+' '+d.ar:d.ar)}
+  else if(k==='Escape')$('#quit').click();
+});
+
+/* ---- Alphabet ---- */
+const LETTERS=[
+['ا','أَلِف','Alif','ʔ / aː','Träger für Hamza am Wortanfang, sonst langes a.','أَب','Vater',0],
+['ب','بَاء','Bā’','b','wie deutsches b','بَيْت','Haus'],
+['ت','تَاء','Tā’','t','wie deutsches t, ohne Behauchung','تَمْر','Datteln'],
+['ث','ثَاء','Thā’','θ','wie englisch «think»','ثَلَاثَة','drei'],
+['ج','جِيم','Ǧīm','dʒ','dsch wie in «Dschungel» (in Ägypten g)','جَمَل','Kamel'],
+['ح','حَاء','Ḥā’','ħ','kräftig gehauchtes h aus der verengten Kehle','حُبّ','Liebe'],
+['خ','خَاء','Chā’','x','ch wie in «Bach»','خُبْز','Brot'],
+['د','دَال','Dāl','d','wie deutsches d','دَرْس','Lektion',0],
+['ذ','ذَال','Dhāl','ð','wie englisch «this»','ذَهَب','Gold',0],
+['ر','رَاء','Rā’','r','gerolltes Zungenspitzen-r','رَأْس','Kopf',0],
+['ز','زَاي','Zāy','z','stimmhaftes s wie in «Rose»','زَيْت','Öl',0],
+['س','سِين','Sīn','s','stimmloses s wie in «Bus»','سَمَك','Fisch'],
+['ش','شِين','Šīn','ʃ','sch','شَمْس','Sonne'],
+['ص','صَاد','Ṣād','sˤ','emphatisches s: dunkel, Zunge zurückgezogen','صَبَاح','Morgen'],
+['ض','ضَاد','Ḍād','dˤ','emphatisches d','ضَيْف','Gast'],
+['ط','طَاء','Ṭā’','tˤ','emphatisches t','طَبِيب','Arzt'],
+['ظ','ظَاء','Ẓā’','ðˤ','emphatisches dh (wie «this», dunkel)','ظُهْر','Mittag'],
+['ع','عَيْن','ʿAin','ʕ','gepresster Kehllaut, für Deutschsprachige neu','عَيْن','Auge'],
+['غ','غَيْن','Ghain','ɣ','geriebenes Rachen-r wie französisches r','غُرْفَة','Zimmer'],
+['ف','فَاء','Fā’','f','wie deutsches f','فَم','Mund'],
+['ق','قَاف','Qāf','q','k ganz hinten im Rachen','قَلْب','Herz'],
+['ك','كَاف','Kāf','k','wie deutsches k','كِتَاب','Buch'],
+['ل','لَام','Lām','l','helles l','لَيْل','Nacht'],
+['م','مِيم','Mīm','m','wie deutsches m','مَاء','Wasser'],
+['ن','نُون','Nūn','n','wie deutsches n','نَار','Feuer'],
+['ه','هَاء','Hā’','h','h, auch am Wortende hörbar','هَوَاء','Luft'],
+['و','وَاو','Wāw','w / uː','w wie englisch «water»; langes u','وَلَد','Junge',0],
+['ي','يَاء','Yā’','j / iː','j; langes i','يَد','Hand'],
+];
+const ZWJ='‍';
+$('#alpha').innerHTML=LETTERS.map(([l,nar,n,ip,d,ex,exde,conn])=>{
+  const c=conn!==0;
+  const fin=ZWJ+l,med=c?ZWJ+l+ZWJ:ZWJ+l,ini=c?l+ZWJ:l;
+  return `<div class="lt"><div class="g ar" lang="ar">${l}</div>
+  <div class="n">${n}<span class="ar" lang="ar">${nar}</span> <button class="mini" data-say="${nar}" aria-label="Name ${n} anhören">${SPK}</button></div>
+  <div class="ipa" style="font-size:15px">/${ip}/</div>
+  <div class="f ar" lang="ar" title="Formen von rechts: Anfang · Mitte · Ende">${ini} ${med} ${fin}</div>
+  <div class="d">${d}${c?'':' · verbindet nicht nach links'}</div>
+  <div class="e"><span class="ar" lang="ar" style="font-size:22px">${ex}</span><span class="ipa" style="font-size:14px">/${ipa(ex)}/</span><span style="font-size:14px">${exde}</span><button class="mini" data-say="${ex}" aria-label="Beispiel anhören">${SPK}</button></div></div>`}).join('');
+
+const MARKS=[
+['◌َ','فَتْحَة','Fatḥa','a','kurzes a (Strich über dem Buchstaben)','كَتَبَ','er schrieb'],
+['◌ِ','كَسْرَة','Kasra','i','kurzes i (Strich unter dem Buchstaben)','بِنْت','Mädchen'],
+['◌ُ','ضَمَّة','Ḍamma','u','kurzes u (kleines Waw darüber)','كُتُب','Bücher'],
+['◌ْ','سُكُون','Sukūn','–','kein Vokal nach diesem Konsonanten','مَكْتَب','Büro'],
+['◌ّ','شَدَّة','Šadda','Cː','Konsonant wird verdoppelt (länger gesprochen)','حَمَّام','Bad'],
+['◌ً ◌ٍ ◌ٌ','تَنْوِين','Tanwīn','-an -in -un','unbestimmte Endung mit -n; -an meist mit Alif','شُكْرًا','danke'],
+['آ','مَدَّة','Madda','ʔaː','Hamza + langes a','الْآن','jetzt'],
+['ء أ إ ؤ ئ','هَمْزَة','Hamza','ʔ','Knacklaut wie in «be‿achten»; sitzt auf Alif, Waw oder Ya','سُؤَال','Frage'],
+['ا و ي','حُرُوفُ الْمَدّ','Langvokale','aː uː iː','nach a, u bzw. i verlängern sie den Vokal','نُور','Licht'],
+['◌َوْ ◌َيْ','','Diphthonge','aw aj','Waw/Ya mit Sukun nach a','يَوْم','Tag'],
+['ة','تَاء مَرْبُوطَة','Tā’ marbūṭa','-a / -at','weibliche Endung; vor Genitiv und mit Endung als t gesprochen','مَدْرَسَة','Schule'],
+['ى','أَلِف مَقْصُورَة','Alif maqṣūra','aː','langes a am Wortende, ohne Punkte','عَلَى','auf'],
+['◌ٰ','أَلِف خَنْجَرِيَّة','Dolch-Alif','aː','kleines senkrechtes Alif, in wenigen Wörtern','هٰذَا','dieser'],
+];
+$('#marks tbody').innerHTML=MARKS.map(([s,nar,n,v,f,ex,exde])=>`<tr><td><span class="sign ar" lang="ar">${s}</span></td><td>${n}${nar?` <span class="ar" lang="ar" style="font-size:17px;color:var(--mute)">${nar}</span>`:''}</td><td class="ipa" style="font-size:15px">${v}</td><td>${f}</td><td><span class="ex" data-de="${exde}">${ex}</span></td></tr>`).join('');
+
+$('#digits').innerHTML=['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'].map((d,i)=>`<span><b class="ar">${d}</b><small>${i}</small></span>`).join('');
+
+/* ---- Grundlagen-Tabellen ---- */
+/* ---- Grundlagen-Tabellen ---- */
+const exs=(ar,de)=>`<span class="ex" data-de="${de||''}">${ar}</span>`;
+const bd=t=>`<bdi class="ar" lang="ar">${t}</bdi>`;
+const PRON2=[['أَنَا','ich',''],['أَنْتَ','du (m.)',''],['أَنْتِ','du (f.)',''],['هُوَ','er','auch für männliche Dinge («es»)'],['هِيَ','sie (Sg.)','auch für weibliche Dinge und für Plurale von Dingen'],['أَنْتُمَا','ihr beide','Dual, männlich und weiblich'],['هُمَا','die beiden','Dual, männlich und weiblich'],['نَحْنُ','wir',''],['أَنْتُمْ','ihr (m.)','auch für gemischte Gruppen'],['أَنْتُنَّ','ihr (f.)','nur Frauen'],['هُمْ','sie (Pl. m.)','nur Personen; auch gemischte Gruppen'],['هُنَّ','sie (Pl. f.)','nur Frauen']];
+$('#pron2 tbody').innerHTML=PRON2.map(([a,d,n])=>`<tr><td>${exs(a)}</td><td>${d}</td><td>${n}</td></tr>`).join('');
+const SUFF=[['ich','ـِي / ـنِي','كِتَابِي','يَعْرِفُنِي','مَعِي'],['du (m.)','ـكَ','كِتَابُكَ','يَعْرِفُكَ','مَعَكَ'],['du (f.)','ـكِ','كِتَابُكِ','يَعْرِفُكِ','مَعَكِ'],['er','ـهُ','كِتَابُهُ','يَعْرِفُهُ','مَعَهُ'],['sie (Sg.)','ـهَا','كِتَابُهَا','يَعْرِفُهَا','مَعَهَا'],['ihr beide / die beiden','ـكُمَا / ـهُمَا','كِتَابُهُمَا','يَعْرِفُهُمَا','مَعَهُمَا'],['wir','ـنَا','كِتَابُنَا','يَعْرِفُنَا','مَعَنَا'],['ihr (m.)','ـكُمْ','كِتَابُكُمْ','يَعْرِفُكُمْ','مَعَكُمْ'],['ihr (f.)','ـكُنَّ','كِتَابُكُنَّ','يَعْرِفُكُنَّ','مَعَكُنَّ'],['sie (Pl. m.)','ـهُمْ','كِتَابُهُمْ','يَعْرِفُهُمْ','مَعَهُمْ'],['sie (Pl. f.)','ـهُنَّ','كِتَابُهُنَّ','يَعْرِفُهُنَّ','مَعَهُنَّ']];
+const SG={ich:['mein Buch','er kennt mich','mit mir'],'du (m.)':['dein Buch','er kennt dich','mit dir'],'du (f.)':['dein Buch','er kennt dich','mit dir'],er:['sein Buch','er kennt ihn','mit ihm'],'sie (Sg.)':['ihr Buch','er kennt sie','mit ihr'],'ihr beide / die beiden':['ihr (beider) Buch','er kennt sie beide','mit ihnen beiden'],wir:['unser Buch','er kennt uns','mit uns'],'ihr (m.)':['euer Buch','er kennt euch','mit euch'],'ihr (f.)':['euer Buch','er kennt euch','mit euch'],'sie (Pl. m.)':['ihr Buch','er kennt sie','mit ihnen'],'sie (Pl. f.)':['ihr Buch','er kennt sie','mit ihnen']};
+$('#suff tbody').innerHTML=SUFF.map(([p,e,n,v,pr])=>`<tr><td>${p}</td><td>${bd(e)}</td><td>${exs(n,SG[p][0])}</td><td>${exs(v,SG[p][1])}</td><td>${exs(pr,SG[p][2])}</td></tr>`).join('');
+const KONJ=[['ich','أَنَا','كَتَبْتُ','أَكْتُبُ',1],['du (m.)','أَنْتَ','كَتَبْتَ','تَكْتُبُ',1],['du (f.)','أَنْتِ','كَتَبْتِ','تَكْتُبِينَ',1],['er','هُوَ','كَتَبَ','يَكْتُبُ',1],['sie (Sg.)','هِيَ','كَتَبَتْ','تَكْتُبُ',1],['ihr beide','أَنْتُمَا','كَتَبْتُمَا','تَكْتُبَانِ',0],['die beiden (m.)','هُمَا','كَتَبَا','يَكْتُبَانِ',0],['die beiden (f.)','هُمَا','كَتَبَتَا','تَكْتُبَانِ',0],['wir','نَحْنُ','كَتَبْنَا','نَكْتُبُ',1],['ihr (m.)','أَنْتُمْ','كَتَبْتُمْ','تَكْتُبُونَ',1],['ihr (f.)','أَنْتُنَّ','كَتَبْتُنَّ','تَكْتُبْنَ',0],['sie (Pl. m.)','هُمْ','كَتَبُوا','يَكْتُبُونَ',1],['sie (Pl. f.)','هُنَّ','كَتَبْنَ','يَكْتُبْنَ',0]];
+$('#konj tbody').innerHTML=KONJ.map(([d,p,pf,im,b])=>`<tr><td>${b?'<b>'+d+'</b>':d}</td><td>${exs(p+' '+pf)}</td><td>${exs(p+' '+im)}</td></tr>`).join('');
+const MODI=[['Indikativ','يَكْتُبُ','يَكْتُبُونَ','normale Aussage (Endung -u, -ūna)'],['Subjunktiv','يَكْتُبَ','يَكْتُبُوا',`${bd('أَنْ')} dass/zu, ${bd('لَنْ')} nicht (Zukunft), ${bd('لِـ')} / ${bd('كَيْ')} um zu, ${bd('حَتَّى')} damit`],['Jussiv','يَكْتُبْ','يَكْتُبُوا',`${bd('لَمْ')} nicht (Vergangenheit), ${bd('لَا')} beim Verbot; Grundlage des Befehls`]];
+$('#modi tbody').innerHTML=MODI.map(([m,a,b,w])=>`<tr><td><b>${m}</b></td><td>${exs(a)}</td><td>${exs(b)}</td><td>${w}</td></tr>`).join('');
+const STAMM2=[['I','فَعَلَ','Grundbedeutung','كَتَبَ','يَكْتُبُ','كِتَابَة','كَاتِب','schreiben'],['II','فَعَّلَ','verstärkend, veranlassend','دَرَّسَ','يُدَرِّسُ','تَدْرِيس','مُدَرِّس','unterrichten («lernen lassen»)'],['III','فَاعَلَ','mit jemandem tun','سَاعَدَ','يُسَاعِدُ','مُسَاعَدَة','مُسَاعِد','helfen'],['IV','أَفْعَلَ','veranlassend','أَرْسَلَ','يُرْسِلُ','إِرْسَال','مُرْسِل','schicken'],['V','تَفَعَّلَ','reflexiv zu II','تَعَلَّمَ','يَتَعَلَّمُ','تَعَلُّم','مُتَعَلِّم','lernen («sich lehren»)'],['VI','تَفَاعَلَ','gegenseitig','تَعَاوَنَ','يَتَعَاوَنُ','تَعَاوُن','مُتَعَاوِن','zusammenarbeiten'],['VII','اِنْفَعَلَ','passiv, reflexiv zu I','اِنْكَسَرَ','يَنْكَسِرُ','اِنْكِسَار','مُنْكَسِر','zerbrechen (von selbst)'],['VIII','اِفْتَعَلَ','reflexiv, für sich','اِسْتَمَعَ','يَسْتَمِعُ','اِسْتِمَاع','مُسْتَمِع','zuhören'],['X','اِسْتَفْعَلَ','erbitten, für etwas halten','اِسْتَخْدَمَ','يَسْتَخْدِمُ','اِسْتِخْدَام','مُسْتَخْدِم','benutzen']];
+$('#stamm tbody').innerHTML=STAMM2.map(([f,m,b,pf,im,ms,pt,de])=>`<tr><td><b>${f}</b></td><td>${bd(m)}</td><td>${b}</td><td>${exs(pf,de)}</td><td>${exs(im)}</td><td>${exs(ms)}</td><td>${exs(pt)}</td></tr>`).join('');
+const SCHWACH=[['Assimiliert (w am Anfang)','و fällt im Imperfekt weg','وَصَلَ','وَصَلْتُ','يَصِلُ','ankommen'],['Hohl (w/y in der Mitte)','langes ā wird vor Konsonant-Endungen zu kurzem u oder i; im Imperfekt langer Vokal','قَالَ','قُلْتُ','يَقُولُ','sagen'],['Hohl, Variante mit i','wie oben, mit i/ī','بَاعَ','بِعْتُ','يَبِيعُ','verkaufen'],['Defektiv (w/y am Ende)','Stamm endet auf Vokal, der mit den Endungen verschmilzt','مَشَى','مَشَيْتُ','يَمْشِي','gehen'],['Defektiv, Variante mit u','','دَعَا','دَعَوْتُ','يَدْعُو','einladen, rufen'],['Verdoppelt (2. = 3. Konsonant)','Doppelkonsonant; vor Konsonant-Endungen wieder getrennt','أَحَبَّ','أَحْبَبْتُ','يُحِبُّ','lieben (Form IV)'],['Hamziert','Hamza wechselt ihren Träger; ʔa + ʔ wird zu ā (ich esse: آكُلُ)','أَكَلَ','أَكَلْتُ','يَأْكُلُ','essen']];
+$('#schwach tbody').innerHTML=SCHWACH.map(([t,w,a,b,c,de])=>`<tr><td><b>${t}</b></td><td>${w}</td><td>${exs(a,de)}</td><td>${exs(b)}</td><td>${exs(c)}</td></tr>`).join('');
+const PLPAT=[
+['أَفْعَال','kurze Wörter mit drei Konsonanten',[['وَلَد','أَوْلَاد','Junge'],['قَلَم','أَقْلَام','Stift'],['بَاب','أَبْوَاب','Tür']]],
+['فُعُول','Wörter vom Typ CaCC / CiCC',[['بَيْت','بُيُوت','Haus'],['دَرْس','دُرُوس','Lektion'],['قَلْب','قُلُوب','Herz']]],
+['فِعَال','CaCaC, CaCC und Adjektive auf فَعِيل',[['جَبَل','جِبَال','Berg'],['كَلْب','كِلَاب','Hund'],['كَبِير','كِبَار','gross']]],
+['فُعُل','CiCāC und CaCīCa',[['كِتَاب','كُتُب','Buch'],['مَدِينَة','مُدُن','Stadt'],['سَفِينَة','سُفُن','Schiff']]],
+['فُعَل','CuCCa (weiblich)',[['غُرْفَة','غُرَف','Zimmer'],['صُورَة','صُوَر','Bild'],['فُرْصَة','فُرَص','Gelegenheit']]],
+['فِعَل','CiCCa (weiblich)',[['قِصَّة','قِصَص','Geschichte'],['قِطَّة','قِطَط','Katze']]],
+['فُعَّال','Personen auf فَاعِل',[['طَالِب','طُلَّاب','Student'],['عَامِل','عُمَّال','Arbeiter'],['كَاتِب','كُتَّاب','Schriftsteller']]],
+['فُعَلَاء','Personen auf فَعِيل',[['زَمِيل','زُمَلَاء','Kollege'],['فَقِير','فُقَرَاء','arm'],['رَئِيس','رُؤَسَاء','Präsident']]],
+['أَفْعِلَاء','فَعِيل mit Doppel- oder schwachem Konsonanten',[['صَدِيق','أَصْدِقَاء','Freund'],['طَبِيب','أَطِبَّاء','Arzt'],['غَنِيّ','أَغْنِيَاء','reich']]],
+['أَفْعِلَة','langer Vokal nach dem 2. Konsonanten (CiCāC, CuCāC)',[['سُؤَال','أَسْئِلَة','Frage'],['مِثَال','أَمْثِلَة','Beispiel'],['دَوَاء','أَدْوِيَة','Medikament']]],
+['فَوَاعِل','Dinge auf فَاعِل / فَاعِلَة',[['شَارِع','شَوَارِع','Strasse'],['نَافِذَة','نَوَافِذ','Fenster'],['عَاصِمَة','عَوَاصِم','Hauptstadt']]],
+['فَعَائِل','weibliche Wörter mit langem 2. Vokal (CaCīCa, CiCāCa)',[['حَدِيقَة','حَدَائِق','Garten'],['رِسَالَة','رَسَائِل','Brief'],['حَقِيبَة','حَقَائِب','Tasche']]],
+['مَفَاعِل','Vorsilbe ma-/mi-, kein Langvokal',[['مَكْتَب','مَكَاتِب','Büro'],['مَدْرَسَة','مَدَارِس','Schule'],['مَطْعَم','مَطَاعِم','Restaurant']]],
+['مَفَاعِيل','Vorsilbe ma-/mi- mit Langvokal vor dem letzten Konsonanten',[['مِفْتَاح','مَفَاتِيح','Schlüssel'],['مَشْرُوع','مَشَارِيع','Projekt'],['مِصْبَاح','مَصَابِيح','Lampe']]],
+['فَعَالِل / فَعَالِيل','vier Konsonanten (ohne bzw. mit Langvokal)',[['فُنْدُق','فَنَادِق','Hotel'],['دَفْتَر','دَفَاتِر','Heft'],['عُنْوَان','عَنَاوِين','Adresse']]],
+['فِعْلَان / فُعْلَان','kurze Wörter, oft mit ā oder ī',[['جَار','جِيرَان','Nachbar'],['قَمِيص','قُمْصَان','Hemd'],['بَلَد','بُلْدَان','Land']]],
+['فَعْلَى','Adjektive für Leiden',[['مَرِيض','مَرْضَى','krank']]],
+];
+$('#plpat tbody').innerHTML=PLPAT.map(([m,d,ex])=>`<tr><td><span class="sign ar" lang="ar" style="font-size:26px">${m}</span></td><td>${d}</td><td><div class="pairs">${ex.map(([a,b,de])=>`<span class="pr" data-de="${de}">${a}|${b}</span>`).join('')}</div></td></tr>`).join('');
+for(const el of $$('.pr')){
+  const [a,b]=el.textContent.trim().split('|'),de=el.dataset.de||'';
+  el.innerHTML=`${bd(esc(a))} → ${bd(esc(b))}<span class="tr">/${esc(ipa(a))}/ → /${esc(ipa(b))}/</span>${de?`<span class="de">${esc(de)}</span>`:''}<button class="mini" data-say="${esc(a+'، '+b)}" aria-label="Anhören">${SPK}</button>`;
+}
+
+/* Beispiele mit Lautschrift und Ton anreichern */
+for(const el of $$('.ex')){
+  const ar=el.textContent.trim(),de=el.dataset.de||'';
+  el.innerHTML=`<span class="ar" lang="ar">${esc(ar)}</span><span class="tr">/${esc(ipa(ar))}/</span>${de?`<span class="de">${esc(de)}</span>`:''}<button class="mini" data-say="${esc(ar)}" aria-label="Anhören">${SPK}</button>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#v-alphabet [data-say],#v-grundlagen [data-say]');if(b)speak(b.dataset.say)});
+
+renderHome();route();
+}
+</script>
+<script>
+if('serviceWorker' in navigator&&/^https:|^http:\/\/localhost/.test(location.href)){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
