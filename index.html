@@ -3135,16 +3135,16 @@ $('#start').onclick=()=>{
   begin(c);
 };
 function arSize(t){const n=strip(t).length;return n>16?' l':n>9?' m':''}
-function arFace(k){
+function arFace(k,front){
   const txt=opt.har?k.ar:strip(k.ar),full=k.pron?k.pron+' '+k.ar:k.ar;
-  const meta=k.pron?`<span>${badge(k)}${esc(k.tense)}</span><span class="ar" lang="ar">${esc(opt.har?k.lemma:strip(k.lemma))}</span>`:`<span>${badge(k)}${esc(catName(k.cat).replace(/^Tunesisch: /,''))}</span><span></span>`;
+  const meta=front?`<span>${badge(k)}</span><span></span>`:k.pron?`<span>${badge(k)}${esc(k.tense)}</span><span class="ar" lang="ar">${esc(opt.har?k.lemma:strip(k.lemma))}</span>`:`<span>${badge(k)}${esc(catName(k.cat).replace(/^Tunesisch: /,''))}</span><span></span>`;
   return `<div class="meta">${meta}</div>
   <div class="mid"><div class="big-ar ar${arSize(full)}" lang="ar">${k.pron?`<span class="pron">${esc(opt.har?k.pron:strip(k.pron))}</span> `:''}${esc(txt)}</div>${k.num?`<div class="numd" dir="ltr" lang="ar" title="Arabische Ziffern">${esc(k.num)}</div>`:''}${k.pl?`<div class="plw"><span>Mehrzahl</span><bdi class="ar" lang="ar">${esc(opt.har?k.pl:strip(k.pl))}</bdi><span>/${esc(ipa(k.pl))}/</span><button class="mini" data-say="${esc(k.pl)}" aria-label="Mehrzahl anhören">${SPK}</button></div>`:''}</div>
   <div class="foot"><div class="ipa">/${esc(k.lat||ipa(full))}/</div>
   <div class="aud"><button class="say" data-say="${esc(full)}"${k.dia?' title="Die Computerstimme spricht hocharabisch – Lautschrift beachten"':''}>${SPK}Anhören</button><a href="${forvo(k.ar)}" target="_blank" rel="noopener">Forvo ↗</a>${k.dia?'':`<a href="${gtr(full)}" target="_blank" rel="noopener">Google ↗</a>`}</div></div>`;
 }
-function deFace(k){
-  const meta=k.pron?`<span>${badge(k)}${esc(k.tense)}</span><span>${esc(k.inf)}</span>`:`<span>${badge(k)}${esc(catName(k.cat).replace(/^Tunesisch: /,''))}</span><span></span>`;
+function deFace(k,front){
+  const meta=front?`<span>${badge(k)}</span><span></span>`:k.pron?`<span>${badge(k)}${esc(k.tense)}</span><span>${esc(k.inf)}</span>`:`<span>${badge(k)}${esc(catName(k.cat).replace(/^Tunesisch: /,''))}</span><span></span>`;
   return `<div class="meta">${meta}</div><div class="mid"><div class="big-de">${esc(k.de)}${k.tag?`<small>${esc(k.tag)}</small>`:''}</div></div><div class="foot"></div>`;
 }
 const badge=k=>k.dia==='tn'?'<span class="badge tn">Tunesisch</span>':'<span class="badge">Hocharabisch</span>';
@@ -3152,7 +3152,7 @@ const catName=id=>(CATS.find(c=>c.id===id)||{}).name||'';
 function show(){
   const k=deck[pos];flipped=false;
   const card=$('#card');card.classList.remove('flip');
-  const f=opt.dir==='ar'?arFace(k):deFace(k),b=opt.dir==='ar'?deFace(k):arFace(k);
+  const f=opt.dir==='ar'?arFace(k,true):deFace(k,true),b=opt.dir==='ar'?deFace(k,false):arFace(k,false);
   $('#front').innerHTML=f;$('#back').innerHTML=b;
   $('#cnt').textContent=`${pos+1} / ${deck.length}`;
   $('#progBar').style.width=(pos/deck.length*100)+'%';
