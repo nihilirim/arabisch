@@ -70,7 +70,16 @@ h3{font-size:17px;margin:22px 0 8px}
 .link{background:none;border:0;color:var(--acc);cursor:pointer;padding:8px 6px;min-height:36px}
 .cats{list-style:none;margin:0;padding:0}
 .cats li{border-top:1px solid var(--line)}
-.cats li.cgrp{border-top:0;padding:16px 4px 6px;font-size:13px;font-weight:600;color:var(--acc)}
+.cats li.cgrp{border-top:0;padding:14px 4px 6px;font-size:13px;font-weight:600;color:var(--acc)}
+.cats .ghead{display:flex;align-items:center;gap:12px}
+.cats .gchk{width:18px;height:18px;accent-color:var(--acc);margin:0 0 0 0;cursor:pointer;flex:none}
+.cats .gtog{background:none;border:0;padding:0;font-size:15px;font-weight:600;color:inherit;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;text-align:left}
+.cats .chev{display:inline-block;transition:transform .15s;font-size:13px}
+.cats .gtog[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.cats .gct{margin-left:auto;font-weight:400;color:var(--mute);font-size:12px;white-space:nowrap}
+.cats li.cgrp.closed small{display:none}
+.cats li.cgrp.tn{border-top:1px solid var(--line)}
+@media(max-width:600px){.cats .ghead{flex-wrap:wrap;row-gap:0}.cats .gct{margin-left:30px;width:100%;margin-top:-8px}}
 .cats li.cgrp.tn{color:var(--tn);margin-top:8px}
 .cats li.cgrp small{display:block;font-weight:400;color:var(--mute);margin-top:2px}
 .badge{display:inline-block;font-size:11px;line-height:1;padding:4px 8px;border-radius:999px;background:var(--track);color:var(--mute);margin-right:8px;vertical-align:1px;font-weight:600}
@@ -243,6 +252,10 @@ td .ar{font-size:22px}
         <div class="opt"><span>Vokalzeichen (a, i, u) auf der Karte</span><div class="seg">
           <label><input type="radio" name="har" value="1" checked>anzeigen</label>
           <label><input type="radio" name="har" value="0">ausblenden</label></div></div>
+        <div class="opt"><span>Schwierigkeit (mehrere möglich)</span><div class="seg">
+          <label><input type="checkbox" name="lvl" value="1" checked>Leicht</label>
+          <label><input type="checkbox" name="lvl" value="2" checked>Mittel</label>
+          <label><input type="checkbox" name="lvl" value="3" checked>Schwer</label></div></div>
         <div class="opt"><span>Anzahl Karten pro Runde</span><div class="seg">
           <label><input type="radio" name="num" value="20">20</label>
           <label><input type="radio" name="num" value="50" checked>50</label>
@@ -276,6 +289,7 @@ td .ar{font-size:22px}
           <p class="note" id="bkMsg" role="status" style="margin-top:8px"></p>
         </details>
         <button class="link reset" id="reset">Fortschritt zurücksetzen</button>
+        <p class="note" id="appver" style="margin-top:6px"></p>
       </div>
     </div>
     <div id="mstart" class="off"><button class="btn pri wide" id="mstartBtn">Lernen starten</button></div>
@@ -288,7 +302,7 @@ td .ar{font-size:22px}
       <label><input type="checkbox" id="bHar" checked>Vokalzeichen</label>
     </div>
     <p class="note" id="bCount" style="margin:0 0 10px"></p>
-    <table class="stack" id="bTable"><thead><tr><th>Arabisch</th><th>Lautschrift</th><th>Deutsch</th><th>Mehrzahl</th><th>Stand</th><th>Anhören</th></tr></thead><tbody></tbody></table>
+    <table class="stack" id="bTable"><thead><tr><th>Arabisch</th><th>Lautschrift</th><th>Deutsch</th><th>Mehrzahl</th><th>Stufe</th><th>Stand</th><th>Anhören</th></tr></thead><tbody></tbody></table>
   </div>
 
   <div id="study" hidden>
@@ -404,7 +418,7 @@ td .ar{font-size:22px}
 
     <h2 class="grp">Nomen</h2>
     <div class="sec" id="g-wurzel"><h2>Wurzeln und Muster</h2>
-      <p>Fast alle Wörter gehen auf eine Wurzel aus meist drei Konsonanten zurück, die eine Grundbedeutung trägt. Feste Muster aus Vokalen, Vorsilben und Endungen bilden daraus verwandte Wörter: Das Muster <bdi class="ar" lang="ar">فَاعِل</bdi> bezeichnet oft den Handelnden, <bdi class="ar" lang="ar">مَفْعَل</bdi> den Ort, <bdi class="ar" lang="ar">مَفْعُول</bdi> das, womit etwas getan wurde. Wer Wurzel und Muster erkennt, kann viele unbekannte Wörter erschliessen. Wörterbücher sind meist nach Wurzeln geordnet. Beispiel: k-t-b = «schreiben».</p>
+      <p>Fast alle Wörter gehen auf eine Wurzel aus meist drei Konsonanten zurück, die eine Grundbedeutung trägt. Feste Muster aus Vokalen, Vorsilben und Endungen bilden daraus verwandte Wörter: Das Muster <bdi class="ar" lang="ar">فَاعِل</bdi> bezeichnet oft den Handelnden, <bdi class="ar" lang="ar">مَفْعَل</bdi> den Ort, <bdi class="ar" lang="ar">مَفْعُول</bdi> das, was getan wurde (Passiv). Wer Wurzel und Muster erkennt, kann viele unbekannte Wörter erschliessen. Wörterbücher sind meist nach Wurzeln geordnet. Beispiel: k-t-b = «schreiben».</p>
       <ul class="exl">
         <li><span class="ex" data-de="er schrieb">كَتَبَ</span></li>
         <li><span class="ex" data-de="Buch">كِتَاب</span></li>
@@ -680,7 +694,7 @@ td .ar{font-size:22px}
         <tr><td><bdi class="ar" lang="ar">مَا</bdi></td><td>Vergangenheit, + Perfekt (eher mündlich)</td><td><span class="ex" data-de="ich habe nicht verstanden">مَا فَهِمْتُ</span></td></tr>
         <tr><td><bdi class="ar" lang="ar">لَنْ</bdi></td><td>Zukunft, + Subjunktiv</td><td><span class="ex" data-de="ich werde nicht gehen">لَنْ أَذْهَبَ</span></td></tr>
         <tr><td><bdi class="ar" lang="ar">لَا</bdi> + Jussiv</td><td>Verbot</td><td><span class="ex" data-de="Schreib nicht!">لَا تَكْتُبْ</span></td></tr>
-        <tr><td><bdi class="ar" lang="ar">لَيْسَ</bdi></td><td>Nominalsatz («ist nicht»), wird wie ein Verb konjugiert</td><td><span class="ex" data-de="Ich bin nicht müde.">لَسْتُ تَعْبَانَ</span></td></tr>
+        <tr><td><bdi class="ar" lang="ar">لَيْسَ</bdi></td><td>Nominalsatz («ist nicht»), wird wie ein Verb konjugiert</td><td><span class="ex" data-de="Ich bin nicht krank.">لَسْتُ مَرِيضًا</span></td></tr>
         <tr><td><bdi class="ar" lang="ar">غَيْرُ</bdi></td><td>«nicht-, un-» vor Adjektiven</td><td><span class="ex" data-de="nicht möglich">غَيْرُ مُمْكِنٍ</span></td></tr>
       </tbody></table>
     </div>
@@ -692,7 +706,7 @@ td .ar{font-size:22px}
         <li><b>Perfekt</b> – abgeschlossene Handlung, meist Vergangenheit. Die Person steht in einer <b>Endung</b>.</li>
         <li><b>Imperfekt</b> – nicht abgeschlossene Handlung, meist Gegenwart. Die Person steht in einer <b>Vorsilbe</b> (a-, ta-, ya-, na-), teils mit Endung.</li>
       </ul>
-      <p>Einen Infinitiv gibt es nicht. Als Grundform im Wörterbuch dient die 3. Person Singular männlich Perfekt: <bdi class="ar" lang="ar">كَتَبَ</bdi> «er schrieb» steht für «schreiben». Dazu lernt man den Vokal des Imperfekts (<bdi class="ar" lang="ar">يَكْتُبُ</bdi> mit u, <bdi class="ar" lang="ar">يَشْرَبُ</bdi> mit a, <bdi class="ar" lang="ar">يَجْلِسُ</bdi> mit i) – er ist bei Grundverben nicht vorhersagbar. Auf den Verbkarten steht deshalb immer das Paar oben rechts.</p>
+      <p>Einen Infinitiv gibt es nicht. Als Grundform im Wörterbuch dient die 3. Person Singular männlich Perfekt: <bdi class="ar" lang="ar">كَتَبَ</bdi> «er schrieb» steht für «schreiben». Dazu lernt man den Vokal des Imperfekts (<bdi class="ar" lang="ar">يَكْتُبُ</bdi> mit u, <bdi class="ar" lang="ar">يَشْرَبُ</bdi> mit a, <bdi class="ar" lang="ar">يَجْلِسُ</bdi> mit i) – er ist bei Grundverben nicht vorhersagbar. Auf der Rückseite der Verbkarten steht deshalb immer dieses Paar, und in der Kategorie «Verben – Grundform» kannst du es gezielt üben.</p>
     </div>
 
     <div class="sec" id="g-konjug"><h2>Konjugation am Beispiel كَتَبَ</h2>
@@ -744,9 +758,9 @@ td .ar{font-size:22px}
     <div class="sec" id="g-passiv"><h2>Passiv</h2>
       <p>Das Passiv wird durch andere Vokale im Verb gebildet: im Perfekt u–i (<bdi class="ar" lang="ar">كُتِبَ</bdi>), im Imperfekt u–a (<bdi class="ar" lang="ar">يُكْتَبُ</bdi>). Der Handelnde wird meist nicht genannt. Da die Vokale selten geschrieben werden, erkennt man das Passiv oft nur aus dem Zusammenhang; im Alltag nutzt man häufig Form VII oder umschreibt.</p>
       <ul class="exl">
-        <li><span class="ex" data-de="er schrieb → es wurde geschrieben">كَتَبَ</span> → <span class="ex" data-de="">كُتِبَ</span></li>
+        <li><span class="ex" data-de="er schrieb">كَتَبَ</span> → <span class="ex" data-de="es wurde geschrieben">كُتِبَ</span></li>
         <li><span class="ex" data-de="Der Brief wurde geschrieben.">كُتِبَتِ الرِّسَالَةُ</span></li>
-        <li><span class="ex" data-de="Arabisch wird hier gesprochen.">تُتَكَلَّمُ الْعَرَبِيَّةُ هُنَا</span></li>
+        <li><span class="ex" data-de="Arabisch wird von rechts geschrieben.">تُكْتَبُ الْعَرَبِيَّةُ مِنَ الْيَمِينِ</span></li>
       </ul>
     </div>
 
@@ -1333,7 +1347,7 @@ const VOCAB = `
 شَامْبُو|Shampoo
 تَنْظِيف|Putzen, Reinigung
 غَسِيل|Wäsche
-طَبْخ|Kochen
+طَبْخ|das Kochen
 تَرْتِيب|Aufräumen; Ordnung
 # Stadt & Orte
 مَدِينَة|Stadt|مُدُن
@@ -1678,8 +1692,8 @@ const VOCAB = `
 نَصّ|Text|نُصُوص
 مَعْنًى|Bedeutung|مَعَانٍ
 نُطْق|Aussprache
-قِرَاءَة|Lesen
-كِتَابَة|Schreiben
+قِرَاءَة|das Lesen
+كِتَابَة|das Schreiben
 مُبْتَدِئ|Anfänger|مُبْتَدِئُون
 مُتَقَدِّم|fortgeschritten
 رَوْضَةُ أَطْفَال|Kindergarten
@@ -1979,7 +1993,7 @@ const VOCAB = `
 بَدَلًا مِنْ|anstatt
 غَالِبًا|meistens
 # Gesellschaft & Alltag
-حَيَاة|Leben
+حَيَاة|das Leben
 مَوْت|Tod
 حُرِّيَّة|Freiheit|حُرِّيَّات
 سَلَام|Frieden
@@ -2170,7 +2184,7 @@ const VOCAB = `
 مُبَارَاة|Spiel, Match|مُبَارَيَات
 هَدَف|Tor; Ziel|أَهْدَاف
 كُرَة|Ball|كُرَات
-سِبَاحَة|Schwimmen
+سِبَاحَة|das Schwimmen
 جَرْي|Laufen, Joggen
 تَزَلُّج|Skifahren
 كُرَةُ السَّلَّة|Basketball
@@ -2457,7 +2471,7 @@ const VOCAB = `
 أختي|meine Schwester|uxti
 ولد|Sohn, Junge|wild
 بنت|Tochter, Mädchen|bint
-طفل|Kind, Junge|tˤfil
+طفل|Kind, Junge|tˤful
 طفلة|Mädchen|tˤufla
 راجل|Mann; Ehemann|raːʒil
 مرا|Frau; Ehefrau|mra
@@ -2614,7 +2628,7 @@ const VOCAB = `
 # Phrasen: Restaurant & Einkaufen
 قَائِمَةُ الطَّعَامِ مِنْ فَضْلِك|Die Speisekarte, bitte.
 أُرِيدُ فِنْجَانَ قَهْوَة|Ich möchte eine Tasse Kaffee.
-مَاذَا تَنْصَحُنِي؟|Was empfiehlst du mir? (m.)
+بِمَاذَا تَنْصَحُنِي؟|Was empfiehlst du mir? (m.)
 أَنَا نَبَاتِيّ|Ich bin Vegetarier. (m.)
 بِدُونِ سُكَّرٍ مِنْ فَضْلِك|Ohne Zucker, bitte.
 الطَّعَامُ لَذِيذٌ جِدًّا|Das Essen ist sehr lecker.
@@ -2814,7 +2828,7 @@ function vow(m){return m.includes('َ')?'a':m.includes('ِ')?'i':m.includes('ُ'
 function ipaWord(w,first,pc){
   const t=[];for(const c of w){if(c==='ـ')continue;if(isMark(c)){if(t.length)t[t.length-1].m+=c}else t.push({c,m:''})}
   let o='',i=0;
-  if(t.length>3&&'بلوفك'.includes(t[0].c)&&vow(t[0].m).length===1&&t[1].c==='ا'&&t[2].c==='ل'){o=CONS[t[0].c]+vow(t[0].m);t.shift();first=false;pc=false}
+  if(t.length>3&&'بلوفك'.includes(t[0].c)&&vow(t[0].m).length===1&&t[1].c==='ا'&&t[2].c==='ل'&&!/[\u064E-\u0650]/.test(t[2].m)){o=CONS[t[0].c]+vow(t[0].m);t.shift();first=false;pc=false}
   if(t.length>2&&t[0].c==='ا'&&t[1].c==='ل'&&!t[1].m.includes('\u0651')){
     const nx=t[2],sun=nx.m.includes('ّ')&&!t[1].m.includes('ْ');
     o+=first||pc?'a':'';
@@ -2834,7 +2848,7 @@ function ipaWord(w,first,pc){
     if((c==='و'||c==='ي')&&!v&&!sh){
       const lv=c==='و'?'u':'i',dip=c==='و'?'w':'j',sk=m.includes('ْ');
       if(last()===lv&&!sk)o+='ː';
-      else if(last()==='a'||last()==='ː')o+=dip;
+      else if(last()==='a'||last()==='ː'||(prev&&prev.m.includes('\u0652')&&end))o+=dip;
       else o+=sk?dip:lv+'ː';
       continue}
     if(c==='ة'){if(v)o+='t'+v;else if(last()!=='a'&&last()!=='ː')o+='a';continue}
@@ -2897,6 +2911,9 @@ const CARDS=[],CATS=[];
     else CARDS.push({id:cat.id+':'+strip(ar)+':'+de,cat:cat.id,ar,de,pl:x,num});
     cat.n++;
   }
+  {const cat={id:'vg',name:'Verben – Grundform',n:0};CATS.push(cat);
+   VERBS.forEach(([inf,pres,part,aux,forms],vi)=>{const lemma=forms[0][3]+' – '+forms[1][3];
+     CARDS.push({id:'vg:'+vi+':'+strip(forms[0][3]),vi,cat:'vg',ar:lemma,de:inf,tag:'Grundform: er-Form Vergangenheit – Präsens',base:1});cat.n++})}
   const tenses=[['vp','Verben – Präsens',1,'Präsens'],['vv','Verben – Vergangenheit',0,'Vergangenheit']];
   for(const [cid,name,ti,tl] of tenses){
     const cat={id:cid,name,n:0,verb:true};CATS.push(cat);
@@ -2905,12 +2922,15 @@ const CARDS=[],CATS=[];
       const de6=pres.split(',');
       for(let p=0;p<8;p++){
         const deForm=ti?de6[DE_IDX[p]]:AUX[aux][p]+' '+part.replace('{r}',REFL[p]);
-        CARDS.push({id:cid+':'+vi+':'+strip(forms[0][3])+':'+p,cat:cid,ar:forms[ti][p],pron:AR_PRON[p],
+        CARDS.push({id:cid+':'+vi+':'+strip(forms[0][3])+':'+p,vi,cat:cid,ar:forms[ti][p],pron:AR_PRON[p],
           de:DE_PRON[p]+' '+deForm,tag:DE_TAG[p],lemma,inf,tense:tl});
         cat.n++;
       }
     });
   }
+  {const cat={id:'tg',name:'Tunesisch: Verben – Grundform',n:0,dia:'tn'};CATS.push(cat);
+   TN_VERBS.forEach(([inf,pres,part,aux,l1,l2,pa,pl,ia,il],vi)=>{
+     CARDS.push({id:'tg:'+vi+':'+l1,vi,cat:'tg',ar:l1+' – '+l2,de:inf,lat:pl.split(' ')[2]+' – '+il.split(' ')[2],tag:'Grundform: er-Form Vergangenheit – Präsens',dia:'tn',base:1});cat.n++})}
   for(const [cid,name,ti,tl] of [['tp','Tunesisch: Verben – Präsens',1,'Präsens'],['tv','Tunesisch: Verben – Vergangenheit',0,'Vergangenheit']]){
     const cat={id:cid,name,n:0,verb:true,dia:'tn'};CATS.push(cat);
     TN_VERBS.forEach(([inf,pres,part,aux,l1,l2,pa,pl,ia,il],vi)=>{
@@ -2918,14 +2938,79 @@ const CARDS=[],CATS=[];
       const lemma=l1+' – '+l2,lemmaLat=Lt[0][2]+' – '+Lt[1][2];
       for(let p=0;p<7;p++){
         const deForm=ti?de6[TN_IDX[p]]:TN_AUX[aux][p]+' '+part;
-        CARDS.push({id:cid+':'+vi+':'+l1+':'+p,cat:cid,ar:A[ti][p],pron:TN_PRON[p],lat:TN_PRON_LAT[p]+' '+Lt[ti][p],
+        CARDS.push({id:cid+':'+vi+':'+l1+':'+p,vi,cat:cid,ar:A[ti][p],pron:TN_PRON[p],lat:TN_PRON_LAT[p]+' '+Lt[ti][p],
           de:TN_DE[p]+' '+deForm,tag:TN_TAG[p],lemma,lemmaLat,inf,tense:tl,dia:'tn'});
         cat.n++;
       }
     });
   }
 })();
-if(typeof module!=='undefined')module.exports={CARDS,CATS,VERBS,TN_VERBS,ipa,strip};
+/* Schwierigkeit: d = Standard der Kategorie, 1/2/3 = Ausnahmen (Wörter ohne Vokalzeichen, durch | getrennt) */
+const LVL={
+c0:{d:1,2:'تشرفنا|تشرفت بمعرفتك|لا شكر على واجب|بالهناء والشفاء|سلامتك|رمضان كريم|عيد مبارك|ما شاء الله|والله|على فكرة|معذرة|بالتأكيد|هل تتكلم العربية|مرة أخرى من فضلك|ببطء من فضلك|حظا سعيدا|يوما سعيدا|لا بأس|تفضل|مبروك|مساء النور|صباح النور|تصبح على خير|إلى اللقاء'},
+c1:{d:1,2:'أنتما|هما|أنتن|هن|هؤلاء|أولئك|التي|الذين|ذلك|تلك|نفس|بعض|أحد|لا أحد|أي شيء|منذ متى|كم مرة|أي|هناك|كل شيء|لا شيء'},
+c2:{d:2,1:'صفر|واحد|اثنان|ثلاثة|أربعة|خمسة|ستة|سبعة|ثمانية|تسعة|عشرة|مئة|ألف',3:'مليار|ثلث|ضعف|عدد|في المئة|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر'},
+c3:{d:2,1:'يوم|ليلة|صباح|مساء|أسبوع|شهر|سنة|ساعة|دقيقة|وقت|اليوم|أمس|غدا|الآن|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت',3:'قرن|مستقبل|ماض|فجر|عصر|غروب|فترة|مدة|مؤخرا|سنويا|أسبوعيا|تقويم|منتصف الليل'},
+c4:{d:2,1:'عائلة|أب|أم|ابن|بنت|أخ|أخت|جد|جدة|زوج|زوجة|طفل|ولد|رجل|امرأة|صديق|صديقة',3:'حماة|صهر|توأم|أرملة|يتيم|عجوز|رضيع|جيل|أقارب|ابن أخ|مطلق|خطيب|خطيبة|أهل'},
+c5:{d:2,1:'رأس|وجه|عين|أذن|أنف|فم|يد|رجل|قلب|طبيب|مستشفى|دواء|مريض',3:'جبهة|ذقن|حاجب|رئة|كبد|كلية|دماغ|عضلة|ظفر|إبهام|كوع|غثيان|دوار|إسهال|طوارئ|ضغط الدم|وصفة طبية|كسر|عظم|جلد|زكام|معدة|إبرة|سليم'},
+c6:{d:2,1:'طعام|ماء|خبز|لحم|دجاج|سمك|أرز|بيض|حليب|جبن|سكر|ملح|شاي|قهوة|عصير|فاكهة|تفاحة|موزة|فطور|غداء|عشاء',3:'طحينة|تبولة|كنافة|بقلاوة|مربى|بقدونس|قرفة|كمون|خل|طحين|إبريق|نيئ|مقلي|مشوي|مطبوخ|إفطار|بازلاء|فاصوليا|باذنجان|كوسا|نعناع|خس|فطر|ذرة|مشمش|خوخ|فراولة|كرز|رمان|تين|طبق|كأس'},
+c7:{d:2,1:'بيت|شقة|غرفة|مطبخ|حمام|باب|نافذة|سرير|كرسي|طاولة|مفتاح|هاتف',3:'مدفأة|مكنسة|مقبس|مكواة|مشط|وسادة|ستارة|سجادة|بطانية|حوض|مرحاض|صاحب البيت|غسالة صحون|سقف|منشفة|جرس|ممر|سلم|أثاث|إيجار|مدخل|مخرج'},
+c8:{d:2,1:'مدينة|قرية|شارع|سوق|مطعم|مقهى|فندق|بنك|مدرسة|جامعة|مسجد|مكتب|محطة|مطار',3:'مقبرة|قلعة|محكمة|بلدية|وزارة|ضاحية|رصيف|زقاق|سور|سفارة|مصنع|كشك|نافورة|مكتب بريد|مركز الشرطة'},
+c9:{d:2,1:'سيارة|حافلة|قطار|طائرة|تاكسي|تذكرة|حقيبة|يمين|يسار|قريب|بعيد',3:'تأشيرة|جمارك|إقلاع|هبوط|وقود|أمتعة|بوابة|إلغاء|حدود|مغادرة|رخصة قيادة|إقامة|دليل|معلم|اتجاه|استقبال'},
+c10:{d:2,1:'شمس|قمر|سماء|مطر|ثلج|ريح|حار|بارد|بحر|نهر|جبل|شجرة|زهرة|طقس',3:'برق|رعد|قوس قزح|زلزال|فيضان|جفاف|رطوبة|نسيم|كوكب|كهف|بئر|نبع|شلال|جليد|ساحل|غبار|شروق|عاصفة|ضباب|تراب|محيط|درجة الحرارة|صاف|ممطر|طبيعة'},
+c11:{d:2,1:'حيوان|كلب|قطة|حصان|جمل|بقرة|طائر|سمكة|أسد|فيل',3:'عنكبوت|ضفدع|تمساح|دلفين|فهد|عجل|جرو|قنفذ|سنجاب|عقرب|دودة|بومة|غراب|نسر|سلحفاة|ثعلب|ثعبان|عصفور|ذبابة|نحلة|نمر|غزال|ماعز'},
+c12:{d:2,1:'ملابس|قميص|بنطال|فستان|حذاء|لون|أحمر|أزرق|أخضر|أصفر|أسود|أبيض',3:'قلادة|سوار|قرط|زر|مقاس|قطن|صوف|حرير|كحلي|سماوي|فاتح|غامق|بيج|بنفسجي|وشاح|قفاز|حزام|ثوب|صندل|ملابس داخلية'},
+c13:{d:2,1:'مدرس|معلم|طالب|كتاب|قلم|دفتر|درس|سؤال|جواب|لغة|كلمة',3:'ممحاة|مسطرة|فلسفة|هندسة|كيمياء|فيزياء|علم الأحياء|جغرافيا|أدب|محاضرة|بحث|رسوب|مستوى|نطق|متقدم|روضة أطفال|مدرسة ثانوية|شهادة|قواعد|رياضيات|سبورة|مادة|معنى|نص'},
+c14:{d:2,1:'عمل|شركة|مدير|موظف|مال|سعر',3:'استقالة|بطالة|دوام|محاسب|صيدلي|سباك|حارس|صياد|قاض|سفير|متقاعد|اقتصاد|سيرة ذاتية|مقابلة|عقد|نقود|مبرمج|خياط|ميكانيكي|كهربائي|فلاح|نجار|مترجم|جندي'},
+c15:{d:2,1:'سعيد|حزين|غاضب|خائف|تعبان|مشغول|حب',3:'ملل|خجل|غيرة|فخر|ثقة|احترام|شوق|متحمس|مندهش|محرج|فخور|جاد|عصبي|أناني|متواضع|صبور|طموح|وفي|حنون|مهذب|خجول|صبر|شعور|متوتر|قلق|مسرور'},
+c16:{d:2,1:'كبير|صغير|طويل|قصير|جديد|قديم|جميل|جيد|سهل|صعب|سريع|بطيء|غال|رخيص|كثير|قليل|مفتوح|مغلق|نظيف',3:'متشابه|مستقيم|مربع|مستدير|حاد|ناعم|خشن|صلب|طري|مظلم|مضيء|ضخم|أصلي|محلي|دولي|رسمي|متاح|ضروري|مناسب|ناقص|كاف|معقد|صاخب|متعب|رطب|جاف|طازج|دقيق|حقيقي|عريض|عميق|منخفض|مستحيل|بسيط|مزدحم|خاطئ|مختلف|كامل|سمين|نحيف'},
+c17:{d:2,1:'في|على|من|إلى|مع|عند|و|أو|لكن|جدا|أيضا|فقط',3:'حيث|بينما|كأن|لعل|نحو|عبر|لدى|حسب|رغم|إذن|بدلا من|إلا|بل|لو|إن|قد|أن|ضد|لكي|حول|داخل|خارج|منذ|بسبب|مثل|تماما|حقا|ما زال|كذلك|غالبا|فجأة|أخيرا|أولا|سوف|ليس|الذي|يوجد'},
+c18:{d:2,1:'حياة|مشكلة|فكرة|رسالة|هدية|حفلة|رياضة|كرة القدم|موسيقى|فيلم|اسم|عمر|هاتف محمول',3:'مجتمع|سياسة|حرية|ضريبة|تقليد|جنازة|عدل|أمن|مواطن|جمعية|طلاق|ولادة|مناسبة|نظام|شعب|حكومة|قانون|حق|نتيجة|ثقافة|علاقة|حقيقة|خطر|سر|كذب|جائزة|طريقة|ملك|رئيس|سبب|رأي'},
+c19:{d:2,1:'ألمانيا|سويسرا|النمسا|مصر|المغرب|تونس|فرنسا|عربي|ألماني|سويسري'},
+c20:{d:2,3:'إيصال|قرض|توفير|ميزانية|ربح|خسارة|صراف آلي|مصرف|صرف|بطاقة ائتمان|حساب مصرفي|جودة|كمية|عملة|فاتورة|تخفيض|مشتريات|دينار|درهم|جنيه|ريال'},
+c21:{d:2,3:'تكنولوجيا|شبكة|تحديث|ذكاء اصطناعي|رقمي|إلكتروني|وسائل التواصل الاجتماعي|وسائل الإعلام|لوحة مفاتيح|طابعة|رابط|تحميل|إعلان|قناة|شاحن|جهاز|تطبيق|ملف'},
+c22:{d:2,3:'بطولة|هزيمة|تعادل|جمهور|تخييم|لياقة|تزلج|شطرنج|معرض|نزهة|وقت الفراغ|صيد|تدريب|مدرب|غناء'},
+c23:{d:2,3:'إيمان|روح|ملاك|تراث|حضارة|أسطورة|دعاء|إنجيل|خط|نبي|رب|شاعر|شعر|إمام|عيد الأضحى|عيد الفطر|حج|لوحة'},
+c24:{d:3,2:'حزب|وزير|جيش|انتخابات|تجارة|فقر|وطن|سياسي|عالمي|الأمم المتحدة|رئيس الوزراء|اجتماعي|اقتصادي'},
+c25:{d:2,3:'شكوى|اعتذار|ظرف|طابع|لهجة|وعد|خطاب|نقاش|حوار|اقتراح|إشارة|نصيحة|موضوع|نكتة'},
+c26:{d:1,2:'والربع|والنصف|في الموعد|بالضبط|ظهرا|ليلا|الساعة الحادية عشرة|الساعة الثانية عشرة',3:'إلا ربعا'},
+c27:{d:2,3:'مساحة|حجم|سنتيمتر|حوالي|كفاية|كل واحد|علبة|وزن'},
+c28:{d:3,2:'بيئة|مناخ|طاقة|زراعة|مزرعة|حقل|ذهب|فضة|حديد|خشب|بلاستيك|زجاج|ورق|قمح|غاز|فضاء'},
+c29:{d:1,2:'ربي يعيشك|صحيت|شوية برك|عاود بربي|تحكي بالعربي|تصبح على خير|نشوفك مبعد|سامحني|معليش|يزي|بالصحة|لاباس الحمد لله|شنوة أحوالك|منين إنتي|آنا من سويسرا|مساء الخير|مرحبا بيك'},
+c30:{d:1,2:'أناهو|هذي|غادي|ما فماش|فما|منين|وقتاش|علاش|كيفاش'},
+c31:{d:1,2:'حداش|طناش|عشرين|مية|ألف|نص|ربع'},
+c32:{d:2,1:'توا|اليوم|غدوة|البارح|الصباح|الليل',3:'عمري ما|فيسع|العشية'},
+c33:{d:1,2:'عايلة|جدي|عمي|خالي|عباد|صاحبي'},
+c34:{d:2,1:'ماء|خبز|قهوة|حليب|تاي|حوت|لحم|سكر|ملح',3:'لبلابي|بريك|كسكروت|غلة|خضرة|دلاع|بنين|هريسة'},
+c35:{d:2,1:'دار|كرهبة|فلوس|باب|بيت',3:'لواج|ترينو|نهج|كوجينة|بيت الراحة|شباك|حاجة'},
+c36:{d:2,1:'برشا|شوية|كبير|صغير|غالي',3:'مقلق|ياسر|كيف كيف|لوطة|تالي|قدام|على خاطر|كان|مازال|زادة'},
+c37:{d:2,3:'وحشتني|استنى شوية|ما عنديش فلوس|ما فما مشكل|هات بربي'},
+c38:{d:1,2:'سررت بلقائك|عندي أخ وأختان|أعمل مهندسا|عمري ثلاثون سنة|هل أنت متزوج'},
+c39:{d:1,2:'كيف تكتب هذه الكلمة|هل يمكنك أن تكرر|تكلم ببطء من فضلك|اكتبه من فضلك|كيف أقول هذا بالعربية'},
+c40:{d:2,1:'أين محطة القطار|هل هذا بعيد',3:'خذني إلى هذا العنوان من فضلك|اذهب مباشرة ثم إلى اليمين|متى يغادر القطار'},
+c41:{d:2,1:'الحساب من فضلك|قائمة الطعام من فضلك|أريد فنجان قهوة',3:'هل يمكن أن تخفض السعر|هل عندكم مقاس أكبر|هل يمكنني الدفع بالبطاقة'},
+c42:{d:2,1:'لا مشكلة|هذا رائع',3:'مع أطيب التحيات|أتمنى لك يوما سعيدا|أنا سعيد برؤيتك|اشتقت إليك|لست متأكدا'},
+c43:{d:2,1:'النجدة|أنا مريض',3:'سرقت حقيبتي|فقدت جواز سفري|أشعر بألم هنا|اطلب الإسعاف'},
+c44:{d:2,3:'نقص شوية|نتلاقاو غدوة|ربي يبارك|وقتاش تحل'},
+};
+/* Verben (Reihenfolge wie in VERBS, je 10 pro Gruppe): 1 leicht, 2 mittel, 3 schwer */
+const LVL_VERBS=['1111111111','1122112111','2222111222','2222221333','2222222221','2232222232','3222232233','2222222222','3223323222','2232223333','2222223233','2332233322','2222'].join('');
+const LVL_TN='111111111'+'2222222'+'3'+'2';
+
+const normK=t=>strip(t).replace(/[؟،…]/g,'').replace(/\s+/g,' ').trim();
+const LVL_MISS=[];
+(function(){
+  const maps={};
+  for(const [cid,o] of Object.entries(LVL)){const m={};for(const l of [1,2,3])if(o[l])for(const w of o[l].split('|'))m[w.trim()]=l;maps[cid]={d:o.d,m,used:new Set()}}
+  for(const k of CARDS){
+    if(k.cat==='vp'||k.cat==='vv'||k.cat==='vg'){k.lvl=+LVL_VERBS[k.vi]||2;continue}
+    if(k.cat==='tp'||k.cat==='tv'||k.cat==='tg'){k.lvl=+LVL_TN[k.vi]||2;continue}
+    const L=maps[k.cat],key=normK(k.ar);
+    if(L&&L.m[key]){k.lvl=L.m[key];L.used.add(key)}else k.lvl=L?L.d:2;
+  }
+  for(const [cid,L] of Object.entries(maps))for(const w of Object.keys(L.m))if(!L.used.has(w))LVL_MISS.push(cid+':'+w);
+})();
+if(typeof module!=='undefined')module.exports={CARDS,CATS,VERBS,TN_VERBS,ipa,strip,LVL_MISS};
 </script>
 
 <!-- ============ OBERFLÄCHE ============ -->
@@ -2941,7 +3026,7 @@ let store={p:{},s:{}};
 try{const r=localStorage.getItem(KEY);if(r)store=Object.assign(store,JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
 /* Übernahme des Fortschritts bei korrigierten Karten */
-const ID_MIGRATE={"c3:صباح:Morgen": "c3:صباح:Morgen (Tageszeit)", "c3:غدا:morgen": "c3:غدا:morgen (am nächsten Tag)", "c8:محل:Geschäft, Laden": "c8:محل:Laden, Lokal", "c15:فخور:stolz": "c15:فخور:stolz (Adjektiv)", "c17:إن:wenn, falls": "c17:إن:wenn, falls (formell)", "c5:ذراع:Arm": "c5:ذراع:Arm (Körperteil)", "c17:وراء:hinter": "c17:وراء:hinter, dahinter", "c20:ثمن:Preis": "c20:ثمن:Preis, Wert", "c12:جيب:Hosentasche": "c12:جيب:Tasche (an Kleidern)", "c13:أحياء:Biologie": "c13:علم الأحياء:Biologie", "c0:آسف:Es tut mir leid": "c0:آسف:Es tut mir leid (m.)", "c40:خذني إلى هذا العنوان من فضلك:Bringen Sie mich bitte zu dieser Adresse.": "c40:خذني إلى هذا العنوان من فضلك:Bring mich bitte zu dieser Adresse. (m.)", "c40:توقف هنا من فضلك:Halten Sie bitte hier.": "c40:توقف هنا من فضلك:Halt bitte hier an. (m.)", "c41:هل يمكن أن تخفض السعر؟:Können Sie mit dem Preis runtergehen?": "c41:هل يمكن أن تخفض السعر؟:Kannst du mit dem Preis runtergehen? (m.)", "c40:أنا ضائع:Ich habe mich verirrt.": "c40:أنا ضائع:Ich habe mich verirrt. (m.)", "c39:أنا مبتدئ:Ich bin Anfänger.": "c39:أنا مبتدئ:Ich bin Anfänger. (m.)", "c41:أنا نباتي:Ich bin Vegetarier.": "c41:أنا نباتي:Ich bin Vegetarier. (m.)", "c42:أنا موافق:Ich bin einverstanden.": "c42:أنا موافق:Ich bin einverstanden. (m.)"};
+const ID_MIGRATE={"c7:طبخ:Kochen": "c7:طبخ:das Kochen", "c13:قراءة:Lesen": "c13:قراءة:das Lesen", "c13:كتابة:Schreiben": "c13:كتابة:das Schreiben", "c18:حياة:Leben": "c18:حياة:das Leben", "c22:سباحة:Schwimmen": "c22:سباحة:das Schwimmen", "c41:ماذا تنصحني؟:Was empfiehlst du mir? (m.)": "c41:بماذا تنصحني؟:Was empfiehlst du mir? (m.)", "c3:صباح:Morgen": "c3:صباح:Morgen (Tageszeit)", "c3:غدا:morgen": "c3:غدا:morgen (am nächsten Tag)", "c8:محل:Geschäft, Laden": "c8:محل:Laden, Lokal", "c15:فخور:stolz": "c15:فخور:stolz (Adjektiv)", "c17:إن:wenn, falls": "c17:إن:wenn, falls (formell)", "c5:ذراع:Arm": "c5:ذراع:Arm (Körperteil)", "c17:وراء:hinter": "c17:وراء:hinter, dahinter", "c20:ثمن:Preis": "c20:ثمن:Preis, Wert", "c12:جيب:Hosentasche": "c12:جيب:Tasche (an Kleidern)", "c13:أحياء:Biologie": "c13:علم الأحياء:Biologie", "c0:آسف:Es tut mir leid": "c0:آسف:Es tut mir leid (m.)", "c40:خذني إلى هذا العنوان من فضلك:Bringen Sie mich bitte zu dieser Adresse.": "c40:خذني إلى هذا العنوان من فضلك:Bring mich bitte zu dieser Adresse. (m.)", "c40:توقف هنا من فضلك:Halten Sie bitte hier.": "c40:توقف هنا من فضلك:Halt bitte hier an. (m.)", "c41:هل يمكن أن تخفض السعر؟:Können Sie mit dem Preis runtergehen?": "c41:هل يمكن أن تخفض السعر؟:Kannst du mit dem Preis runtergehen? (m.)", "c40:أنا ضائع:Ich habe mich verirrt.": "c40:أنا ضائع:Ich habe mich verirrt. (m.)", "c39:أنا مبتدئ:Ich bin Anfänger.": "c39:أنا مبتدئ:Ich bin Anfänger. (m.)", "c41:أنا نباتي:Ich bin Vegetarier.": "c41:أنا نباتي:Ich bin Vegetarier. (m.)", "c42:أنا موافق:Ich bin einverstanden.": "c42:أنا موافق:Ich bin einverstanden. (m.)"};
 {let ch=false;for(const [o,n] of Object.entries(ID_MIGRATE)){if(store.p[o]!==undefined){if(store.p[n]===undefined)store.p[n]=store.p[o];delete store.p[o];ch=true}}if(ch)save()}
 const box=id=>store.p[id];
 
@@ -2989,38 +3074,68 @@ const fmt=n=>n.toLocaleString('de-CH');
 function renderHome(){
   const sel=new Set(store.s.cats||CATS.filter(c=>!c.verb).slice(0,3).map(c=>c.id));
   let tot=0,sure=0,begun=0;
-  const order=[...CATS.filter(c=>!c.dia),...CATS.filter(c=>c.dia)];
-  $('#cats').innerHTML=order.map((c,i)=>{
-    const head=(i===0?'<li class="cgrp">Hocharabisch (Fuṣḥā)</li>':'')+(c.dia&&!order[i-1].dia?'<li class="cgrp tn">Tunesisches Arabisch (Derja)<small>Ohne feste Rechtschreibung, darum ohne Vokalzeichen. Die Computerstimme spricht hocharabisch – auf die Lautschrift achten.</small></li>':'');
-    const cs=CARDS.filter(k=>k.cat===c.id);let s=0,b=0;
-    for(const k of cs){const x=box(k.id);if(x>=3)s++;else if(x!==undefined)b++}
-    tot+=cs.length;sure+=s;begun+=b;
-    return head+`<li><div class="row"><input type="checkbox" value="${c.id}" ${sel.has(c.id)?'checked':''} aria-label="${esc(c.name)} auswählen"><button class="nm" data-browse="${c.id}">${esc(c.dia?c.name.replace(/^Tunesisch: /,''):c.name)}</button><span class="ct">${s} / ${cs.length}</span><span class="bar"><i class="s" style="width:${s/cs.length*100}%"></i><i class="b" style="width:${b/cs.length*100}%"></i></span></div></li>`}).join('');
-  const words=CARDS.filter(k=>!k.pron&&!k.dia).length+VERBS.length,tnw=CARDS.filter(k=>!k.pron&&k.dia).length+TN_VERBS.length,plc=CARDS.filter(k=>k.pl).length;
-  $('#stats').innerHTML=[[fmt(words),'Wörter Hocharabisch'],[fmt(tnw),'Wörter Tunesisch'],[fmt(plc),'mit Mehrzahl'],[fmt(tot),'Karten insgesamt'],[fmt(sure),'sicher gelernt'],[fmt(begun),'begonnen']]
+  const GROUPS=[{g:'msa',title:'Hocharabisch (Fuṣḥā)',cats:CATS.filter(c=>!c.dia)},{g:'tn',title:'Tunesisches Arabisch (Derja)',note:'Ohne feste Rechtschreibung, darum ohne Vokalzeichen. Die Computerstimme spricht hocharabisch – auf die Lautschrift achten.',cats:CATS.filter(c=>c.dia)}];
+  const col=store.s.col||{};let html='';
+  for(const G of GROUPS){
+    const closed=!!col[G.g];
+    html+=`<li class="cgrp ${G.g}${closed?' closed':''}" data-g="${G.g}"><div class="ghead"><input type="checkbox" class="gchk" data-g="${G.g}" aria-label="Alle Kategorien ${esc(G.title)} an- oder abwählen"><button class="gtog" data-g="${G.g}" aria-expanded="${!closed}"><span class="chev" aria-hidden="true">▾</span>${esc(G.title)}</button><span class="gct" data-g="${G.g}"></span></div>${G.note?`<small>${esc(G.note)}</small>`:''}</li>`;
+    for(const c of G.cats){
+      const cs=CARDS.filter(k=>k.cat===c.id);let s=0,b=0;
+      for(const k of cs){const x=box(k.id);if(x>=3)s++;else if(x!==undefined)b++}
+      tot+=cs.length;sure+=s;begun+=b;
+      html+=`<li data-g="${G.g}"${closed?' hidden':''}><div class="row"><input type="checkbox" class="cchk" data-g="${G.g}" value="${c.id}" ${sel.has(c.id)?'checked':''} aria-label="${esc(c.name)} auswählen"><button class="nm" data-browse="${c.id}">${esc(c.dia?c.name.replace(/^Tunesisch: /,''):c.name)}</button><span class="ct">${s} / ${cs.length}</span><span class="bar"><i class="s" style="width:${s/cs.length*100}%"></i><i class="b" style="width:${b/cs.length*100}%"></i></span></div></li>`;
+    }
+  }
+  $('#cats').innerHTML=html;syncGroups();
+  const words=CARDS.filter(k=>!k.pron&&!k.dia&&!k.base).length+VERBS.length,tnw=CARDS.filter(k=>!k.pron&&k.dia&&!k.base).length+TN_VERBS.length,plc=CARDS.filter(k=>k.pl).length;
+  $('#stats').innerHTML=[[fmt(words),'Wörter Hocharabisch'],[fmt(tnw),'Wörter Tunesisch'],[fmt(tot),'Karten insgesamt'],[fmt(sure),'sicher gelernt'],[fmt(begun),'begonnen']]
     .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
   const st=store.s;
   for(const k of ['dir','har','num','ord','auto'])if(st[k]!=null){const r=document.querySelector(`input[name=${k}][value="${st[k]}"]`);if(r)r.checked=true}
+  if(Array.isArray(st.lvl))$$('input[name=lvl]').forEach(i=>i.checked=st.lvl.includes(+i.value));
   updStart();
 }
+function syncGroups(){
+  for(const g of $$('#cats .gchk')){
+    const items=$$(`#cats input.cchk[data-g="${g.dataset.g}"]`),on=items.filter(i=>i.checked).length;
+    g.checked=on===items.length&&on>0;g.indeterminate=on>0&&on<items.length;
+    const ct=document.querySelector(`#cats .gct[data-g="${g.dataset.g}"]`);if(ct)ct.textContent=`${on} von ${items.length} gewählt`;
+  }
+}
 const getOpt=k=>document.querySelector(`input[name=${k}]:checked`).value;
-function selected(){return $$('#cats input:checked').map(i=>i.value)}
-function pool(){const s=new Set(selected());return CARDS.filter(k=>s.has(k.cat))}
+function selected(){return $$('#cats input.cchk:checked').map(i=>i.value)}
+const LVLN=['','Leicht','Mittel','Schwer'];
+function levels(){return $$('input[name=lvl]:checked').map(i=>+i.value)}
+function pool(){const s=new Set(selected()),l=new Set(levels());return CARDS.filter(k=>s.has(k.cat)&&l.has(k.lvl))}
 function updStart(){
   const n=pool().length,num=+getOpt('num'),take=num?Math.min(num,n):n;
-  $('#start').disabled=!n;$('#start').textContent=n?`Lernen starten (${fmt(take)} Karten)`:'Bitte Kategorie wählen';
+  $('#start').disabled=!n;$('#start').textContent=n?`Lernen starten (${fmt(take)} Karten)`:(!levels().length?'Bitte Schwierigkeit wählen':!selected().length?'Bitte Kategorie wählen':'Keine Karten in dieser Auswahl');
   $('#mstartBtn').disabled=!n;$('#mstartBtn').textContent=$('#start').textContent;
-  store.s.cats=selected();for(const k of ['dir','har','num','ord','auto'])store.s[k]=getOpt(k);save();
+  store.s.cats=selected();store.s.lvl=levels();for(const k of ['dir','har','num','ord','auto'])store.s[k]=getOpt(k);save();
 }
 $('#settings').addEventListener('change',updStart);
-$('#cats').addEventListener('change',updStart);
-$('#all').onclick=()=>{$$('#cats input').forEach(i=>i.checked=true);updStart()};
-$('#none').onclick=()=>{$$('#cats input').forEach(i=>i.checked=false);updStart()};
+$('#cats').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.classList.contains('gchk'))$$(`#cats input.cchk[data-g="${t.dataset.g}"]`).forEach(i=>i.checked=t.checked);
+  syncGroups();updStart();
+});
+$('#cats').addEventListener('click',e=>{
+  const b=e.target.closest('.gtog');if(!b)return;
+  const g=b.dataset.g,open=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',open);b.closest('li').classList.toggle('closed',!open);
+  $$(`#cats li[data-g="${g}"]:not(.cgrp)`).forEach(li=>li.hidden=!open);
+  store.s.col=Object.assign({},store.s.col,{[g]:!open});save();
+});
+$('#all').onclick=()=>{$$('#cats input.cchk').forEach(i=>i.checked=true);syncGroups();updStart()};
+$('#none').onclick=()=>{$$('#cats input.cchk').forEach(i=>i.checked=false);syncGroups();updStart()};
 let resetArm=0;
 $('#reset').onclick=e=>{
   if(Date.now()-resetArm<4000){store.p={};save();renderHome();e.target.textContent='Fortschritt zurückgesetzt';resetArm=0;setTimeout(()=>e.target.textContent='Fortschritt zurücksetzen',2500)}
   else{resetArm=Date.now();e.target.textContent='Wirklich zurücksetzen? Nochmals klicken';setTimeout(()=>{if(resetArm)e.target.textContent='Fortschritt zurücksetzen'},4000)}
 };
+
+const APP_VERSION='10',APP_DATE='11.12.2026';
+$('#appver').textContent=`Version ${APP_VERSION} · Stand ${APP_DATE}`;
 
 /* ---- Handy: schwebender Start-Knopf, sobald der normale nicht sichtbar ist ---- */
 $('#mstartBtn').onclick=()=>$('#start').click();
@@ -3093,14 +3208,14 @@ function renderBrowse(){
   let html='',last='';
   for(const k of cs){
     if(k.pron){
-      if(k.lemma!==last){last=k.lemma;html+=`<tr class="vh"><td><bdi class="ar" lang="ar">${esc(A(k.lemma))}</bdi></td><td>/${esc(k.lemmaLat||ipa(k.lemma))}/</td><td>${esc(k.inf)}</td><td></td><td></td><td>${say(k.lemma)}</td></tr>`}
+      if(k.lemma!==last){last=k.lemma;html+=`<tr class="vh"><td><bdi class="ar" lang="ar">${esc(A(k.lemma))}</bdi></td><td>/${esc(k.lemmaLat||ipa(k.lemma))}/</td><td>${esc(k.inf)}</td><td></td><td>${LVLN[k.lvl]}</td><td></td><td>${say(k.lemma)}</td></tr>`}
       const full=k.pron+' '+k.ar;
-      html+=`<tr><td><bdi class="ar" lang="ar">${esc(A(full))}</bdi></td><td class="muted">/${esc(k.lat||ipa(full))}/</td><td>${esc(k.de)} <span class="muted">${esc(k.tag||'')}</span></td><td></td><td>${stLabel(k.id)}</td><td>${say(full)}</td></tr>`;
+      html+=`<tr><td><bdi class="ar" lang="ar">${esc(A(full))}</bdi></td><td class="muted">/${esc(k.lat||ipa(full))}/</td><td>${esc(k.de)} <span class="muted">${esc(k.tag||'')}</span></td><td></td><td></td><td>${stLabel(k.id)}</td><td>${say(full)}</td></tr>`;
     }else{
-      html+=`<tr><td><bdi class="ar" lang="ar">${esc(A(k.ar))}</bdi>${k.num?` <bdi class="numl" dir="ltr">${esc(k.num)}</bdi>`:''}</td><td class="muted">/${esc(k.lat||ipa(k.ar))}/</td><td>${esc(k.de)}</td><td>${k.pl?`<bdi class="ar" lang="ar">${esc(A(k.pl))}</bdi> <span class="muted">/${esc(ipa(k.pl))}/</span>`:''}</td><td>${stLabel(k.id)}</td><td>${say(k.ar)}${k.pl?' '+say(k.pl):''}</td></tr>`;
+      html+=`<tr><td><bdi class="ar" lang="ar">${esc(A(k.ar))}</bdi>${k.num?` <bdi class="numl" dir="ltr">${esc(k.num)}</bdi>`:''}</td><td class="muted">/${esc(k.lat||ipa(k.ar))}/</td><td>${esc(k.de)}</td><td>${k.pl?`<bdi class="ar" lang="ar">${esc(A(k.pl))}</bdi> <span class="muted">/${esc(ipa(k.pl))}/</span>`:''}</td><td class="muted">${LVLN[k.lvl]}</td><td>${stLabel(k.id)}</td><td>${say(k.ar)}${k.pl?' '+say(k.pl):''}</td></tr>`;
     }
   }
-  $('#bTable tbody').innerHTML=html||'<tr><td colspan="6" class="muted">Keine Treffer.</td></tr>';
+  $('#bTable tbody').innerHTML=html||'<tr><td colspan="7" class="muted">Keine Treffer.</td></tr>';
   $('#bCount').textContent=`${cs.length} von ${c.n} Karten`;
 }
 function openBrowse(id){
@@ -3115,7 +3230,7 @@ $('#bBack').onclick=()=>{$('#browse').hidden=true;$('#home').hidden=false;render
 $('#bTable').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
 $('#bLearn').onclick=()=>{
   $('#browse').hidden=true;$('#home').hidden=false;renderHome();
-  $$('#cats input').forEach(i=>i.checked=i.value===bCat);updStart();$('#start').click();
+  $$('#cats input.cchk').forEach(i=>i.checked=i.value===bCat);$$('input[name=lvl]').forEach(i=>i.checked=true);syncGroups();updStart();$('#start').click();
 };
 
 /* ---- Lernmodus ---- */
@@ -3137,14 +3252,14 @@ $('#start').onclick=()=>{
 function arSize(t){const n=strip(t).length;return n>16?' l':n>9?' m':''}
 function arFace(k,front){
   const txt=opt.har?k.ar:strip(k.ar),full=k.pron?k.pron+' '+k.ar:k.ar;
-  const meta=front?`<span>${badge(k)}</span><span></span>`:k.pron?`<span>${badge(k)}${esc(k.tense)}</span><span class="ar" lang="ar">${esc(opt.har?k.lemma:strip(k.lemma))}</span>`:`<span>${badge(k)}${esc(catName(k.cat).replace(/^Tunesisch: /,''))}</span><span></span>`;
+  const meta=front?`<span>${badge(k)}</span><span></span>`:k.pron?`<span>${badge(k)}${esc(k.tense)}${front?'':' · '+LVLN[k.lvl]}</span><span class="ar" lang="ar">${esc(opt.har?k.lemma:strip(k.lemma))}</span>`:`<span>${badge(k)}${esc(catName(k.cat).replace(/^Tunesisch: /,''))}${front?'':' · '+LVLN[k.lvl]}</span><span></span>`;
   return `<div class="meta">${meta}</div>
   <div class="mid"><div class="big-ar ar${arSize(full)}" lang="ar">${k.pron?`<span class="pron">${esc(opt.har?k.pron:strip(k.pron))}</span> `:''}${esc(txt)}</div>${k.num?`<div class="numd" dir="ltr" lang="ar" title="Arabische Ziffern">${esc(k.num)}</div>`:''}${k.pl?`<div class="plw"><span>Mehrzahl</span><bdi class="ar" lang="ar">${esc(opt.har?k.pl:strip(k.pl))}</bdi><span>/${esc(ipa(k.pl))}/</span><button class="mini" data-say="${esc(k.pl)}" aria-label="Mehrzahl anhören">${SPK}</button></div>`:''}</div>
   <div class="foot"><div class="ipa">/${esc(k.lat||ipa(full))}/</div>
   <div class="aud"><button class="say" data-say="${esc(full)}"${k.dia?' title="Die Computerstimme spricht hocharabisch – Lautschrift beachten"':''}>${SPK}Anhören</button><a href="${forvo(k.ar)}" target="_blank" rel="noopener">Forvo ↗</a>${k.dia?'':`<a href="${gtr(full)}" target="_blank" rel="noopener">Google ↗</a>`}</div></div>`;
 }
 function deFace(k,front){
-  const meta=front?`<span>${badge(k)}</span><span></span>`:k.pron?`<span>${badge(k)}${esc(k.tense)}</span><span>${esc(k.inf)}</span>`:`<span>${badge(k)}${esc(catName(k.cat).replace(/^Tunesisch: /,''))}</span><span></span>`;
+  const meta=front?`<span>${badge(k)}</span><span></span>`:k.pron?`<span>${badge(k)}${esc(k.tense)}${front?'':' · '+LVLN[k.lvl]}</span><span>${esc(k.inf)}</span>`:`<span>${badge(k)}${esc(catName(k.cat).replace(/^Tunesisch: /,''))}${front?'':' · '+LVLN[k.lvl]}</span><span></span>`;
   return `<div class="meta">${meta}</div><div class="mid"><div class="big-de">${esc(k.de)}${k.tag?`<small>${esc(k.tag)}</small>`:''}</div></div><div class="foot"></div>`;
 }
 const badge=k=>k.dia==='tn'?'<span class="badge tn">Tunesisch</span>':'<span class="badge">Hocharabisch</span>';
@@ -3253,7 +3368,7 @@ const MARKS=[
 ['ء أ إ ؤ ئ','هَمْزَة','Hamza','ʔ','Knacklaut wie in «be‿achten»; sitzt auf Alif, Waw oder Ya','سُؤَال','Frage'],
 ['ا و ي','حُرُوفُ الْمَدّ','Langvokale','aː uː iː','nach a, u bzw. i verlängern sie den Vokal','نُور','Licht'],
 ['◌َوْ ◌َيْ','','Diphthonge','aw aj','Waw/Ya mit Sukun nach a','يَوْم','Tag'],
-['ة','تَاء مَرْبُوطَة','Tā’ marbūṭa','-a / -at','weibliche Endung; vor Genitiv und mit Endung als t gesprochen','مَدْرَسَة','Schule'],
+['ة','تَاء مَرْبُوطَة','Tā’ marbūṭa','-a / -at','weibliche Endung; in der Genitivverbindung und vor Endungen als t gesprochen','مَدْرَسَة','Schule'],
 ['ى','أَلِف مَقْصُورَة','Alif maqṣūra','aː','langes a am Wortende, ohne Punkte','عَلَى','auf'],
 ['◌ٰ','أَلِف خَنْجَرِيَّة','Dolch-Alif','aː','kleines senkrechtes Alif, in wenigen Wörtern','هٰذَا','dieser'],
 ];
@@ -3287,7 +3402,7 @@ const PLPAT=[
 ['فِعَل','CiCCa (weiblich)',[['قِصَّة','قِصَص','Geschichte'],['قِطَّة','قِطَط','Katze']]],
 ['فُعَّال','Personen auf فَاعِل',[['طَالِب','طُلَّاب','Student'],['عَامِل','عُمَّال','Arbeiter'],['كَاتِب','كُتَّاب','Schriftsteller']]],
 ['فُعَلَاء','Personen auf فَعِيل',[['زَمِيل','زُمَلَاء','Kollege'],['فَقِير','فُقَرَاء','arm'],['رَئِيس','رُؤَسَاء','Präsident']]],
-['أَفْعِلَاء','فَعِيل mit Doppel- oder schwachem Konsonanten',[['صَدِيق','أَصْدِقَاء','Freund'],['طَبِيب','أَطِبَّاء','Arzt'],['غَنِيّ','أَغْنِيَاء','reich']]],
+['أَفْعِلَاء','manche Wörter auf فَعِيل, oft mit Doppel- oder schwachem Endkonsonanten',[['صَدِيق','أَصْدِقَاء','Freund'],['طَبِيب','أَطِبَّاء','Arzt'],['غَنِيّ','أَغْنِيَاء','reich']]],
 ['أَفْعِلَة','langer Vokal nach dem 2. Konsonanten (CiCāC, CuCāC)',[['سُؤَال','أَسْئِلَة','Frage'],['مِثَال','أَمْثِلَة','Beispiel'],['دَوَاء','أَدْوِيَة','Medikament']]],
 ['فَوَاعِل','Dinge auf فَاعِل / فَاعِلَة',[['شَارِع','شَوَارِع','Strasse'],['نَافِذَة','نَوَافِذ','Fenster'],['عَاصِمَة','عَوَاصِم','Hauptstadt']]],
 ['فَعَائِل','weibliche Wörter mit langem 2. Vokal (CaCīCa, CiCāCa)',[['حَدِيقَة','حَدَائِق','Garten'],['رِسَالَة','رَسَائِل','Brief'],['حَقِيبَة','حَقَائِب','Tasche']]],
