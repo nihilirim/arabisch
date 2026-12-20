@@ -1,5 +1,5 @@
 // Offline-Speicher für die Arabisch-Karteikarten. Bei Änderungen VERSION erhöhen.
-const VERSION='arabisch-v10';
+const VERSION='arabisch-v13';
 const FILES=[
 "./",
 "index.html",

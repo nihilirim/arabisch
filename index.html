@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1e2125" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fffafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171012" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -32,12 +32,18 @@
 /* VOICE: ruhig, sachlich, ein Werkzeug ohne Dekor
    IDEA: Karteikasten – weisse Karte auf ruhigem Grund, Fächer = Fortschritt
    PICTURE: die Karte selbst, gross und zentriert; im Dashboard die Fortschrittsbalken je Kategorie
-   COLOUR and TYPE: Papierweiss, Tinte, ein Lapisblau als Akzent; Noto Naskh Arabic + Noto Sans (IPA-fähig)
+   COLOUR and TYPE: zwei dezente Themen – Hocharabisch salbeigrün, Derja (Tunesisch) gedämpftes Flaggenrot, je auf Weiss; Noto Naskh Arabic + Noto Sans (IPA-fähig)
    LAYOUT: Tabs oben; Dashboard zweispaltig (Kategorien | Einstellungen), unter 760px gestapelt */
 :root{color-scheme:light dark;
---bg:light-dark(#f3f3f1,#15171a);--paper:light-dark(#ffffff,#1e2125);--ink:light-dark(#16181b,#e9eaec);
---mute:light-dark(#62666d,#9aa0a8);--line:light-dark(#dedfdb,#2e3237);--acc:light-dark(#1f4e8c,#8db2ec);
---acc-soft:light-dark(#e6edf7,#22324a);--ok:light-dark(#2f6b3a,#86c493);--bad:light-dark(#a03a2c,#ee9a8c);--track:light-dark(#ebebe7,#2a2e33);--tn:light-dark(#c8102e,#e0485e)}
+--bg:light-dark(#f5f8f6,#131715);--paper:light-dark(#ffffff,#1a1f1c);--ink:light-dark(#1f2a24,#e5ebe7);
+--mute:light-dark(#65736b,#9ba89f);--line:light-dark(#e0e8e3,#2a322d);--acc:light-dark(#4f8a6e,#8dc4a8);
+--acc-soft:light-dark(#e7f1eb,#22322a);--ok:light-dark(#3f7d55,#8ccb9f);--bad:light-dark(#b0564b,#e9a297);--track:light-dark(#ebf1ed,#262e29);--tn:light-dark(#b24b5b,#e3949f);
+--acc-deep:light-dark(#36664f,#b6dcc8);--mint:light-dark(#f8fbf9,#1c2320);--shadow:light-dark(rgb(40 80 60/.07),rgb(0 0 0/.35));--glow:light-dark(#e3efe8,#18261f)}
+:root[data-mode=tn]{
+--bg:light-dark(#faf7f7,#171314);--paper:light-dark(#ffffff,#1f1a1b);--ink:light-dark(#2b2124,#eee7e8);
+--mute:light-dark(#75676b,#ab9fa1);--line:light-dark(#ede3e4,#352c2e);--acc:light-dark(#b24b5b,#e3949f);
+--acc-soft:light-dark(#f6e8ea,#38262a);--track:light-dark(#f3ecec,#2f2729);
+--acc-deep:light-dark(#8a3444,#f0bdc4);--mint:light-dark(#fcf9f9,#221c1d);--shadow:light-dark(rgb(120 45 55/.07),rgb(0 0 0/.38));--glow:light-dark(#f7e9ea,#271b1e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -101,7 +107,12 @@ h3{font-size:17px;margin:22px 0 8px}
 .opt>span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 .seg{display:flex;background:var(--track);border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
 .seg label{flex:1 1 0;text-align:center;padding:9px 8px;border-radius:8px;cursor:pointer;font-size:15px;min-height:42px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
-.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:not([type=number]){position:absolute;opacity:0;pointer-events:none}
+.seg label.cust{padding:4px 6px}
+.seg #numC{width:100%;min-width:0;max-width:7em;height:34px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px;text-align:center;padding:0 4px;-moz-appearance:textfield}
+.seg #numC::-webkit-inner-spin-button,.seg #numC::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.seg #numC::placeholder{color:var(--mute)}
+.seg label.cust:has(input:checked) #numC{border-color:var(--acc);outline:none}
 .seg label:has(input:checked){background:var(--paper);box-shadow:0 1px 2px rgb(0 0 0/.12);font-weight:600}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0f1b2c)}
@@ -210,6 +221,68 @@ td .ar{font-size:22px}
 .digits span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 12px;text-align:center;min-width:56px}
 .digits b{display:block;font-size:28px;font-weight:400}
 .digits small{color:var(--mute)}
+/* ---- Themen Hocharabisch (grün) / Derja (rot): Flächen, Tiefe, Akzente ---- */
+body{background:radial-gradient(1100px 480px at 10% -10%,var(--glow) 0,transparent 65%),var(--bg);background-attachment:fixed;transition:background-color .25s}
+header{background:color-mix(in srgb,var(--paper) 85%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-color:var(--line)}
+.brand .ar{display:inline-grid;place-items:center;height:36px;padding:0 11px 3px;border-radius:10px;background:var(--acc);color:light-dark(#fff,#111);font-size:21px;line-height:1;transition:background .25s}
+nav a{border-radius:999px;transition:background .15s,color .15s}
+nav a:hover{color:var(--acc-deep);background:color-mix(in srgb,var(--acc-soft) 55%,transparent)}
+nav a[aria-current=page]{color:var(--acc-deep);background:var(--acc-soft);font-weight:600}
+h1{color:var(--acc-deep);letter-spacing:-.01em}
+.panel,.sec,.tocg,.lt,table{border-color:var(--line);box-shadow:0 1px 2px var(--shadow),0 10px 26px -20px var(--shadow)}
+.panel,.sec{border-radius:16px}
+.sec h2{color:var(--acc-deep)}
+/* Untertabs Hocharabisch / Derja */
+.modetabs{display:flex;gap:6px;padding:5px;margin:0 0 22px;background:var(--paper);border:1px solid var(--line);border-radius:14px;width:fit-content;max-width:100%;box-shadow:0 1px 2px var(--shadow)}
+.modetabs button{font:inherit;font-size:15px;font-weight:500;color:var(--mute);background:none;border:0;border-radius:10px;padding:9px 18px;cursor:pointer;display:flex;align-items:baseline;gap:7px;transition:background .15s,color .15s}
+.modetabs button small{font-size:12px;font-weight:400;opacity:.8}
+.modetabs button:hover{color:var(--ink);background:var(--mint)}
+.modetabs button .dot{width:9px;height:9px;border-radius:50%;align-self:center;flex:none}
+.modetabs button[data-mode=msa] .dot{background:light-dark(#4f8a6e,#8dc4a8)}
+.modetabs button[data-mode=tn] .dot{background:light-dark(#b24b5b,#e3949f)}
+.modetabs button[aria-selected=true]{color:var(--acc-deep);background:var(--acc-soft);font-weight:600}
+.modenote{margin:-4px 0 12px;font-size:13px;color:var(--mute)}
+:root[data-mode=tn] .opt-har{display:none}
+.stats{gap:10px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 16px;min-width:118px}
+.stat b{color:var(--acc-deep)}
+.cats li{border-top-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.cats .row{border-radius:10px;padding-inline:8px;transition:background .15s}
+.cats .row:hover{background:var(--mint)}
+.cats input{accent-color:var(--acc)}
+.bar{height:6px;border-radius:999px}
+.bar .s{background:var(--acc)}
+.seg{background:var(--track);border-radius:11px}
+.seg label{border-radius:8px;transition:background .15s}
+.seg label:has(input:checked){color:var(--acc-deep);box-shadow:0 1px 2px var(--shadow)}
+.btn{border-radius:11px;border-color:var(--line);transition:transform .1s,box-shadow .15s,background .15s}
+.btn:hover:not(:disabled){box-shadow:0 4px 12px -8px var(--shadow)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#111)}
+.btn.pri:hover:not(:disabled){background:var(--acc-deep);border-color:var(--acc-deep)}
+.ctrl .btn.yes{background:light-dark(#eaf4ed,#1f3126);border-color:light-dark(#cfe5d6,#2e4a38)}
+.ctrl .btn.no{background:light-dark(#f9eeed,#352423);border-color:light-dark(#efd8d5,#4f3330)}
+.prog{height:5px;border-radius:999px;background:var(--track)}
+.prog i{background:var(--acc);border-radius:999px}
+.face{border-radius:20px;border-color:var(--line);background:var(--paper);box-shadow:0 1px 2px var(--shadow),0 18px 40px -26px var(--shadow)}
+.face::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 3px 3px;background:color-mix(in srgb,var(--acc) 75%,transparent)}
+.face.back{background:linear-gradient(180deg,var(--mint) 0,var(--paper) 40%)}
+.say,.mini{border-color:var(--line);background:var(--mint)}
+.say:hover,.mini:hover{background:var(--acc-soft)}
+.tocg a,.toc a{border-color:var(--line);background:var(--mint)}
+.tocg a:hover,.toc a:hover{background:var(--acc-soft);border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+th{background:var(--mint);color:var(--acc-deep)}
+.lt{border-radius:14px;transition:transform .15s,box-shadow .15s}
+.lt:hover{transform:translateY(-2px);box-shadow:0 12px 24px -18px var(--shadow)}
+.lt .g{color:var(--acc-deep);background:var(--mint);border-radius:10px}
+.digits span{background:var(--mint);border-color:var(--line)}
+.badge{background:var(--track);color:var(--mute)}
+.badge.tn{background:var(--acc-soft);color:var(--tn)}
+.bctl input[type=search],#impText{border-color:var(--line)}
+.bctl input[type=search]:focus,#impText:focus{outline:2px solid color-mix(in srgb,var(--acc) 40%,transparent);border-color:var(--acc)}
+.done .big{color:var(--acc-deep)}
+@media(max-width:600px){.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stat{min-width:0;padding:7px 8px;border-radius:10px}.stat b{font-size:17px}.stat span{font-size:10.5px;line-height:1.25;display:block}.stat .lg{display:none}
+  .modetabs{width:100%;margin-bottom:16px}.modetabs button{flex:1;justify-content:center;padding:10px 8px}.modetabs button small{display:none}}
 [hidden]{display:none!important}
 #mstart{display:none}
 @media(max-width:600px){.stats{gap:8px 18px;margin-bottom:16px}.stat b{font-size:20px}.stat span{font-size:12px}.sub{margin-bottom:14px}}
@@ -235,12 +308,17 @@ td .ar{font-size:22px}
 <!-- ============ LERNEN ============ -->
 <section id="v-lernen" data-view>
   <div id="home">
-    <h1>Übersicht</h1>
+    <div class="modetabs" role="tablist" aria-label="Sprachform">
+      <button role="tab" data-mode="msa" aria-selected="true"><span class="dot" aria-hidden="true"></span>Hocharabisch <small>Fuṣḥā</small></button>
+      <button role="tab" data-mode="tn" aria-selected="false"><span class="dot" aria-hidden="true"></span>Derja <small>Tunesisch</small></button>
+    </div>
+    <h1 id="homeTitle">Hocharabisch</h1>
     <p class="sub">Wähle Kategorien und Einstellungen, dann starte eine Lernrunde.</p>
     <div class="stats" id="stats"></div>
     <div class="dash">
       <div class="panel">
         <div class="cathead"><h2>Kategorien</h2><button class="link" id="all">Alle</button><button class="link" id="none">Keine</button></div>
+        <p class="modenote" id="modeNote" hidden></p>
         <ul class="cats" id="cats"></ul>
         <div class="legend"><span><i style="background:var(--acc)"></i>sicher (3× in Folge gewusst)</span><span><i style="background:color-mix(in srgb,var(--acc) 35%,transparent)"></i>begonnen</span></div>
       </div>
@@ -249,7 +327,7 @@ td .ar{font-size:22px}
         <div class="opt"><span>Lernrichtung</span><div class="seg">
           <label><input type="radio" name="dir" value="ar" checked>Arabisch → Deutsch</label>
           <label><input type="radio" name="dir" value="de">Deutsch → Arabisch</label></div></div>
-        <div class="opt"><span>Vokalzeichen (a, i, u) auf der Karte</span><div class="seg">
+        <div class="opt opt-har"><span>Vokalzeichen (a, i, u) auf der Karte</span><div class="seg">
           <label><input type="radio" name="har" value="1" checked>anzeigen</label>
           <label><input type="radio" name="har" value="0">ausblenden</label></div></div>
         <div class="opt"><span>Schwierigkeit (mehrere möglich)</span><div class="seg">
@@ -257,10 +335,10 @@ td .ar{font-size:22px}
           <label><input type="checkbox" name="lvl" value="2" checked>Mittel</label>
           <label><input type="checkbox" name="lvl" value="3" checked>Schwer</label></div></div>
         <div class="opt"><span>Anzahl Karten pro Runde</span><div class="seg">
-          <label><input type="radio" name="num" value="20">20</label>
+          <label><input type="radio" name="num" value="10">10</label>
+          <label><input type="radio" name="num" value="25">25</label>
           <label><input type="radio" name="num" value="50" checked>50</label>
-          <label><input type="radio" name="num" value="100">100</label>
-          <label><input type="radio" name="num" value="0">alle</label></div></div>
+          <label class="cust"><input type="radio" name="num" value="c" aria-label="eigene Anzahl"><input type="number" id="numC" min="1" max="9999" step="1" inputmode="numeric" placeholder="eigene" aria-label="eigene Anzahl Karten"></label></div></div>
         <div class="opt"><span>Reihenfolge</span><div class="seg">
           <label><input type="radio" name="ord" value="weak" checked>Schwache zuerst</label>
           <label><input type="radio" name="ord" value="rand">Zufällig</label></div></div>
@@ -3071,27 +3149,32 @@ addEventListener('hashchange',route);
 
 /* ---- Dashboard ---- */
 const fmt=n=>n.toLocaleString('de-CH');
+const MODES={msa:{title:'Hocharabisch',words:'Wörter<span class="lg"> Hocharabisch</span>',test:c=>!c.dia},
+  tn:{title:'Derja (Tunesisch)',words:'Wörter<span class="lg"> Derja</span>',test:c=>!!c.dia,note:'Derja hat keine feste Rechtschreibung, darum ohne Vokalzeichen. Die Computerstimme spricht hocharabisch – auf die Lautschrift achten.'}};
+const mode=()=>store.s.mode==='tn'?'tn':'msa';
+function applyMode(){const m=mode();document.documentElement.dataset.mode=m;
+  $$('.modetabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mode===m))}
+$$('.modetabs button').forEach(b=>b.onclick=()=>{if(b.dataset.mode===mode())return;store.s.mode=b.dataset.mode;save();applyMode();renderHome()});
 function renderHome(){
-  const sel=new Set(store.s.cats||CATS.filter(c=>!c.verb).slice(0,3).map(c=>c.id));
-  let tot=0,sure=0,begun=0;
-  const GROUPS=[{g:'msa',title:'Hocharabisch (Fuṣḥā)',cats:CATS.filter(c=>!c.dia)},{g:'tn',title:'Tunesisches Arabisch (Derja)',note:'Ohne feste Rechtschreibung, darum ohne Vokalzeichen. Die Computerstimme spricht hocharabisch – auf die Lautschrift achten.',cats:CATS.filter(c=>c.dia)}];
-  const col=store.s.col||{};let html='';
-  for(const G of GROUPS){
-    const closed=!!col[G.g];
-    html+=`<li class="cgrp ${G.g}${closed?' closed':''}" data-g="${G.g}"><div class="ghead"><input type="checkbox" class="gchk" data-g="${G.g}" aria-label="Alle Kategorien ${esc(G.title)} an- oder abwählen"><button class="gtog" data-g="${G.g}" aria-expanded="${!closed}"><span class="chev" aria-hidden="true">▾</span>${esc(G.title)}</button><span class="gct" data-g="${G.g}"></span></div>${G.note?`<small>${esc(G.note)}</small>`:''}</li>`;
-    for(const c of G.cats){
-      const cs=CARDS.filter(k=>k.cat===c.id);let s=0,b=0;
-      for(const k of cs){const x=box(k.id);if(x>=3)s++;else if(x!==undefined)b++}
-      tot+=cs.length;sure+=s;begun+=b;
-      html+=`<li data-g="${G.g}"${closed?' hidden':''}><div class="row"><input type="checkbox" class="cchk" data-g="${G.g}" value="${c.id}" ${sel.has(c.id)?'checked':''} aria-label="${esc(c.name)} auswählen"><button class="nm" data-browse="${c.id}">${esc(c.dia?c.name.replace(/^Tunesisch: /,''):c.name)}</button><span class="ct">${s} / ${cs.length}</span><span class="bar"><i class="s" style="width:${s/cs.length*100}%"></i><i class="b" style="width:${b/cs.length*100}%"></i></span></div></li>`;
-    }
+  applyMode();
+  const M=MODES[mode()],mcats=CATS.filter(M.test);
+  const sel=new Set(store.s.cats||CATS.filter(c=>!c.verb&&!c.dia).slice(0,3).map(c=>c.id));
+  let tot=0,sure=0,begun=0,html='';
+  for(const c of mcats){
+    const cs=CARDS.filter(k=>k.cat===c.id);let s=0,b=0;
+    for(const k of cs){const x=box(k.id);if(x>=3)s++;else if(x!==undefined)b++}
+    tot+=cs.length;sure+=s;begun+=b;
+    html+=`<li><div class="row"><input type="checkbox" class="cchk" value="${c.id}" ${sel.has(c.id)?'checked':''} aria-label="${esc(c.name)} auswählen"><button class="nm" data-browse="${c.id}">${esc(c.dia?c.name.replace(/^Tunesisch: /,''):c.name)}</button><span class="ct">${s} / ${cs.length}</span><span class="bar"><i class="s" style="width:${s/cs.length*100}%"></i><i class="b" style="width:${b/cs.length*100}%"></i></span></div></li>`;
   }
-  $('#cats').innerHTML=html;syncGroups();
-  const words=CARDS.filter(k=>!k.pron&&!k.dia&&!k.base).length+VERBS.length,tnw=CARDS.filter(k=>!k.pron&&k.dia&&!k.base).length+TN_VERBS.length,plc=CARDS.filter(k=>k.pl).length;
-  $('#stats').innerHTML=[[fmt(words),'Wörter Hocharabisch'],[fmt(tnw),'Wörter Tunesisch'],[fmt(tot),'Karten insgesamt'],[fmt(sure),'sicher gelernt'],[fmt(begun),'begonnen']]
-    .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('#cats').innerHTML=html;
+  $('#homeTitle').textContent=M.title;
+  const note=$('#modeNote');note.hidden=!M.note;note.textContent=M.note||'';
+  const words=mode()==='tn'?CARDS.filter(k=>!k.pron&&k.dia&&!k.base).length+TN_VERBS.length:CARDS.filter(k=>!k.pron&&!k.dia&&!k.base).length+VERBS.length;
+  $('#stats').innerHTML=[[fmt(words),M.words],[fmt(tot),'Karten'],[fmt(sure),'sicher gelernt'],[fmt(begun),'begonnen']]
+    .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s.includes('<')?s:esc(s)}</span></div>`).join('');
   const st=store.s;
-  for(const k of ['dir','har','num','ord','auto'])if(st[k]!=null){const r=document.querySelector(`input[name=${k}][value="${st[k]}"]`);if(r)r.checked=true}
+  setNum(st.num);
+  for(const k of ['dir','har','ord','auto'])if(st[k]!=null){const r=document.querySelector(`input[name=${k}][value="${st[k]}"]`);if(r)r.checked=true}
   if(Array.isArray(st.lvl))$$('input[name=lvl]').forEach(i=>i.checked=st.lvl.includes(+i.value));
   updStart();
 }
@@ -3103,17 +3186,24 @@ function syncGroups(){
   }
 }
 const getOpt=k=>document.querySelector(`input[name=${k}]:checked`).value;
+// Anzahl Karten: 10 / 25 / 50 oder eigene Zahl (leer = alle)
+function getNum(){const v=getOpt('num');if(v!=='c')return +v;const n=parseInt($('#numC').value,10);return n>0?n:0}
+function setNum(v){v=v==null?'50':String(v);const fix=['10','25','50'];
+  if(fix.includes(v)){document.querySelector(`input[name=num][value="${v}"]`).checked=true;return}
+  document.querySelector('input[name=num][value="c"]').checked=true;$('#numC').value=(+v>0)?String(+v):''}
 function selected(){return $$('#cats input.cchk:checked').map(i=>i.value)}
 const LVLN=['','Leicht','Mittel','Schwer'];
 function levels(){return $$('input[name=lvl]:checked').map(i=>+i.value)}
 function pool(){const s=new Set(selected()),l=new Set(levels());return CARDS.filter(k=>s.has(k.cat)&&l.has(k.lvl))}
 function updStart(){
-  const n=pool().length,num=+getOpt('num'),take=num?Math.min(num,n):n;
+  const n=pool().length,num=getNum(),take=num?Math.min(num,n):n;
   $('#start').disabled=!n;$('#start').textContent=n?`Lernen starten (${fmt(take)} Karten)`:(!levels().length?'Bitte Schwierigkeit wählen':!selected().length?'Bitte Kategorie wählen':'Keine Karten in dieser Auswahl');
   $('#mstartBtn').disabled=!n;$('#mstartBtn').textContent=$('#start').textContent;
-  store.s.cats=selected();store.s.lvl=levels();for(const k of ['dir','har','num','ord','auto'])store.s[k]=getOpt(k);save();
+  {const cur=new Set(CATS.filter(MODES[mode()].test).map(c=>c.id));store.s.cats=(store.s.cats||[]).filter(id=>!cur.has(id)&&CATS.some(c=>c.id===id)).concat(selected())}store.s.lvl=levels();for(const k of ['dir','har','ord','auto'])store.s[k]=getOpt(k);store.s.num=String(getNum());save();
 }
 $('#settings').addEventListener('change',updStart);
+$('#numC').addEventListener('focus',()=>{document.querySelector('input[name=num][value="c"]').checked=true;updStart()});
+$('#numC').addEventListener('input',()=>{document.querySelector('input[name=num][value="c"]').checked=true;updStart()});
 $('#cats').addEventListener('change',e=>{
   const t=e.target;
   if(t.classList.contains('gchk'))$$(`#cats input.cchk[data-g="${t.dataset.g}"]`).forEach(i=>i.checked=t.checked);
@@ -3134,7 +3224,7 @@ $('#reset').onclick=e=>{
   else{resetArm=Date.now();e.target.textContent='Wirklich zurücksetzen? Nochmals klicken';setTimeout(()=>{if(resetArm)e.target.textContent='Fortschritt zurücksetzen'},4000)}
 };
 
-const APP_VERSION='10',APP_DATE='11.12.2026';
+const APP_VERSION='13',APP_DATE='18.12.2026';
 $('#appver').textContent=`Version ${APP_VERSION} · Stand ${APP_DATE}`;
 
 /* ---- Handy: schwebender Start-Knopf, sobald der normale nicht sichtbar ist ---- */
@@ -3182,7 +3272,7 @@ function importJSON(text){
   }
   store.p=next;
   const st=d.einstellungen||d.s;
-  if(st&&typeof st==='object'&&!merge){for(const k of ['dir','har','num','ord','auto'])if(typeof st[k]==='string')store.s[k]=st[k];if(Array.isArray(st.cats))store.s.cats=st.cats.filter(c=>CATS.some(x=>x.id===c))}
+  if(st&&typeof st==='object'&&!merge){for(const k of ['dir','har','num','ord','auto'])if(typeof st[k]==='string')store.s[k]=st[k];if(Array.isArray(st.cats))store.s.cats=st.cats.filter(c=>CATS.some(x=>x.id===c));if(st.mode==='tn'||st.mode==='msa')store.s.mode=st.mode}
   save();renderHome();
   bkMsg(`${n} Karten ${merge?'zusammengeführt':'importiert'}${skip?`, ${skip} unbekannte Einträge übersprungen`:''}.`,'ok');
 }
@@ -3246,7 +3336,7 @@ function begin(cards){
 $('#start').onclick=()=>{
   let c=shuffle(pool());
   if(getOpt('ord')==='weak')c.sort((a,b)=>rank(a)-rank(b));
-  const n=+getOpt('num');if(n)c=c.slice(0,n);
+  const n=getNum();if(n)c=c.slice(0,n);
   begin(c);
 };
 function arSize(t){const n=strip(t).length;return n>16?' l':n>9?' m':''}
